@@ -48,6 +48,20 @@ function init(D: ClientData) {
     send(a.dataset.text || `Hola ${D.name}`);
   });
 
+  // Modo claro/oscuro: el botón guarda la elección; sin elección guardada se sigue al dispositivo
+  const root = document.documentElement;
+  const mq = matchMedia('(prefers-color-scheme: dark)');
+  const saved = (): string | null => { try { return localStorage.getItem('mode'); } catch { return null; } };
+  const btn = $<HTMLButtonElement>('#mode');
+  const sync = () => btn?.setAttribute('aria-pressed', String(root.dataset.mode === 'dark'));
+  sync();
+  btn?.addEventListener('click', () => {
+    root.dataset.mode = root.dataset.mode === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('mode', root.dataset.mode); } catch { /* modo privado */ }
+    sync();
+  });
+  mq.addEventListener('change', (e) => { if (!saved()) { root.dataset.mode = e.matches ? 'dark' : 'light'; sync(); } });
+
   // Filtro de categorías
   $$('.cats button').forEach((b) =>
     b.addEventListener('click', () => {
