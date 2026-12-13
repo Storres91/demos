@@ -1,0 +1,6 @@
+{
+  "editor.formatOnSave": false,
+  "files.associations": { "*.astro": "astro" },
+  "json.schemas": [],
+  "search.exclude": { "dist": true, ".astro": true, "node_modules": true }
+}
