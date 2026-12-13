@@ -1,0 +1,21 @@
+---
+import type { Site } from '../lib/site';
+import Photo from './Photo.astro';
+interface Props { site: Site }
+const { site } = Astro.props;
+const gal = site.photos?.gallery ?? [];
+const n = Math.min(gal.length, 4);
+---
+{gal.length > 0 && (
+  <section class="gallery" aria-label="Fotos"><div class="wrap">
+    <div class="ghead">
+      <h2>{site.galleryTitle ?? 'Así se ve'}</h2>
+      {site.instagram && <a class="lnk" href={`https://instagram.com/${site.instagram}`} target="_blank" rel="noopener">Más fotos en Instagram @{site.instagram}</a>}
+    </div>
+    <div class={`ggrid n${n}`}>
+      {gal.map((img, i) => (
+        <figure><Photo src={img} alt={site.photos?.alt[`g${i}`] ?? site.name} sizes={i === 0 && n === 4 ? '(max-width: 620px) 92vw, 50vw' : '(max-width: 620px) 46vw, 25vw'} widths={[400, 800, 1200]} pos={site.photos?.pos[`g${i}`]} /></figure>
+      ))}
+    </div>
+  </div></section>
+)}

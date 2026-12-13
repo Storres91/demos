@@ -1,0 +1,19 @@
+---
+import type { Site } from '../lib/site';
+interface Props { site: Site; demo: boolean }
+const { site, demo } = Astro.props;
+// Regla: solo reseñas reales del perfil de Google del cliente. En demos se muestra un aviso, nunca reseñas inventadas.
+---
+{site.reviews.length > 0 ? (
+  <section class="reviews"><div class="wrap">
+    <h2>Lo que dicen en Google</h2>
+    {site.rating && (
+      <p class="sub"><b>{String(site.rating).replace('.', ',')} de 5</b>{site.reviewCount && ` · ${site.reviewCount} reseñas`}{site.googleMapsUrl && <> · <a href={site.googleMapsUrl} target="_blank" rel="noopener">Ver todas</a></>}</p>
+    )}
+    <div class="rgrid">{site.reviews.map((r) => <blockquote><p>{r.text}</p><cite>{r.name}{r.when && ` · ${r.when}`}</cite></blockquote>)}</div>
+  </div></section>
+) : demo ? (
+  <section class="reviews"><div class="wrap">
+    <div class="rph"><h2>Reseñas de Google</h2><p>En la página de tu negocio aquí van tus reseñas reales de Google, copiadas tal cual de tu perfil, con el nombre de quien la escribió y el enlace para verlas todas.</p></div>
+  </div></section>
+) : null}

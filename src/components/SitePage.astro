@@ -1,0 +1,41 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import DemoBar from './DemoBar.astro';
+import Header from './Header.astro';
+import Hero from './Hero.astro';
+import Catalog from './Catalog.astro';
+import BookingForm from './BookingForm.astro';
+import About from './About.astro';
+import Gallery from './Gallery.astro';
+import Reviews from './Reviews.astro';
+import HoursLocation from './HoursLocation.astro';
+import Faq from './Faq.astro';
+import Footer from './Footer.astro';
+import Overlays from './Overlays.astro';
+import { skinOf, routeOf } from '../lib/site';
+
+interface Props { entry: CollectionEntry<'sites'> }
+const { entry } = Astro.props;
+const site = entry.data;
+const skin = skinOf(site);
+const demo = site.demo;
+const url = site.url ?? new URL(`${import.meta.env.BASE_URL.replace(/\/?$/, '/')}${routeOf(entry)}/`, Astro.site ?? 'https://torresdigital.co').href;
+const bookBelow = skin !== 'clinic' && site.booking?.enabled;
+---
+<SiteLayout site={site} skin={skin} demo={demo} url={url}>
+  {demo && <DemoBar text={site.demoBar} />}
+  <Header site={site} />
+  <main>
+    <Hero site={site} skin={skin} />
+    <Catalog site={site} skin={skin} />
+    {bookBelow && <section class="book-wrap"><div class="wrap"><BookingForm site={site} /></div></section>}
+    <About site={site} />
+    <Gallery site={site} />
+    <Reviews site={site} demo={demo} />
+    <HoursLocation site={site} />
+    <Faq site={site} />
+  </main>
+  <Footer site={site} />
+  <Overlays site={site} />
+</SiteLayout>

@@ -1,0 +1,10 @@
+---
+import type { Site } from '../lib/site';
+import { fmtPhone } from '../lib/format';
+interface Props { site: Site }
+const { site } = Astro.props;
+---
+<footer><div class="wrap">
+  <span>{site.name} · {site.address}{site.barrio && `, ${site.barrio}`}, {site.city} · WhatsApp {fmtPhone(site.whatsapp)}{site.instagram && ` · @${site.instagram}`}{site.nit && ` · NIT ${site.nit}`}</span>
+  <span>Hecho por {site.credit}</span>
+</div></footer>

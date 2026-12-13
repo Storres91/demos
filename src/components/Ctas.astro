@@ -1,0 +1,12 @@
+---
+import type { Site } from '../lib/site';
+import { helloText, fullAddress } from '../lib/site';
+import { mapsUrl } from '../lib/format';
+import WaIcon from './WaIcon.astro';
+interface Props { site: Site }
+const { site } = Astro.props;
+---
+<div class="ctas">
+  <a class="btn wa" href="#" data-text={helloText(site)}><WaIcon /> {site.ctaText}</a>
+  <a class="btn ghost" href={mapsUrl(fullAddress(site))} target="_blank" rel="noopener">Cómo llegar</a>
+</div>

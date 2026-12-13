@@ -1,0 +1,63 @@
+---
+import type { Site, Skin } from '../lib/site';
+import InfoBar from './InfoBar.astro';
+import Ctas from './Ctas.astro';
+import CatalogList from './CatalogList.astro';
+import BookingForm from './BookingForm.astro';
+import Photo from './Photo.astro';
+interface Props { site: Site; skin: Skin }
+const { site, skin } = Astro.props;
+const ph = site.photos;
+const hero = ph?.hero;
+const heroAlt = ph?.alt.hero ?? site.name;
+const kind = site.nicheLabel?.replace(/^una? /, '') ?? '';
+const lead = [site.headline && site.headline !== site.name ? site.headline + '.' : '', site.tagline].filter(Boolean).join(' ');
+const hasBook = !!site.booking?.enabled;
+---
+{skin === 'board' && (
+  <section class:list={['hero', { 'has-photo': hero }]} id="inicio">
+    {hero && <Photo src={hero} alt={heroAlt} sizes="100vw" class="bg" pos={ph?.pos.hero} eager />}
+    <div class="wrap">
+      <p class="kicker">{kind}{site.barrio && ` en ${site.barrio}`}</p>
+      <h1>{site.name}</h1>
+      <p class="lead">{lead}</p>
+      <Ctas site={site} />
+      <InfoBar site={site} />
+    </div>
+  </section>
+)}
+
+{skin === 'chalk' && (
+  <>
+    <div class="awning" aria-hidden="true"></div>
+    <section class="hero" id="inicio"><div class="wrap two">
+      <div>
+        <h1>{site.name}</h1>
+        <p class="lead">{site.tagline}</p>
+        {site.facts.length > 0 && <p class="facts">{site.facts.join(' · ')}</p>}
+        <Ctas site={site} />
+        <InfoBar site={site} />
+        {hero && <figure class="hero-img"><Photo src={hero} alt={heroAlt} sizes="(max-width: 820px) 92vw, 560px" pos={ph?.pos.hero} eager /></figure>}
+      </div>
+      <div class="board" id="catalogo">
+        <h2>{site.catalog.title === 'Menú' ? 'Menú de hoy' : site.catalog.title}</h2>
+        {site.catalog.intro && <p class="sub">{site.catalog.intro}</p>}
+        <CatalogList site={site} />
+      </div>
+    </div></section>
+  </>
+)}
+
+{skin === 'clinic' && (
+  <section class="hero" id="inicio"><div class="wrap two">
+    <div>
+      <p class="kicker">{[site.barrio, site.city].filter(Boolean).join(', ')}</p>
+      <h1>{site.name}</h1>
+      <p class="lead">{site.tagline}</p>
+      {site.facts.length > 0 && <p class="facts">{site.facts.join(' · ')}</p>}
+      <InfoBar site={site} />
+      {hero && <figure class="hero-img"><Photo src={hero} alt={heroAlt} sizes="(max-width: 820px) 92vw, 560px" pos={ph?.pos.hero} eager /></figure>}
+    </div>
+    {hasBook ? <BookingForm site={site} /> : <div><Ctas site={site} /></div>}
+  </div></section>
+)}

@@ -1,0 +1,20 @@
+---
+import type { Site } from '../lib/site';
+import { monogram } from '../lib/format';
+import { helloText } from '../lib/site';
+interface Props { site: Site }
+const { site } = Astro.props;
+const hasBook = !!site.booking?.enabled;
+const nav = [
+  ['#catalogo', site.catalog.title],
+  hasBook && ['#reservar', site.booking!.title],
+  (site.photos?.people || site.about) && ['#nosotros', site.aboutTitle ?? 'Nosotros'],
+  ['#horario', 'Horario'],
+  ['#ubicacion', 'Ubicación'],
+].filter(Boolean) as [string, string][];
+---
+<header class="top"><div class="wrap">
+  <a class="brand" href="#inicio"><span class="mono" aria-hidden="true">{monogram(site.name)}</span><span>{site.name}</span></a>
+  <nav aria-label="Secciones">{nav.map(([h, l]) => <a href={h}>{l}</a>)}</nav>
+  <a class="wa-top wa" href="#" data-text={helloText(site)}>WhatsApp</a>
+</div></header>

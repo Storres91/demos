@@ -1,0 +1,20 @@
+---
+import type { Site } from '../lib/site';
+import { helloText } from '../lib/site';
+import WaIcon from './WaIcon.astro';
+interface Props { site: Site }
+const { site } = Astro.props;
+---
+{site.catalog.mode === 'cart' && (
+  <div class="cartbar" id="cartbar" role="region" aria-label="Tu pedido">
+    <div><b id="cart-n">0 productos</b><small id="cart-t">$0</small></div>
+    <button class="btn" type="button" id="cart-send"><WaIcon /> Enviar pedido</button>
+  </div>
+)}
+<a class="fab wa" href="#" aria-label="Escribir por WhatsApp" data-text={helloText(site)}><WaIcon /></a>
+<dialog id="dlg"><div class="dlg">
+  <h3 id="dlg-h">Así le llega tu mensaje al negocio</h3>
+  <div class="bubble" id="dlg-msg"></div>
+  <p class="note" id="dlg-note"></p>
+  <div class="ctas"><button class="btn" type="button" id="dlg-ok">Entendido</button></div>
+</div></dialog>

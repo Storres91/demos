@@ -1,0 +1,30 @@
+---
+import type { Site } from '../lib/site';
+import { fullAddress } from '../lib/site';
+import { hoursRows } from '../lib/hours';
+import { cop, joinEs, mapsEmbed, mapsUrl } from '../lib/format';
+interface Props { site: Site }
+const { site } = Astro.props;
+const q = fullAddress(site);
+---
+<section id="horario"><div class="wrap two">
+  <div>
+    <h2>Horario</h2>
+    <table class="hours"><tbody>
+      {hoursRows(site.hours).map((r) => <tr data-days={r.days.join(' ')}><td>{r.label}</td><td>{r.value}</td></tr>)}
+    </tbody></table>
+    {site.hoursNote && <p class="note">{site.hoursNote}</p>}
+    {site.payments.length > 0 && <p class="pay">Recibimos {joinEs(site.payments)}.</p>}
+  </div>
+  <div class="where" id="ubicacion">
+    <h2>Dónde estamos</h2>
+    <address>{site.address}{site.barrio && <><br />{site.barrio}, {site.city}</>}</address>
+    {site.landmark && <p>{site.landmark}</p>}
+    {site.delivery?.enabled && <p>Domicilios a {site.delivery.zones}{site.delivery.fee && `, ${cop(site.delivery.fee)}`}.</p>}
+    <div class="ctas">
+      <a class="btn ghost" href={site.googleMapsUrl ?? mapsUrl(q)} target="_blank" rel="noopener">Abrir en Google Maps</a>
+      {site.googleReviewUrl && <a class="btn ghost" href={site.googleReviewUrl} target="_blank" rel="noopener">Déjanos una reseña</a>}
+    </div>
+    {site.embedMap && <iframe class="mapframe" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src={mapsEmbed(q)} title={`Mapa: ${q}`}></iframe>}
+  </div>
+</div></section>

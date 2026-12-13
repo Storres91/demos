@@ -1,0 +1,47 @@
+---
+import type { Site } from '../lib/site';
+import { askText } from '../lib/site';
+import { cop } from '../lib/format';
+interface Props { site: Site }
+const { site } = Astro.props;
+const cat = site.catalog;
+const hasBook = !!site.booking?.enabled;
+const multi = cat.categories.length > 1;
+const price = (it: { price?: number; priceText?: string }) =>
+  it.price === 0 ? 'Gratis' : it.price != null ? cop(it.price) : it.priceText ?? 'Consultar';
+---
+{multi && (
+  <nav class="cats" aria-label="Categorías">
+    <button type="button" aria-pressed="true" data-cat="*">Todo</button>
+    {cat.categories.map((g) => <button type="button" aria-pressed="false" data-cat={g.name}>{g.name}</button>)}
+  </nav>
+)}
+<div class="groups">
+  {cat.categories.map((g, gi) => (
+    <div class="group" data-cat={g.name}>
+      {multi && <h3>{g.name}</h3>}
+      <ul class="list">
+        {g.items.map((it, ii) => (
+          <li class="it">
+            <div class="ln">
+              <span class="nm">{it.name}{it.tag && <em>{it.tag}</em>}</span>
+              <span class="dt" aria-hidden="true"></span>
+              <b class="pr">{price(it)}</b>
+            </div>
+            {it.desc && <p>{it.desc}</p>}
+            {cat.mode === 'cart' ? (
+              <span class="qty" data-id={`${gi}-${ii}`}>
+                <button type="button" class="minus" aria-label={`Quitar ${it.name}`}>−</button><output>0</output><button type="button" class="plus" aria-label={`Agregar ${it.name}`}>+</button>
+              </span>
+            ) : cat.mode === 'book' && hasBook ? (
+              <a class="lnk" href="#reservar" data-pick={it.name}>Reservar este</a>
+            ) : (
+              <a class="lnk wa" href="#" data-text={askText(site, it.name)}>Preguntar por WhatsApp</a>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
+  ))}
+</div>
+{cat.note && <p class="note">{cat.note}</p>}
