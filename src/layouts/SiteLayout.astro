@@ -44,6 +44,8 @@ const clientData = JSON.stringify({
   {fontHref && <link rel="stylesheet" href={fontHref} />}
   <script type="application/ld+json" set:html={jsonLd(site, url)} />
   <style is:inline set:html={vars}></style>
+  <!-- Modo claro/oscuro antes de pintar: la elección guardada o, si no hay, la del dispositivo -->
+  <script is:inline>(()=>{let m;try{m=localStorage.getItem('mode')}catch{}if(m!=='light'&&m!=='dark')m=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.mode=m})()</script>
 </head>
 <body data-skin={skin} data-niche={site.niche}>
   <slot />
