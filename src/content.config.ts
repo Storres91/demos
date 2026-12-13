@@ -1,0 +1,114 @@
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+
+const time = z.string().regex(/^\d{1,2}:\d{2}$/, 'hora en formato HH:MM');
+const ranges = z.array(z.tuple([time, time])).min(1);
+const hours = z.object({
+  lun: ranges, mar: ranges, mie: ranges, jue: ranges, vie: ranges, sab: ranges, dom: ranges,
+}).partial();
+
+const item = z.object({
+  name: z.string(),
+  desc: z.string().optional(),
+  price: z.number().int().nonnegative().optional(),
+  priceText: z.string().optional(),
+  tag: z.string().optional(),
+});
+
+/**
+ * Un archivo JSON por negocio en src/content/sites/<slug>.json.
+ * Las fotos van en src/assets/photos/<carpeta>/ y se referencian con ruta relativa al JSON;
+ * Astro las optimiza (WebP + tamaños) al compilar.
+ */
+const sites = defineCollection({
+  loader: glob({ pattern: '*.json', base: './src/content/sites' }),
+  schema: ({ image }) =>
+    z.object({
+      path: z.string().regex(/^[a-z0-9-]+$/).optional(),
+      demo: z.boolean().default(false),
+      demoBar: z.string().optional(),
+      niche: z.string(),
+      nicheLabel: z.string().optional(),
+      schemaType: z.string().default('LocalBusiness'),
+      skin: z.enum(['board', 'chalk', 'clinic']).optional(),
+      name: z.string(),
+      headline: z.string().optional(),
+      tagline: z.string(),
+      description: z.string(),
+      ctaText: z.string().default('Escríbenos por WhatsApp'),
+      whatsapp: z.string().regex(/^57\d{10}$/, 'whatsapp: 57 + 10 dígitos, sin + ni espacios'),
+      address: z.string(),
+      barrio: z.string().optional(),
+      city: z.string().default('Medellín'),
+      landmark: z.string().optional(),
+      url: z.url().optional(),
+      instagram: z.string().optional(),
+      googleReviewUrl: z.url().optional(),
+      googleMapsUrl: z.url().optional(),
+      embedMap: z.boolean().default(true),
+      geo: z.tuple([z.number(), z.number()]).optional(),
+      priceRange: z.string().default('$$'),
+      nit: z.string().optional(),
+      facts: z.array(z.string()).default([]),
+      highlights: z.array(z.object({ t: z.string(), d: z.string() })).default([]),
+      about: z.string().optional(),
+      aboutTitle: z.string().optional(),
+      owner: z.object({ name: z.string(), role: z.string().optional(), quote: z.string().optional() }).optional(),
+      photos: z
+        .object({
+          hero: image().optional(),
+          people: image().optional(),
+          gallery: z.array(image()).default([]),
+          alt: z.record(z.string(), z.string()).default({}),
+          pos: z.record(z.string(), z.string()).default({}),
+        })
+        .optional(),
+      galleryTitle: z.string().optional(),
+      /** Solo reseñas reales copiadas del perfil de Google del negocio. */
+      rating: z.number().min(1).max(5).optional(),
+      reviewCount: z.number().int().optional(),
+      reviews: z.array(z.object({ name: z.string(), text: z.string(), when: z.string().optional() })).default([]),
+      catalog: z.object({
+        title: z.string().default('Servicios'),
+        intro: z.string().optional(),
+        note: z.string().optional(),
+        mode: z.enum(['cart', 'book', 'ask']).default('ask'),
+        categories: z.array(z.object({ name: z.string(), items: z.array(item) })),
+      }),
+      booking: z
+        .object({
+          enabled: z.boolean(),
+          title: z.string().default('Reserva tu cita'),
+          intro: z.string().optional(),
+          note: z.string().optional(),
+          services: z.array(z.string()).min(1),
+          staff: z.array(z.string()).optional(),
+          staffLabel: z.string().optional(),
+          extraFields: z.array(z.string()).default([]),
+          daysAhead: z.number().int().default(7),
+          step: z.number().int().default(30),
+          lastSlotBefore: z.number().int().optional(),
+          hours: hours.optional(),
+        })
+        .optional(),
+      delivery: z.object({ enabled: z.boolean(), zones: z.string(), fee: z.number().optional() }).optional(),
+      messages: z.object({
+        hello: z.string().optional(), ask: z.string().optional(), order: z.string().optional(), book: z.string().optional(),
+      }).default({}),
+      hours,
+      hoursNote: z.string().optional(),
+      payments: z.array(z.string()).default([]),
+      faq: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
+      theme: z.object({
+        p: z.string(), s: z.string().optional(), a: z.string(), onP: z.string().optional(), onA: z.string().optional(),
+        bg: z.string().optional(), soft: z.string().optional(), ink: z.string().optional(),
+        bgDark: z.string().optional(), softDark: z.string().optional(), inkDark: z.string().optional(),
+        headFont: z.string().optional(), bodyFont: z.string().optional(), extraFont: z.string().optional(),
+      }),
+      credit: z.string().default('Torres Digital'),
+    })
+    .refine((c) => c.demo || !JSON.stringify(c).includes('PENDIENTE'), { message: 'Quedan campos PENDIENTE' }),
+});
+
+export const collections = { sites };
