@@ -1,0 +1,219 @@
+{
+  "path": "panaderia",
+  "demo": true,
+  "niche": "panaderia",
+  "nicheLabel": "una panadería",
+  "schemaType": "Bakery",
+  "name": "Panadería La Espiga de Calasanz",
+  "headline": "Pan caliente a las 6 y pedidos para la oficina",
+  "tagline": "Pandebonos, buñuelos, pan francés y tortas por encargo. Arma tu pedido y te lo tenemos listo o te lo llevamos.",
+  "description": "Panadería en Calasanz, Medellín. Pan del día, pandebonos, buñuelos, desayunos y tortas por encargo. Pedidos por WhatsApp.",
+  "ctaText": "Hacer pedido",
+  "whatsapp": "573005550107",
+  "address": "Cl. 50 #80-12",
+  "barrio": "Calasanz",
+  "city": "Medellín",
+  "landmark": "Esquina, frente a la iglesia.",
+  "facts": [
+    "Pan desde las 6 a. m.",
+    "Tortas por encargo",
+    "Domicilio en el barrio"
+  ],
+  "highlights": [
+    {
+      "t": "Pide y recoge sin fila",
+      "d": "Haz el pedido aquí y lo tenemos empacado cuando llegues."
+    },
+    {
+      "t": "Refrigerios para oficina",
+      "d": "Desde 10 personas, con un día de anticipación."
+    },
+    {
+      "t": "Tortas para cumpleaños",
+      "d": "Escoge sabor y tamaño. Con 2 días de anticipación."
+    }
+  ],
+  "catalog": {
+    "title": "Para pedir",
+    "intro": "Toca + para armar el pedido. Te confirmamos por WhatsApp.",
+    "mode": "cart",
+    "categories": [
+      {
+        "name": "Panadería",
+        "items": [
+          {
+            "name": "Pandebono",
+            "price": 2500,
+            "tag": "Recién salido"
+          },
+          {
+            "name": "Buñuelo",
+            "price": 2000
+          },
+          {
+            "name": "Pan francés",
+            "price": 1500
+          },
+          {
+            "name": "Pan de queso",
+            "price": 3000
+          },
+          {
+            "name": "Almojábana",
+            "price": 2500
+          }
+        ]
+      },
+      {
+        "name": "Desayunos",
+        "items": [
+          {
+            "name": "Desayuno paisa",
+            "desc": "Arepa con quesito, huevos pericos, chocolate y pan.",
+            "price": 14000
+          },
+          {
+            "name": "Calentado",
+            "desc": "Fríjoles, arroz, huevo, arepa y chocolate.",
+            "price": 15000
+          }
+        ]
+      },
+      {
+        "name": "Bebidas",
+        "items": [
+          {
+            "name": "Tinto",
+            "price": 1500
+          },
+          {
+            "name": "Café con leche",
+            "price": 3000
+          },
+          {
+            "name": "Chocolate",
+            "price": 3500
+          }
+        ]
+      },
+      {
+        "name": "Por encargo",
+        "items": [
+          {
+            "name": "Torta de chocolate (libra)",
+            "desc": "Unas 12 porciones.",
+            "price": 45000
+          },
+          {
+            "name": "Refrigerio oficina (por persona)",
+            "desc": "Pandebono o sándwich + bebida.",
+            "price": 7000
+          }
+        ]
+      }
+    ],
+    "note": "Precios de ejemplo para la demostración."
+  },
+  "delivery": {
+    "enabled": true,
+    "zones": "Calasanz y Calasanz Parte Alta",
+    "fee": 3000
+  },
+  "hours": {
+    "lun": [
+      [
+        "06:00",
+        "20:00"
+      ]
+    ],
+    "mar": [
+      [
+        "06:00",
+        "20:00"
+      ]
+    ],
+    "mie": [
+      [
+        "06:00",
+        "20:00"
+      ]
+    ],
+    "jue": [
+      [
+        "06:00",
+        "20:00"
+      ]
+    ],
+    "vie": [
+      [
+        "06:00",
+        "20:00"
+      ]
+    ],
+    "sab": [
+      [
+        "06:00",
+        "20:00"
+      ]
+    ],
+    "dom": [
+      [
+        "06:30",
+        "14:00"
+      ]
+    ]
+  },
+  "payments": [
+    "Efectivo",
+    "Nequi",
+    "Daviplata",
+    "Bre-B"
+  ],
+  "faq": [
+    {
+      "q": "¿A qué hora sale el pan?",
+      "a": "Pan francés y pandebonos desde las 6 a. m. y otra horneada a las 4 p. m."
+    },
+    {
+      "q": "¿Con cuánto tiempo pido una torta?",
+      "a": "Con 2 días. Para fin de semana, pídela antes del jueves."
+    }
+  ],
+  "messages": {
+    "hello": "Hola La Espiga, quiero hacer un pedido.",
+    "order": "Hola La Espiga, quiero este pedido:"
+  },
+  "theme": {
+    "p": "#7a3e12",
+    "s": "#a35a1f",
+    "a": "#f2c066",
+    "onA": "#2a1505",
+    "bg": "#fffaf2",
+    "soft": "#f8ecd9",
+    "ink": "#2a1505",
+    "bgDark": "#1a1008",
+    "softDark": "#2a1b0e",
+    "inkDark": "#fbf0e0",
+    "headFont": "Fraunces",
+    "bodyFont": "Source Sans 3",
+    "extraFont": "Caveat"
+  },
+  "about": "Panadería familiar desde 1998. El pandebono sale a las 6 de la mañana y a las 4 de la tarde, y el pan aliñado se hace con la receta de la abuela de la casa. Encargos de tortas con dos días de anticipación.",
+  "aboutTitle": "La panadería",
+  "embedMap": true,
+  "photos": {
+    "hero": "../../assets/photos/panaderia/hero.jpg",
+    "people": "../../assets/photos/panaderia/people.jpg",
+    "gallery": [
+      "../../assets/photos/panaderia/detail1.jpg",
+      "../../assets/photos/panaderia/detail2.jpg"
+    ],
+    "alt": {
+      "hero": "Vitrinas y mostrador de la panadería",
+      "people": "Panadero sacando pan del horno",
+      "g0": "Canasta con panes recién horneados",
+      "g1": "Estantería con pan del día"
+    },
+    "pos": {}
+  }
+}

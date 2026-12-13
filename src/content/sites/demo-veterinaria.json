@@ -1,0 +1,221 @@
+{
+  "path": "veterinaria",
+  "demo": true,
+  "niche": "veterinaria",
+  "nicheLabel": "una clínica veterinaria",
+  "schemaType": "VeterinaryCare",
+  "name": "Veterinaria Bigotes",
+  "headline": "Cuidamos a tu perro y a tu gato como si fueran nuestros",
+  "tagline": "Consulta, vacunas, baño y control de mascotas con diabetes en Calasanz. Pide la cita por WhatsApp en un minuto.",
+  "description": "Clínica veterinaria en Calasanz, Medellín. Consulta general, vacunación, peluquería y control de enfermedades crónicas. Citas por WhatsApp.",
+  "ctaText": "Pedir cita por WhatsApp",
+  "whatsapp": "573005550101",
+  "address": "Cra. 80 #48-20, local 3",
+  "barrio": "Calasanz",
+  "city": "Medellín",
+  "landmark": "Media cuadra arriba de la estación de buses de la 80.",
+  "facts": [
+    "Gatos y perros",
+    "Parqueadero en la calle",
+    "Pagos con Nequi"
+  ],
+  "highlights": [
+    {
+      "t": "Consultorio solo para gatos",
+      "d": "Sala aparte y sin ladridos, para que tu gato llegue menos estresado."
+    },
+    {
+      "t": "Control de diabetes",
+      "d": "Curvas de glucosa, ajuste de insulina y seguimiento por WhatsApp."
+    },
+    {
+      "t": "Recordatorio de vacunas",
+      "d": "Te escribimos cuando le toca la siguiente dosis."
+    }
+  ],
+  "catalog": {
+    "title": "Servicios y precios",
+    "intro": "Precios de referencia. El valor final depende del peso y del examen.",
+    "mode": "book",
+    "categories": [
+      {
+        "name": "Consulta",
+        "items": [
+          {
+            "name": "Consulta general",
+            "desc": "Examen completo, peso y plan de tratamiento.",
+            "price": 70000
+          },
+          {
+            "name": "Consulta felina",
+            "desc": "En el consultorio solo para gatos.",
+            "price": 75000,
+            "tag": "Gatos"
+          },
+          {
+            "name": "Control de glucosa",
+            "desc": "Curva de glucosa y ajuste de dosis de insulina.",
+            "price": 95000
+          }
+        ]
+      },
+      {
+        "name": "Prevención",
+        "items": [
+          {
+            "name": "Vacuna triple felina",
+            "desc": "Incluye carné de vacunación.",
+            "price": 65000
+          },
+          {
+            "name": "Vacuna múltiple canina",
+            "desc": "Incluye carné de vacunación.",
+            "price": 70000
+          },
+          {
+            "name": "Desparasitación",
+            "desc": "Interna y externa, según peso.",
+            "priceText": "Desde $35.000"
+          }
+        ]
+      },
+      {
+        "name": "Estética",
+        "items": [
+          {
+            "name": "Baño y secado",
+            "desc": "Perros pequeños y medianos.",
+            "priceText": "Desde $45.000"
+          },
+          {
+            "name": "Corte de uñas",
+            "desc": "Sin cita, en 10 minutos.",
+            "price": 15000
+          }
+        ]
+      }
+    ],
+    "note": "Precios de ejemplo para la demostración."
+  },
+  "booking": {
+    "enabled": true,
+    "title": "Pide tu cita",
+    "intro": "Elige el servicio, el día y la hora. Te confirmamos por WhatsApp.",
+    "services": [
+      "Consulta general",
+      "Consulta felina",
+      "Control de glucosa",
+      "Vacuna triple felina",
+      "Vacuna múltiple canina",
+      "Desparasitación",
+      "Baño y secado",
+      "Corte de uñas"
+    ],
+    "extraFields": [
+      "Nombre de la mascota",
+      "Especie y edad"
+    ],
+    "step": 30,
+    "daysAhead": 7
+  },
+  "hours": {
+    "lun": [
+      [
+        "08:00",
+        "18:00"
+      ]
+    ],
+    "mar": [
+      [
+        "08:00",
+        "18:00"
+      ]
+    ],
+    "mie": [
+      [
+        "08:00",
+        "18:00"
+      ]
+    ],
+    "jue": [
+      [
+        "08:00",
+        "18:00"
+      ]
+    ],
+    "vie": [
+      [
+        "08:00",
+        "18:00"
+      ]
+    ],
+    "sab": [
+      [
+        "09:00",
+        "14:00"
+      ]
+    ]
+  },
+  "hoursNote": "Domingos y festivos cerrado.",
+  "payments": [
+    "Efectivo",
+    "Nequi",
+    "Bancolombia",
+    "Daviplata",
+    "Tarjeta"
+  ],
+  "about": "Somos un equipo pequeño de veterinarios del barrio. Atendemos con calma, explicamos cada tratamiento y te mandamos por WhatsApp las indicaciones para la casa. Tenemos experiencia con gatos diabéticos y control de insulina.",
+  "aboutTitle": "Quiénes somos",
+  "faq": [
+    {
+      "q": "¿Atienden urgencias?",
+      "a": "En horario de atención sí. Escríbenos antes de venir para tener todo listo."
+    },
+    {
+      "q": "¿Tengo que pedir cita para cortar uñas?",
+      "a": "No. Corte de uñas y desparasitación se atienden por orden de llegada."
+    },
+    {
+      "q": "¿Qué debo traer a la primera consulta?",
+      "a": "El carné de vacunas si lo tienes y la lista de medicamentos que toma tu mascota."
+    }
+  ],
+  "messages": {
+    "hello": "Hola Veterinaria Bigotes, quiero información.",
+    "book": "Hola, quiero pedir una cita en Veterinaria Bigotes:",
+    "ask": "Hola, quiero información sobre: {item}"
+  },
+  "theme": {
+    "p": "#0f5e6e",
+    "s": "#1d8a99",
+    "a": "#ff7a45",
+    "onA": "#1b0f08",
+    "bg": "#ffffff",
+    "soft": "#eef6f7",
+    "ink": "#11262b",
+    "bgDark": "#0b1a1e",
+    "softDark": "#132a30",
+    "inkDark": "#e8f3f5",
+    "headFont": "Fraunces",
+    "bodyFont": "Source Sans 3"
+  },
+  "embedMap": true,
+  "photos": {
+    "hero": "../../assets/photos/veterinaria/hero.jpg",
+    "people": "../../assets/photos/veterinaria/people.jpg",
+    "gallery": [
+      "../../assets/photos/veterinaria/detail1.jpg",
+      "../../assets/photos/veterinaria/detail2.jpg"
+    ],
+    "alt": {
+      "hero": "Dos veterinarios atendiendo a un perro en la camilla",
+      "people": "Veterinario con un cachorro en el consultorio",
+      "g0": "Revisión de un gatito blanco con el fonendoscopio",
+      "g1": "Gato atigrado recibiendo caricias después de la consulta"
+    },
+    "pos": {
+      "hero": "40% 35%",
+      "g0": "40% 25%"
+    }
+  }
+}

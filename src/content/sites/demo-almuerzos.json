@@ -1,0 +1,206 @@
+{
+  "path": "almuerzos",
+  "demo": true,
+  "niche": "restaurante",
+  "nicheLabel": "un restaurante de almuerzos",
+  "schemaType": "Restaurant",
+  "name": "El Fogón de la 80",
+  "headline": "Almuerzo casero con sopa y jugo, a domicilio en Laureles y Calasanz",
+  "tagline": "Arma tu pedido aquí y nos llega por WhatsApp con el total listo. Sin apps y sin comisiones.",
+  "description": "Restaurante de almuerzos caseros en Laureles, Medellín. Menú del día, bandeja paisa y domicilios por WhatsApp.",
+  "ctaText": "Pedir por WhatsApp",
+  "whatsapp": "573005550103",
+  "address": "Cra. 80 #34-50",
+  "barrio": "Laureles",
+  "city": "Medellín",
+  "landmark": "Al lado de la droguería de la esquina.",
+  "facts": [
+    "Sopa y jugo incluidos",
+    "Domicilio en 35 min",
+    "Menú cambia a diario"
+  ],
+  "highlights": [
+    {
+      "t": "Sopa del día incluida",
+      "d": "Todos los almuerzos traen sopa, jugo natural y postre pequeño."
+    },
+    {
+      "t": "Domicilio directo",
+      "d": "Pides aquí, te confirmamos por WhatsApp y pagas al recibir."
+    },
+    {
+      "t": "Para la oficina",
+      "d": "Pedidos de 5 almuerzos o más con un día de anticipación."
+    }
+  ],
+  "catalog": {
+    "title": "Menú",
+    "intro": "Toca + para armar el pedido. Abajo aparece el total y lo envías por WhatsApp.",
+    "mode": "cart",
+    "categories": [
+      {
+        "name": "Almuerzos",
+        "items": [
+          {
+            "name": "Almuerzo del día",
+            "desc": "Sopa, arroz, fríjoles, carne del día, maduro, ensalada y jugo.",
+            "price": 18000,
+            "tag": "Hoy"
+          },
+          {
+            "name": "Bandeja paisa",
+            "desc": "Fríjoles, arroz, chicharrón, carne molida, huevo, maduro, arepa y aguacate.",
+            "price": 28000
+          },
+          {
+            "name": "Pechuga a la plancha",
+            "desc": "Con arroz, ensalada y papa criolla.",
+            "price": 20000
+          },
+          {
+            "name": "Almuerzo vegetariano",
+            "desc": "Lentejas, arroz integral, tortilla de verduras y ensalada.",
+            "price": 17000
+          }
+        ]
+      },
+      {
+        "name": "Para acompañar",
+        "items": [
+          {
+            "name": "Porción de chicharrón",
+            "price": 7000
+          },
+          {
+            "name": "Aguacate",
+            "price": 3000
+          },
+          {
+            "name": "Arepa con queso",
+            "price": 4000
+          }
+        ]
+      },
+      {
+        "name": "Bebidas",
+        "items": [
+          {
+            "name": "Jugo natural extra",
+            "desc": "Mora, lulo o mango.",
+            "price": 4000
+          },
+          {
+            "name": "Limonada de coco",
+            "price": 7000
+          },
+          {
+            "name": "Gaseosa 400 ml",
+            "price": 3500
+          }
+        ]
+      }
+    ],
+    "note": "Precios de ejemplo para la demostración."
+  },
+  "delivery": {
+    "enabled": true,
+    "zones": "Laureles, Calasanz, La América y Estadio",
+    "fee": 4000
+  },
+  "hours": {
+    "lun": [
+      [
+        "11:30",
+        "15:30"
+      ]
+    ],
+    "mar": [
+      [
+        "11:30",
+        "15:30"
+      ]
+    ],
+    "mie": [
+      [
+        "11:30",
+        "15:30"
+      ]
+    ],
+    "jue": [
+      [
+        "11:30",
+        "15:30"
+      ]
+    ],
+    "vie": [
+      [
+        "11:30",
+        "15:30"
+      ]
+    ],
+    "sab": [
+      [
+        "12:00",
+        "16:00"
+      ]
+    ]
+  },
+  "hoursNote": "Pedidos para oficina hasta las 10 a. m. del mismo día.",
+  "payments": [
+    "Efectivo",
+    "Nequi",
+    "Bancolombia",
+    "Bre-B"
+  ],
+  "faq": [
+    {
+      "q": "¿Cuánto se demora el domicilio?",
+      "a": "Entre 25 y 45 minutos según la zona y la hora."
+    },
+    {
+      "q": "¿Puedo cambiar algo del almuerzo?",
+      "a": "Sí. Escríbelo en el mensaje del pedido y lo ajustamos."
+    },
+    {
+      "q": "¿Hacen almuerzos para empresas?",
+      "a": "Sí, desde 5 almuerzos. Escríbenos el día anterior."
+    }
+  ],
+  "messages": {
+    "hello": "Hola El Fogón de la 80, ¿cuál es el menú de hoy?",
+    "order": "Hola El Fogón de la 80, quiero hacer este pedido:"
+  },
+  "theme": {
+    "p": "#b8321f",
+    "s": "#d9542f",
+    "a": "#f6b21a",
+    "onA": "#2a1606",
+    "bg": "#fffaf3",
+    "soft": "#fbeedd",
+    "ink": "#2a1606",
+    "bgDark": "#1a0f0a",
+    "softDark": "#2a1a12",
+    "inkDark": "#fbefe2",
+    "headFont": "Bitter",
+    "bodyFont": "Source Sans 3",
+    "extraFont": "Caveat"
+  },
+  "about": "Abrimos en 2014 con seis mesas y una olla de frijoles. Hoy son doce mesas y la misma olla. Cocinamos cada mañana desde las 6 con mercado de la placita de Florida, y lo que no se vende se dona al hogar de la 33.",
+  "aboutTitle": "La cocina",
+  "embedMap": true,
+  "photos": {
+    "hero": "../../assets/photos/almuerzos/hero.jpg",
+    "people": "../../assets/photos/almuerzos/people.jpg",
+    "gallery": [
+      "../../assets/photos/almuerzos/detail1.jpg",
+      "../../assets/photos/almuerzos/detail2.jpg"
+    ],
+    "alt": {
+      "hero": "Cocina abierta del restaurante con la barra de servicio",
+      "people": "Cocinera revolviendo una olla grande en la cocina",
+      "g0": "Plato con carne molida, arroz, huevo frito y tajadas de maduro",
+      "g1": "Bandeja con arroz, chorizo y acompañantes"
+    },
+    "pos": {}
+  }
+}

@@ -1,0 +1,179 @@
+{
+  "path": "taller",
+  "demo": true,
+  "niche": "taller",
+  "nicheLabel": "un taller mecánico",
+  "schemaType": "AutoRepair",
+  "name": "Taller Mecánico Los Colores",
+  "headline": "Su carro revisado y con precio claro antes de tocarlo",
+  "tagline": "Mecánica general, frenos, aceite y sincronización. Mándenos foto o video del problema por WhatsApp y le damos un estimado.",
+  "description": "Taller mecánico en Los Colores, Medellín. Cambio de aceite, frenos, suspensión, sincronización y diagnóstico con escáner.",
+  "ctaText": "Cotizar por WhatsApp",
+  "whatsapp": "573005550104",
+  "address": "Cl. 53 #76-30",
+  "barrio": "Los Colores",
+  "city": "Medellín",
+  "landmark": "Bajando por la 53, después del semáforo.",
+  "facts": [
+    "Diagnóstico con escáner",
+    "Le mostramos las piezas cambiadas",
+    "Garantía por escrito"
+  ],
+  "highlights": [
+    {
+      "t": "Precio antes de empezar",
+      "d": "Le mandamos el presupuesto por WhatsApp y no tocamos nada sin su sí."
+    },
+    {
+      "t": "Fotos del trabajo",
+      "d": "Le enviamos fotos de lo que encontramos y de las piezas cambiadas."
+    },
+    {
+      "t": "Recordatorio de aceite",
+      "d": "Le avisamos cuando le toque el próximo cambio."
+    }
+  ],
+  "catalog": {
+    "title": "Servicios",
+    "intro": "Precios de referencia para carros pequeños y medianos. Le confirmamos según el modelo.",
+    "mode": "ask",
+    "categories": [
+      {
+        "name": "Mantenimiento",
+        "items": [
+          {
+            "name": "Cambio de aceite y filtro",
+            "desc": "Aceite sintético o semisintético, según su carro.",
+            "priceText": "Desde $160.000",
+            "tag": "El más pedido"
+          },
+          {
+            "name": "Sincronización",
+            "desc": "Bujías, filtros y limpieza de inyectores.",
+            "priceText": "Desde $280.000"
+          },
+          {
+            "name": "Revisión antes de la tecnomecánica",
+            "desc": "Le decimos qué arreglar para pasar a la primera.",
+            "price": 60000
+          }
+        ]
+      },
+      {
+        "name": "Reparación",
+        "items": [
+          {
+            "name": "Pastillas de freno",
+            "desc": "Delanteras, mano de obra incluida.",
+            "priceText": "Desde $180.000"
+          },
+          {
+            "name": "Suspensión",
+            "desc": "Revisión de amortiguadores, tijeras y terminales.",
+            "priceText": "Cotizar"
+          },
+          {
+            "name": "Diagnóstico con escáner",
+            "desc": "Luz de check encendida, fallas eléctricas.",
+            "price": 70000
+          }
+        ]
+      }
+    ],
+    "note": "Precios de ejemplo para la demostración."
+  },
+  "hours": {
+    "lun": [
+      [
+        "07:30",
+        "17:30"
+      ]
+    ],
+    "mar": [
+      [
+        "07:30",
+        "17:30"
+      ]
+    ],
+    "mie": [
+      [
+        "07:30",
+        "17:30"
+      ]
+    ],
+    "jue": [
+      [
+        "07:30",
+        "17:30"
+      ]
+    ],
+    "vie": [
+      [
+        "07:30",
+        "17:30"
+      ]
+    ],
+    "sab": [
+      [
+        "08:00",
+        "13:00"
+      ]
+    ]
+  },
+  "payments": [
+    "Efectivo",
+    "Nequi",
+    "Bancolombia",
+    "Tarjeta"
+  ],
+  "faq": [
+    {
+      "q": "¿Necesito cita?",
+      "a": "Para cambio de aceite no. Para reparaciones, escríbanos antes para tener el puesto libre."
+    },
+    {
+      "q": "¿Cuánto se demora un cambio de aceite?",
+      "a": "Unos 40 minutos. Puede esperar aquí."
+    },
+    {
+      "q": "¿Dan garantía?",
+      "a": "Sí, por escrito: 3 meses en mano de obra. Las piezas tienen la garantía del fabricante."
+    }
+  ],
+  "messages": {
+    "hello": "Hola Taller Los Colores, quiero cotizar un arreglo.",
+    "ask": "Hola, quiero cotizar: {item}. Mi carro es (marca, modelo y año):"
+  },
+  "theme": {
+    "p": "#1c2a39",
+    "s": "#2f4a63",
+    "a": "#ffb703",
+    "onA": "#1c1404",
+    "bg": "#ffffff",
+    "soft": "#eef1f5",
+    "ink": "#121a23",
+    "bgDark": "#0d131a",
+    "softDark": "#18222d",
+    "inkDark": "#eef2f6",
+    "headFont": "Barlow Condensed",
+    "bodyFont": "Barlow"
+  },
+  "about": "Taller de la familia desde 2005. Antes de tocar el carro te mandamos por WhatsApp el diagnóstico con fotos y el precio. Si no lo apruebas, no se hace nada y no pagas la revisión.",
+  "aboutTitle": "El taller",
+  "embedMap": true,
+  "photos": {
+    "hero": "../../assets/photos/taller/hero.jpg",
+    "people": "../../assets/photos/taller/people.jpg",
+    "gallery": [
+      "../../assets/photos/taller/detail1.jpg",
+      "../../assets/photos/taller/detail2.jpg"
+    ],
+    "alt": {
+      "hero": "Banco de trabajo y pared de herramientas del taller",
+      "people": "Mecánico revisando el cableado del tablero de un carro",
+      "g0": "Mecánico ajustando el motor con una llave de copa",
+      "g1": "Alicates y llaves colgados en la pared"
+    },
+    "pos": {}
+  }
+}

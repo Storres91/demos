@@ -1,0 +1,195 @@
+{
+  "path": "unas",
+  "demo": true,
+  "niche": "unas",
+  "nicheLabel": "un salón de uñas",
+  "schemaType": "NailSalon",
+  "name": "Estudio de Uñas Coral",
+  "headline": "Tus uñas listas, con cita y sin esperar",
+  "tagline": "Semipermanente, acrílicas, press-on y pedicure spa en Floresta. Escoge diseño, día y hora desde tu celular.",
+  "description": "Salón de uñas en Floresta, Medellín. Semipermanente, acrílicas, pedicure spa y diseños. Reserva tu cita por WhatsApp.",
+  "ctaText": "Reservar cita",
+  "whatsapp": "573005550105",
+  "address": "Cra. 86 #47D-21, segundo piso",
+  "barrio": "Floresta",
+  "city": "Medellín",
+  "landmark": "A dos cuadras de la estación Floresta del Metro.",
+  "facts": [
+    "Material esterilizado",
+    "Diseños personalizados",
+    "Cerca al Metro"
+  ],
+  "highlights": [
+    {
+      "t": "Herramientas esterilizadas",
+      "d": "Kit sellado por cliente. Lo abrimos frente a ti."
+    },
+    {
+      "t": "Diseño a tu gusto",
+      "d": "Mándanos la foto del diseño y te decimos el precio antes."
+    },
+    {
+      "t": "Retoque en 5 días",
+      "d": "Si se levanta una uña en los primeros 5 días, la arreglamos gratis."
+    }
+  ],
+  "catalog": {
+    "title": "Servicios",
+    "mode": "book",
+    "categories": [
+      {
+        "name": "Manos",
+        "items": [
+          {
+            "name": "Semipermanente",
+            "desc": "Limpieza, esmaltado semipermanente y un diseño sencillo.",
+            "price": 45000,
+            "tag": "El más pedido"
+          },
+          {
+            "name": "Acrílicas",
+            "desc": "Largo y forma a elegir.",
+            "priceText": "Desde $90.000"
+          },
+          {
+            "name": "Press-on",
+            "desc": "Uñas a la medida, reutilizables.",
+            "price": 70000
+          },
+          {
+            "name": "Retiro",
+            "desc": "Semipermanente o acrílico.",
+            "price": 15000
+          }
+        ]
+      },
+      {
+        "name": "Pies",
+        "items": [
+          {
+            "name": "Pedicure spa",
+            "desc": "Exfoliación, hidratación y esmaltado.",
+            "price": 50000
+          },
+          {
+            "name": "Pedicure tradicional",
+            "price": 30000
+          }
+        ]
+      }
+    ],
+    "note": "Precios de ejemplo para la demostración."
+  },
+  "booking": {
+    "enabled": true,
+    "title": "Reserva tu cita",
+    "services": [
+      "Semipermanente",
+      "Acrílicas",
+      "Press-on",
+      "Retiro",
+      "Pedicure spa",
+      "Pedicure tradicional"
+    ],
+    "staff": [
+      "Valentina",
+      "Laura"
+    ],
+    "staffLabel": "Manicurista",
+    "extraFields": [
+      "Diseño o referencia (opcional)"
+    ],
+    "step": 60,
+    "daysAhead": 7
+  },
+  "hours": {
+    "mar": [
+      [
+        "10:00",
+        "19:00"
+      ]
+    ],
+    "mie": [
+      [
+        "10:00",
+        "19:00"
+      ]
+    ],
+    "jue": [
+      [
+        "10:00",
+        "19:00"
+      ]
+    ],
+    "vie": [
+      [
+        "10:00",
+        "20:00"
+      ]
+    ],
+    "sab": [
+      [
+        "09:00",
+        "18:00"
+      ]
+    ]
+  },
+  "hoursNote": "Lunes y domingos cerrado.",
+  "payments": [
+    "Efectivo",
+    "Nequi",
+    "Daviplata",
+    "Bre-B"
+  ],
+  "faq": [
+    {
+      "q": "¿Cuánto dura el semipermanente?",
+      "a": "Entre 2 y 3 semanas, según el cuidado."
+    },
+    {
+      "q": "¿Puedo llevar mi diseño?",
+      "a": "Sí. Mándanos la foto al reservar y te confirmamos precio y tiempo."
+    },
+    {
+      "q": "¿Si llego tarde?",
+      "a": "Te esperamos 15 minutos. Después puede que tengamos que reprogramar."
+    }
+  ],
+  "messages": {
+    "hello": "Hola Coral, quiero reservar una cita.",
+    "book": "Hola Coral, quiero reservar:"
+  },
+  "theme": {
+    "p": "#c2185b",
+    "s": "#e04e85",
+    "a": "#ffd166",
+    "onA": "#3b1022",
+    "onP": "#ffffff",
+    "bg": "#fffafb",
+    "soft": "#fdeef3",
+    "ink": "#2b0f1a",
+    "bgDark": "#1a0c12",
+    "softDark": "#2a141d",
+    "inkDark": "#fdeff4",
+    "headFont": "Playfair Display",
+    "bodyFont": "DM Sans"
+  },
+  "about": "Estudio pequeño, de cita previa, con dos manicuristas. Esterilizamos las herramientas en autoclave después de cada clienta y usamos limas nuevas siempre. Nada de afán: cada cita tiene su tiempo completo.",
+  "aboutTitle": "El estudio",
+  "embedMap": true,
+  "photos": {
+    "hero": "../../assets/photos/unas/hero.jpg",
+    "people": "../../assets/photos/unas/people.jpg",
+    "gallery": [
+      "../../assets/photos/unas/detail1.jpg",
+      "../../assets/photos/unas/detail2.jpg"
+    ],
+    "alt": {
+      "hero": "Mesas de manicure y pared de esmaltes del estudio",
+      "people": "Manicurista arreglando las uñas de una clienta",
+      "g0": "Manicurista aplicando esmalte",
+      "g1": "Estantería con esmaltes de colores"
+    },
+    "pos": {}
+  }
+}

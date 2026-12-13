@@ -1,0 +1,218 @@
+{
+  "path": "barberia",
+  "demo": true,
+  "niche": "barberia",
+  "nicheLabel": "una barbería",
+  "schemaType": "BarberShop",
+  "name": "Barbería La Navaja 80",
+  "headline": "Tu corte a la hora que escojas, sin hacer fila",
+  "tagline": "Corte, barba y cejas en La América. Reserva tu turno con tu barbero favorito desde el celular.",
+  "description": "Barbería en La América, Medellín. Cortes clásicos y modernos, barba con toalla caliente y cejas. Reserva por WhatsApp.",
+  "ctaText": "Reservar turno",
+  "whatsapp": "573005550102",
+  "address": "Cl. 44 #82-15",
+  "barrio": "La América",
+  "city": "Medellín",
+  "landmark": "Frente al parque de La América.",
+  "facts": [
+    "Sin fila con reserva",
+    "Abierto domingos",
+    "Wifi y tinto"
+  ],
+  "highlights": [
+    {
+      "t": "Reserva con tu barbero",
+      "d": "Escoge con quién y a qué hora. Llegas y te sientas."
+    },
+    {
+      "t": "Barba con toalla caliente",
+      "d": "Perfilado con navaja y aceite al final."
+    },
+    {
+      "t": "Plan mensual",
+      "d": "Cuatro cortes al mes a precio fijo para los clientes de siempre."
+    }
+  ],
+  "catalog": {
+    "title": "Servicios",
+    "mode": "book",
+    "categories": [
+      {
+        "name": "Cortes",
+        "items": [
+          {
+            "name": "Corte clásico",
+            "desc": "Tijera y máquina, lavado incluido.",
+            "price": 25000
+          },
+          {
+            "name": "Corte + diseño",
+            "desc": "Líneas o figura a mano alzada.",
+            "price": 32000,
+            "tag": "El más pedido"
+          },
+          {
+            "name": "Corte niño",
+            "desc": "Hasta 12 años.",
+            "price": 20000
+          }
+        ]
+      },
+      {
+        "name": "Barba",
+        "items": [
+          {
+            "name": "Barba completa",
+            "desc": "Perfilado con navaja y toalla caliente.",
+            "price": 20000
+          },
+          {
+            "name": "Corte + barba",
+            "desc": "El combo completo.",
+            "price": 40000
+          },
+          {
+            "name": "Cejas",
+            "desc": "Con cuchilla.",
+            "price": 8000
+          }
+        ]
+      },
+      {
+        "name": "Planes",
+        "items": [
+          {
+            "name": "Plan mensual",
+            "desc": "4 cortes clásicos en el mes.",
+            "price": 85000
+          }
+        ]
+      }
+    ],
+    "note": "Precios de ejemplo para la demostración."
+  },
+  "booking": {
+    "enabled": true,
+    "title": "Reserva tu turno",
+    "intro": "Escoge servicio, barbero, día y hora. Te confirmamos por WhatsApp.",
+    "services": [
+      "Corte clásico",
+      "Corte + diseño",
+      "Corte niño",
+      "Barba completa",
+      "Corte + barba",
+      "Cejas",
+      "Plan mensual"
+    ],
+    "staff": [
+      "Andrés",
+      "Kevin",
+      "Mateo"
+    ],
+    "staffLabel": "Barbero",
+    "step": 45,
+    "daysAhead": 6
+  },
+  "hours": {
+    "lun": [
+      [
+        "10:00",
+        "20:00"
+      ]
+    ],
+    "mar": [
+      [
+        "10:00",
+        "20:00"
+      ]
+    ],
+    "mie": [
+      [
+        "10:00",
+        "20:00"
+      ]
+    ],
+    "jue": [
+      [
+        "10:00",
+        "20:00"
+      ]
+    ],
+    "vie": [
+      [
+        "09:00",
+        "21:00"
+      ]
+    ],
+    "sab": [
+      [
+        "09:00",
+        "21:00"
+      ]
+    ],
+    "dom": [
+      [
+        "10:00",
+        "15:00"
+      ]
+    ]
+  },
+  "payments": [
+    "Efectivo",
+    "Nequi",
+    "Daviplata",
+    "Bre-B"
+  ],
+  "faq": [
+    {
+      "q": "¿Atienden sin reserva?",
+      "a": "Sí, si hay un barbero libre. Con reserva no esperas."
+    },
+    {
+      "q": "¿Qué pasa si llego tarde?",
+      "a": "Guardamos el turno 10 minutos. Si vas a llegar tarde, avísanos por WhatsApp."
+    },
+    {
+      "q": "¿Cómo funciona el plan mensual?",
+      "a": "Pagas al inicio del mes y tienes 4 cortes clásicos para usar en ese mes."
+    }
+  ],
+  "messages": {
+    "hello": "Hola La Navaja 80, quiero reservar un turno.",
+    "book": "Hola, quiero reservar un turno en La Navaja 80:"
+  },
+  "theme": {
+    "p": "#17171c",
+    "s": "#2b2b33",
+    "a": "#e63946",
+    "onA": "#ffffff",
+    "bg": "#f7f5f2",
+    "soft": "#ebe7e1",
+    "ink": "#17171c",
+    "bgDark": "#0f0f12",
+    "softDark": "#1d1d23",
+    "inkDark": "#f3f1ee",
+    "headFont": "Oswald",
+    "bodyFont": "Archivo"
+  },
+  "about": "Andrés montó la barbería en 2016 en un local de dos sillas frente al parque. Hoy somos tres barberos, pero se sigue trabajando igual: sin afán, con toalla caliente y con la cita a la hora que te dijimos.",
+  "aboutTitle": "La barbería",
+  "embedMap": true,
+  "photos": {
+    "hero": "../../assets/photos/barberia/hero.jpg",
+    "people": "../../assets/photos/barberia/people.jpg",
+    "gallery": [
+      "../../assets/photos/barberia/detail1.jpg",
+      "../../assets/photos/barberia/detail2.jpg"
+    ],
+    "alt": {
+      "hero": "Sillas de barbero frente a los espejos del local",
+      "people": "Barbero haciendo un corte con máquina",
+      "g0": "Desvanecido hecho a máquina y tijera",
+      "g1": "Máquinas de cortar colgadas en la pared del local"
+    },
+    "pos": {
+      "people": "50% 75%"
+    }
+  }
+}

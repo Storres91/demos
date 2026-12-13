@@ -1,0 +1,184 @@
+{
+  "path": "gimnasio",
+  "demo": true,
+  "niche": "gimnasio",
+  "nicheLabel": "un gimnasio de barrio",
+  "schemaType": "ExerciseGym",
+  "name": "Gimnasio Fuerza 80",
+  "headline": "Entrena cerca de casa, con plan y entrenador incluido",
+  "tagline": "Pesas, funcional y clases grupales en La América. Agenda tu clase de prueba gratis por WhatsApp.",
+  "description": "Gimnasio de barrio en La América, Medellín. Pesas, entrenamiento funcional, clases grupales y entrenador incluido. Clase de prueba gratis.",
+  "ctaText": "Agendar clase de prueba",
+  "whatsapp": "573005550108",
+  "address": "Cra. 82 #45-60, segundo piso",
+  "barrio": "La América",
+  "city": "Medellín",
+  "landmark": "Encima de la droguería.",
+  "facts": [
+    "Clase de prueba gratis",
+    "Entrenador incluido",
+    "Sin matrícula"
+  ],
+  "highlights": [
+    {
+      "t": "Plan de entrenamiento",
+      "d": "Te hacemos una valoración y una rutina para tu objetivo."
+    },
+    {
+      "t": "Clases grupales",
+      "d": "Funcional, rumba y abdomen, incluidas en la mensualidad."
+    },
+    {
+      "t": "Sin matrícula ni permanencia",
+      "d": "Pagas el mes y ya."
+    }
+  ],
+  "catalog": {
+    "title": "Planes",
+    "mode": "book",
+    "categories": [
+      {
+        "name": "Planes",
+        "items": [
+          {
+            "name": "Mensualidad",
+            "desc": "Acceso ilimitado, clases grupales y entrenador.",
+            "price": 90000,
+            "tag": "El más elegido"
+          },
+          {
+            "name": "Trimestre",
+            "desc": "Tres meses pagando por adelantado.",
+            "price": 240000
+          },
+          {
+            "name": "Tiquetera 12 entradas",
+            "desc": "Vence en 60 días.",
+            "price": 70000
+          },
+          {
+            "name": "Día",
+            "price": 10000
+          },
+          {
+            "name": "Clase de prueba",
+            "desc": "Gratis, una por persona.",
+            "price": 0
+          }
+        ]
+      }
+    ],
+    "note": "Precios de ejemplo para la demostración."
+  },
+  "booking": {
+    "enabled": true,
+    "title": "Agenda tu clase de prueba",
+    "intro": "Escoge el día y la hora. Te esperamos con ropa cómoda y agua.",
+    "services": [
+      "Clase de prueba",
+      "Valoración física",
+      "Clase funcional",
+      "Rumba"
+    ],
+    "step": 60,
+    "daysAhead": 7
+  },
+  "hours": {
+    "lun": [
+      [
+        "05:00",
+        "22:00"
+      ]
+    ],
+    "mar": [
+      [
+        "05:00",
+        "22:00"
+      ]
+    ],
+    "mie": [
+      [
+        "05:00",
+        "22:00"
+      ]
+    ],
+    "jue": [
+      [
+        "05:00",
+        "22:00"
+      ]
+    ],
+    "vie": [
+      [
+        "05:00",
+        "21:00"
+      ]
+    ],
+    "sab": [
+      [
+        "07:00",
+        "14:00"
+      ]
+    ],
+    "dom": [
+      [
+        "08:00",
+        "12:00"
+      ]
+    ]
+  },
+  "payments": [
+    "Efectivo",
+    "Nequi",
+    "Bancolombia",
+    "Bre-B"
+  ],
+  "faq": [
+    {
+      "q": "¿Hay matrícula?",
+      "a": "No. Solo pagas el plan que escojas."
+    },
+    {
+      "q": "¿Necesito experiencia?",
+      "a": "No. El entrenador te enseña la técnica desde el primer día."
+    }
+  ],
+  "messages": {
+    "hello": "Hola Fuerza 80, quiero información de los planes.",
+    "book": "Hola Fuerza 80, quiero agendar:"
+  },
+  "theme": {
+    "p": "#111111",
+    "s": "#262626",
+    "a": "#c6ff00",
+    "onA": "#111111",
+    "bg": "#ffffff",
+    "soft": "#f0f0f0",
+    "ink": "#111111",
+    "bgDark": "#0b0b0b",
+    "softDark": "#1a1a1a",
+    "inkDark": "#f2f2f2",
+    "headFont": "Anton",
+    "bodyFont": "Archivo"
+  },
+  "about": "Somos un gimnasio de barrio, no una cadena. Abrimos en 2018 en el segundo piso de la panadería, y los entrenadores son los mismos desde entonces. Aquí te saludan por el nombre y te corrigen la postura.",
+  "aboutTitle": "El gimnasio",
+  "embedMap": true,
+  "photos": {
+    "hero": "../../assets/photos/gimnasio/hero.jpg",
+    "people": "../../assets/photos/gimnasio/people.jpg",
+    "gallery": [
+      "../../assets/photos/gimnasio/detail1.jpg",
+      "../../assets/photos/gimnasio/detail2.jpg"
+    ],
+    "alt": {
+      "hero": "Sala de máquinas del gimnasio",
+      "people": "Entrenadora corrigiendo la postura de un alumno haciendo flexiones",
+      "g0": "Pesas rusas en el piso de entrenamiento",
+      "g1": "Mano sosteniendo una mancuerna"
+    },
+    "pos": {
+      "g0": "65% 50%"
+    }
+  }
+}

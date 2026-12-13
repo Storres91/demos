@@ -1,0 +1,224 @@
+{
+  "path": "odontologia",
+  "demo": true,
+  "niche": "odontologia",
+  "nicheLabel": "un consultorio odontológico",
+  "schemaType": "Dentist",
+  "name": "Consultorio Dental Sonría",
+  "headline": "Odontología sin miedo y con precios claros",
+  "tagline": "Valoración, limpieza, resinas, blanqueamiento y ortodoncia en Laureles. Agenda tu valoración por WhatsApp.",
+  "description": "Consultorio odontológico en Laureles, Medellín. Valoración, profilaxis, resinas, blanqueamiento y ortodoncia. Citas por WhatsApp.",
+  "ctaText": "Agendar valoración",
+  "whatsapp": "573005550106",
+  "address": "Cra. 70 #44-45, consultorio 204",
+  "barrio": "Laureles",
+  "city": "Medellín",
+  "landmark": "Edificio con parqueadero de visitantes.",
+  "facts": [
+    "Valoración con radiografía",
+    "Planes de pago",
+    "Parqueadero"
+  ],
+  "highlights": [
+    {
+      "t": "Presupuesto por escrito",
+      "d": "Después de la valoración te entregamos el plan y el valor completo."
+    },
+    {
+      "t": "Pago por etapas",
+      "d": "Los tratamientos largos se pagan por citas, sin intereses."
+    },
+    {
+      "t": "Atención sin afán",
+      "d": "Citas de 45 minutos para explicarte cada paso."
+    }
+  ],
+  "catalog": {
+    "title": "Tratamientos",
+    "intro": "Precios de referencia. El valor final se define en la valoración.",
+    "mode": "book",
+    "categories": [
+      {
+        "name": "General",
+        "items": [
+          {
+            "name": "Valoración",
+            "desc": "Examen completo y plan de tratamiento.",
+            "price": 50000,
+            "tag": "Empieza aquí"
+          },
+          {
+            "name": "Limpieza (profilaxis)",
+            "desc": "Detartraje y pulido.",
+            "price": 120000
+          },
+          {
+            "name": "Resina",
+            "desc": "Por superficie.",
+            "priceText": "Desde $110.000"
+          }
+        ]
+      },
+      {
+        "name": "Estética",
+        "items": [
+          {
+            "name": "Blanqueamiento en consultorio",
+            "desc": "Una sesión, con valoración previa.",
+            "price": 450000
+          },
+          {
+            "name": "Diseño de sonrisa",
+            "priceText": "Según valoración"
+          }
+        ]
+      },
+      {
+        "name": "Ortodoncia",
+        "items": [
+          {
+            "name": "Brackets convencionales",
+            "desc": "Instalación. Controles mensuales aparte.",
+            "priceText": "Desde $1.200.000"
+          },
+          {
+            "name": "Control mensual",
+            "price": 90000
+          }
+        ]
+      }
+    ],
+    "note": "Precios de ejemplo para la demostración."
+  },
+  "booking": {
+    "enabled": true,
+    "title": "Agenda tu cita",
+    "services": [
+      "Valoración",
+      "Limpieza (profilaxis)",
+      "Resina",
+      "Blanqueamiento en consultorio",
+      "Control de ortodoncia",
+      "Urgencia (dolor)"
+    ],
+    "extraFields": [
+      "¿Tienes alguna molestia?"
+    ],
+    "step": 45,
+    "daysAhead": 10
+  },
+  "hours": {
+    "lun": [
+      [
+        "08:00",
+        "12:00"
+      ],
+      [
+        "14:00",
+        "18:00"
+      ]
+    ],
+    "mar": [
+      [
+        "08:00",
+        "12:00"
+      ],
+      [
+        "14:00",
+        "18:00"
+      ]
+    ],
+    "mie": [
+      [
+        "08:00",
+        "12:00"
+      ],
+      [
+        "14:00",
+        "18:00"
+      ]
+    ],
+    "jue": [
+      [
+        "08:00",
+        "12:00"
+      ],
+      [
+        "14:00",
+        "18:00"
+      ]
+    ],
+    "vie": [
+      [
+        "08:00",
+        "12:00"
+      ],
+      [
+        "14:00",
+        "18:00"
+      ]
+    ],
+    "sab": [
+      [
+        "08:00",
+        "12:00"
+      ]
+    ]
+  },
+  "payments": [
+    "Efectivo",
+    "Tarjeta",
+    "Bancolombia",
+    "Nequi"
+  ],
+  "faq": [
+    {
+      "q": "¿Atienden urgencias?",
+      "a": "Sí, en horario de atención. Escríbenos y te damos la primera hora libre."
+    },
+    {
+      "q": "¿Reciben EPS o prepagada?",
+      "a": "Somos consulta particular. Te damos factura para reembolso si tu plan lo permite."
+    },
+    {
+      "q": "¿Puedo pagar la ortodoncia por cuotas?",
+      "a": "Sí. La instalación se puede dividir y los controles se pagan cada mes."
+    }
+  ],
+  "messages": {
+    "hello": "Hola Consultorio Sonría, quiero agendar una valoración.",
+    "book": "Hola, quiero agendar una cita en Consultorio Sonría:"
+  },
+  "theme": {
+    "p": "#0a5c8a",
+    "s": "#1784c1",
+    "a": "#ff6f59",
+    "onA": "#ffffff",
+    "bg": "#ffffff",
+    "soft": "#edf5fa",
+    "ink": "#0c2233",
+    "bgDark": "#081621",
+    "softDark": "#11283a",
+    "inkDark": "#eaf4fb",
+    "headFont": "Newsreader",
+    "bodyFont": "Source Sans 3"
+  },
+  "about": "Consultorio de dos sillas en Laureles, con el mismo odontólogo desde 2011. Te explicamos el tratamiento antes de empezar, con el precio por escrito, y si no lo necesitas te lo decimos.",
+  "aboutTitle": "El consultorio",
+  "embedMap": true,
+  "photos": {
+    "hero": "../../assets/photos/odontologia/hero.jpg",
+    "people": "../../assets/photos/odontologia/people.jpg",
+    "gallery": [
+      "../../assets/photos/odontologia/detail1.jpg",
+      "../../assets/photos/odontologia/detail2.jpg"
+    ],
+    "alt": {
+      "hero": "Consultorio con la unidad odontológica",
+      "people": "Odontólogo explicando un tratamiento a una paciente",
+      "g0": "Odontólogo mostrando un modelo dental",
+      "g1": "Instrumental de revisión sobre la bandeja"
+    },
+    "pos": {}
+  }
+}
