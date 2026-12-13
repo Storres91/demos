@@ -1,0 +1,15 @@
+---
+import { getCollection } from 'astro:content';
+import SitePage from '../../components/SitePage.astro';
+import { routeOf } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const only = import.meta.env.ONLY_SITE;
+  const all = await getCollection('sites');
+  return all
+    .filter((e) => !only || routeOf(e) === only || e.id === only)
+    .map((entry) => ({ params: { site: routeOf(entry) }, props: { entry } }));
+}
+const { entry } = Astro.props;
+---
+<SitePage entry={entry} />
