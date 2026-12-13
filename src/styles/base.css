@@ -138,4 +138,10 @@ dialog::backdrop{background:#0009}
 .bubble{background:#d9fdd3;color:#111;border-radius:8px 8px 2px 8px;padding:10px 12px;white-space:pre-wrap;font-size:15px;margin:14px 0}
 
 /* Modo oscuro: los enlaces de color primario pasan al acento para mantener contraste */
-@media(prefers-color-scheme:dark){:is(.lnk,.it .nm em,header .wa-top){color:var(--a)}table.hours tr.today td:first-child::after{color:var(--a)}}
+:root[data-mode=light]{color-scheme:light}:root[data-mode=dark]{color-scheme:dark}
+[data-mode=dark] :is(.lnk,.it .nm em,header .wa-top),[data-mode=dark] table.hours tr.today td:first-child::after{color:var(--a)}
+/* Sin JavaScript: sigue el sistema */
+@media(prefers-color-scheme:dark){:root:not([data-mode]) :is(.lnk,.it .nm em,header .wa-top){color:var(--a)}}
+.mode{flex:none;width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--rule);border-radius:50%;background:none;color:inherit;cursor:pointer;padding:0}
+.mode svg{width:18px;height:18px}
+.mode .sun,[data-mode=dark] .mode .moon{display:none}[data-mode=dark] .mode .sun{display:block}
