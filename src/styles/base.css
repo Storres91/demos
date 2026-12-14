@@ -142,6 +142,7 @@ dialog::backdrop{background:#0009}
 [data-mode=dark] :is(.lnk,.it .nm em,header .wa-top),[data-mode=dark] table.hours tr.today td:first-child::after{color:var(--a)}
 /* Sin JavaScript: sigue el sistema */
 @media(prefers-color-scheme:dark){:root:not([data-mode]) :is(.lnk,.it .nm em,header .wa-top){color:var(--a)}}
-.mode{flex:none;width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--rule);border-radius:50%;background:none;color:inherit;cursor:pointer;padding:0}
-.mode svg{width:18px;height:18px}
+.mode{position:fixed;right:20px;bottom:84px;z-index:25;width:48px;height:48px;display:grid;place-items:center;border:1px solid var(--rule);border-radius:50%;background:var(--bg);color:var(--ink);cursor:pointer;padding:0;box-shadow:0 4px 12px #0003}
+.mode svg{width:20px;height:20px}
+body.has-cart .mode{bottom:160px}
 .mode .sun,[data-mode=dark] .mode .moon{display:none}[data-mode=dark] .mode .sun{display:block}
