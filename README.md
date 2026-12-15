@@ -3,13 +3,13 @@
 Sitios de una página para negocios de barrio (oferta "Página + Google" de Torres Digital).
 Astro + TypeScript. Cada negocio es un archivo JSON; el diseño sale de componentes compartidos.
 
-Demos públicas: https://storres91.github.io/demos/
+Demos públicas: https://ejemplos.torresdigital.co/
 
 ## Empezar
 
 ```bash
 npm install
-npm run dev        # http://localhost:4321/demos/
+npm run dev        # http://localhost:4321/
 npm test           # pruebas de horarios y formatos
 npm run check      # tipos y validación de los JSON
 npm run build      # genera dist/
