@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Página no encontrada</title>
+<script>
+  // Old links pointed to /demos/<demo>/; send them to /<demo>/.
+  var p = location.pathname;
+  if (p.indexOf('/demos/') === 0) location.replace(p.slice(6) + location.search + location.hash);
+</script>
+<style>body{font:16px/1.5 system-ui,sans-serif;margin:0;display:grid;place-items:center;min-height:100vh;text-align:center;padding:24px}a{color:#0f766e}</style>
+</head>
+<body>
+<main>
+<h1>Esta página no existe</h1>
+<p><a href="/">Ver todos los ejemplos</a> · <a href="https://torresdigital.co">torresdigital.co</a></p>
+</main>
+</body>
+</html>
