@@ -28,8 +28,8 @@ jobs:
       - run: npm run check
       - run: npm run build
         env:
-          SITE_URL: https://storres91.github.io
-          BASE_PATH: /demos
+          SITE_URL: https://ejemplos.torresdigital.co
+          BASE_PATH: /
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
