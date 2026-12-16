@@ -101,7 +101,7 @@ const sites = defineCollection({
       payments: z.array(z.string()).default([]),
       faq: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
       theme: z.object({
-        p: z.string(), s: z.string().optional(), a: z.string(), onP: z.string().optional(), onA: z.string().optional(),
+        p: z.string(), s: z.string().optional(), a: z.string(), aDark: z.string().optional(), onP: z.string().optional(), onA: z.string().optional(),
         bg: z.string().optional(), soft: z.string().optional(), ink: z.string().optional(),
         bgDark: z.string().optional(), softDark: z.string().optional(), inkDark: z.string().optional(),
         headFont: z.string().optional(), bodyFont: z.string().optional(), extraFont: z.string().optional(),

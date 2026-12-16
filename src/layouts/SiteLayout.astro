@@ -12,7 +12,7 @@ const fonts = [t.headFont, t.bodyFont, t.extraFont].filter((v, i, a): v is strin
 const fontHref = fonts.length
   ? `https://fonts.googleapis.com/css2?${fonts.map((f) => `family=${encodeURIComponent(f)}:wght@400;600;700`).join('&')}&display=swap`
   : null;
-const vars = `:root{--p:${t.p};--s:${t.s ?? t.p};--a:${t.a};--on-p:${t.onP ?? '#fff'};--on-a:${t.onA ?? '#fff'};
+const vars = `:root{--p:${t.p};--s:${t.s ?? t.p};--a:${t.a};--a-ink:${t.aDark ?? t.a};--on-p:${t.onP ?? '#fff'};--on-a:${t.onA ?? '#fff'};
 --bg:light-dark(${t.bg ?? '#fff'},${t.bgDark ?? '#121212'});--ink:light-dark(${t.ink ?? '#141414'},${t.inkDark ?? '#f1f1f1'});
 --soft:light-dark(${t.soft ?? '#f3f1ed'},${t.softDark ?? '#1c1c1c'});
 --hf:${t.headFont ? `'${t.headFont}',` : ''}Georgia,serif;--bf:${t.bodyFont ? `'${t.bodyFont}',` : ''}system-ui,sans-serif;--xf:${t.extraFont ? `'${t.extraFont}',` : ''}var(--hf)}`;
