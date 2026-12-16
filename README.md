@@ -48,3 +48,11 @@ src/
 - Demos: siempre con la barra "Página de ejemplo". Las personas de las fotos de stock no se presentan como dueños ni empleados.
 - Fotos de stock: solo Unsplash/Pexels con licencia libre; créditos en `src/assets/photos/CREDITS.md`.
 - Clientes reales: fotos propias del negocio. Generan más confianza que cualquier foto de banco.
+
+## Impeccable (design review skill)
+
+`.claude/skills/impeccable/` is [Impeccable](https://github.com/pbakaus/impeccable) 4.13.16 (Apache-2.0), installed without hooks so it never runs on its own. Claude Code picks it up in this repo. Useful commands:
+
+- `/impeccable critique <página>` and `/impeccable audit <página>`: ranked list of what to fix.
+- `.claude/skills/impeccable/scripts/impeccable detect dist` after `npm run build`: 63 deterministic "looks AI-made" rules, no API key. The engine binary downloads from GitHub releases on first use and is checked against `scripts/engine-checksums.txt`.
+- Telemetry: run `.claude/skills/impeccable/scripts/impeccable telemetry off` once per machine.
