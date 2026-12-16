@@ -56,3 +56,7 @@ src/
 - `/impeccable critique <página>` and `/impeccable audit <página>`: ranked list of what to fix.
 - `.claude/skills/impeccable/scripts/impeccable detect dist` after `npm run build`: 63 deterministic "looks AI-made" rules, no API key. The engine binary downloads from GitHub releases on first use and is checked against `scripts/engine-checksums.txt`.
 - Telemetry: run `.claude/skills/impeccable/scripts/impeccable telemetry off` once per machine.
+
+## Hallmark (new-page design skill)
+
+`.claude/skills/hallmark/` is [Hallmark](https://github.com/Nutlope/hallmark) v2 (MIT, Together AI), no hooks installed. Use it to design a **new** skin or page (`/hallmark <prompt>`); keep Impeccable for reviewing existing pages. Its linter runs offline: `node .claude/skills/hallmark/scripts/sloplint.mjs <files> --genre playful`. Its photo library is generic Wikimedia (CC BY-SA, credit required): client sites use the owner's photos.
