@@ -192,7 +192,8 @@
   "theme": {
     "p": "#0a5c8a",
     "s": "#1784c1",
-    "a": "#ff6f59",
+    "a": "#c2412d",
+    "aDark": "#ff6f59",
     "onA": "#ffffff",
     "bg": "#ffffff",
     "soft": "#edf5fa",

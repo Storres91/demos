@@ -139,9 +139,9 @@ dialog::backdrop{background:#0009}
 
 /* Modo oscuro: los enlaces de color primario pasan al acento para mantener contraste */
 :root[data-mode=light]{color-scheme:light}:root[data-mode=dark]{color-scheme:dark}
-[data-mode=dark] :is(.lnk,.it .nm em,header .wa-top),[data-mode=dark] table.hours tr.today td:first-child::after{color:var(--a)}
+[data-mode=dark] :is(.lnk,.it .nm em,header .wa-top),[data-mode=dark] table.hours tr.today td:first-child::after{color:var(--a-ink)}
 /* Sin JavaScript: sigue el sistema */
-@media(prefers-color-scheme:dark){:root:not([data-mode]) :is(.lnk,.it .nm em,header .wa-top){color:var(--a)}}
+@media(prefers-color-scheme:dark){:root:not([data-mode]) :is(.lnk,.it .nm em,header .wa-top){color:var(--a-ink)}}
 .mode{position:fixed;right:20px;bottom:84px;z-index:25;width:48px;height:48px;display:grid;place-items:center;border:1px solid var(--rule);border-radius:50%;background:var(--bg);color:var(--ink);cursor:pointer;padding:0;box-shadow:0 4px 12px #0003}
 .mode svg{width:20px;height:20px}
 body.has-cart .mode{bottom:160px}
