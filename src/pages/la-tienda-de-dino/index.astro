@@ -1,13 +1,19 @@
 ---
 // Borrador para La Tienda de Dino (visita 17 dic 2026). Página independiente, sin enlace desde el índice.
 // Hechos: cada uno con su fuente. Lo que está "toConfirm" se muestra con el marcador "por confirmar".
-// Marca: colores muestreados del aviso de la fachada (foto subida por la dueña a su perfil de Google, mar 2026).
-//   azul aviso #27335E (muestras #3C4473 #2E3159), rojo "DINO" #F24848, verde "Tienda de" #BFE58A, franja amarilla #FFF180.
-// El logotipo es una recreación tipográfica del aviso (no hay archivo del logo). Se cambia por el real cuando lo tengamos.
+// Marca: azul del aviso de la fachada #27335E (muestras #3C4473 #2E3159); del logo (Instagram): rojo #ED1B24,
+//   verde #A6CE3A, amarillo #FFF200, contorno azul #05144D. Logo real de su Instagram, sobre placa blanca como su sticker.
+// Fotos: de su Instagram (enviadas por Santiago el 17 dic). Antes de publicar en vivo: OK de la dueña por WhatsApp.
 import lilitaUrl from '@fontsource/lilita-one/files/lilita-one-latin-400-normal.woff2?url';
-import wm440 from '../../assets/clients/la-tienda-de-dino/wordmark-440.webp';
-import wm660 from '../../assets/clients/la-tienda-de-dino/wordmark-660.webp';
-import wmPng from '../../assets/clients/la-tienda-de-dino/wordmark-440.png';
+import logo300 from '../../assets/clients/la-tienda-de-dino/logo-300.webp';
+import logo448 from '../../assets/clients/la-tienda-de-dino/logo-448.webp';
+import logoPng from '../../assets/clients/la-tienda-de-dino/logo-300.png';
+import fFachada from '../../assets/clients/la-tienda-de-dino/foto-fachada.webp';
+import fBichon from '../../assets/clients/la-tienda-de-dino/foto-bichon.webp';
+import fAntes from '../../assets/clients/la-tienda-de-dino/foto-antes-despues.webp';
+import fShih from '../../assets/clients/la-tienda-de-dino/foto-shih-tzu.webp';
+import fDos from '../../assets/clients/la-tienda-de-dino/foto-dos-perros.webp';
+import fTienda from '../../assets/clients/la-tienda-de-dino/foto-tienda.webp';
 
 type Fact<T> = { value: T; source: string; status: 'verified' | 'toConfirm' };
 
@@ -20,25 +26,27 @@ const facts = {
   whatsapp: { value: '573125349264', source: 'perfil de Google, aviso', status: 'verified' },
   services: {
     value: [
-      { name: 'Peluquería canina', note: '', icon: 'scissors' },
-      { name: 'Baños medicados', note: '', icon: 'bathplus' },
-      { name: 'Limpieza de oídos', note: '', icon: 'ear' },
+      { name: 'Corte a la raza e higiénico', note: '', icon: 'scissors' },
       { name: 'Corte de uñas', note: '', icon: 'clipper' },
+      { name: 'Limpieza de oídos', note: '', icon: 'ear' },
+      { name: 'Baños medicados', note: '', icon: 'bathplus' },
       { name: 'Enjuague bucal', note: 'Si trae cepillo de dientes', icon: 'tooth' },
+      { name: 'Coloración artística', note: '', icon: 'brush' },
+      { name: 'Deslanado', note: '', icon: 'comb' },
       { name: 'Baño antipulgas', note: '', icon: 'bathdrop' },
     ],
-    source: 'aviso de la fachada, en su orden',
+    source: 'volante "Nuestros servicios" (Instagram), en su orden; "Baño antipulgas" y la nota del cepillo, del aviso de la fachada',
     status: 'verified',
   },
-  shop: { value: 'Tienda de alimentos para mascotas, con entrega a domicilio', source: 'perfil de Google: categoría "Tienda de alimentos para animales", atributo "Entrega a domicilio"', status: 'verified' },
+  shop: { value: 'Alimentos, accesorios y snack', source: 'aviso de la fachada ("Venta de alimentos, accesorios y snack"); domicilio: atributo "Entrega a domicilio" del perfil de Google', status: 'verified' },
   // Perfil de Google, 17 dic 2026. 0 = domingo.
   hours: {
     value: [
       { days: 'Lunes a viernes', d: [1, 2, 3, 4, 5], open: '9:30', close: '19:00', label: '9:30 a. m. a 7 p. m.' },
       { days: 'Sábado', d: [6], open: '9:30', close: '17:00', label: '9:30 a. m. a 5 p. m.' },
-      { days: 'Domingo', d: [0], open: null, close: null, label: 'Cerrado' },
+      { days: 'Domingo y festivos', d: [0], open: null, close: null, label: 'Cerrado' },
     ],
-    source: 'perfil de Google, 17 dic 2026',
+    source: 'aviso "Horario de atención" del local (Instagram) y perfil de Google, iguales',
     status: 'verified',
   },
   prices: { value: null, source: 'falta: se pregunta en la visita', status: 'toConfirm' },
@@ -64,10 +72,18 @@ const facts = {
 } satisfies Record<string, Fact<unknown>>;
 
 const services = facts.services.value;
+const photos = [
+  { img: fFachada, alt: 'Fachada de La Tienda de Dino en la Calle 50 #81A-31, con su aviso y camas para perros a la entrada', tall: true },
+  { img: fAntes, alt: 'Pomerania blanco y negro antes y después del corte', tall: false },
+  { img: fShih, alt: 'Shih tzu: cómo llegó, con el pelo largo y enredado, y cómo se fue, peinado y con moños rosados', tall: false },
+  { img: fBichon, alt: 'Perro blanco recién motilado, con pañoleta roja', tall: true },
+  { img: fDos, alt: 'Dos perros después del baño, con pañoletas de Navidad', tall: false },
+  { img: fTienda, alt: 'Exhibidor de la tienda con collares, cepillos y kits de cuidado dental', tall: false },
+];
 const shopName = facts.name.value;
 const wa = (msg: string) => `https://wa.me/${facts.whatsapp.value}?text=${encodeURIComponent(msg)}`;
 const waTurno = wa(`Hola, quiero pedir un turno en ${shopName}.`);
-const waTienda = wa(`Hola, quiero preguntar por un alimento en ${shopName}.`);
+const waTienda = wa(`Hola, quiero preguntar por un producto de la tienda de ${shopName}.`);
 const mapsUrl = 'https://www.google.com/maps/search/?api=1&query=La+Tienda+de+Dino+Calle+50+%2381A-31+Calasanz+Medell%C3%ADn';
 const placeUrl = facts.placeUrl.value;
 const rv = facts.reviews.value;
@@ -78,7 +94,7 @@ const pageUrl = new URL(`${base}la-tienda-de-dino/`, Astro.site).href;
 const ogUrl = new URL(asset('og.jpg'), Astro.site).href;
 
 const title = `${shopName} | Peluquería canina en ${facts.barrio.value}`;
-const description = 'Peluquería canina y tienda de alimentos en Calasanz. Pida su turno por WhatsApp.';
+const description = 'Peluquería canina, alimentos y accesorios en Calasanz. Pida su turno por WhatsApp.';
 
 const dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const jsonLd = {
@@ -108,6 +124,8 @@ const icons: Record<string, string> = {
   clipper: '<path d="M2.5 9A6.5 6.5 0 0 1 9 2.5l3 9.5-9.5-3Z"/><circle cx="7.3" cy="7.3" r="1.6"/><path d="M12 12c4 .8 7 3.3 9.5 7.5"/><path d="M12 12c.8 4 3.3 7 7.5 9.5"/><path d="M15.5 17.5l2-2"/>',
   tooth: '<path d="M7.5 3C5 3 4 5 4 7.5c0 3 1.5 4.5 2 7 .5 3 1 6.5 2.5 6.5S10 17 12 17s2 4 3.5 4 2-3.5 2.5-6.5c.5-2.5 2-4 2-7C20 5 19 3 16.5 3c-2 0-3 1-4.5 1S9.5 3 7.5 3Z"/>',
   bathdrop: '<path d="M3 12h18v2a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5v-2Z"/><path d="M6 12V6a2 2 0 0 1 4 0"/><path d="M7 19l-1 2M17 19l1 2"/><path d="M16.5 2.8c1.5 2 2.5 3.3 2.5 4.5a2.5 2.5 0 0 1-5 0c0-1.2 1-2.5 2.5-4.5Z"/>',
+  brush: '<path d="M14 4l6 6-7.5 7.5-6-6L14 4Z"/><path d="M6.5 11.5 4 14c-1.5 1.5-1.5 4 0 5.5s3.5 1 4.5 0l2-2"/><path d="M17 7l-3 3"/>',
+  comb: '<path d="M3 9h18v3H3z"/><path d="M5 12v7M8 12v7M11 12v7M14 12v7M17 12v7M20 12v7"/>',
   bag: '<path d="M4.5 8h15l-1 13h-13l-1-13Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/><ellipse cx="12" cy="16.6" rx="2" ry="1.7" fill="currentColor" stroke="none"/><circle cx="9.4" cy="13.3" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="12.2" r="1" fill="currentColor" stroke="none"/><circle cx="14.6" cy="13.3" r="1" fill="currentColor" stroke="none"/>',
 };
 const waGlyph = '<svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg>';
@@ -148,13 +166,13 @@ const fontFace = `@font-face{font-family:"Lilita One";font-style:normal;font-dis
     <div class="hero-in">
       <div class="logo">
         <picture>
-          <source type="image/webp" srcset={`${wm440.src} 440w, ${wm660.src} 660w`} sizes="(min-width: 900px) 330px, 240px" />
-          <img src={wmPng.src} width="440" height="240" alt="La Tienda de Dino" fetchpriority="high" />
+          <source type="image/webp" srcset={`${logo300.src} 300w, ${logo448.src} 448w`} sizes="(min-width: 900px) 340px, 200px" />
+          <img src={logoPng.src} width="300" height="258" alt="La Tienda de Dino" fetchpriority="high" />
         </picture>
       </div>
       <div class="hero-text">
         <h1><span class="sr-only">{shopName}: </span>Peluquería canina en Calasanz</h1>
-        <p class="lead">Y tienda de alimentos para su mascota, con domicilio.</p>
+        <p class="lead">Y venta de alimentos, accesorios y snack, con domicilio.</p>
         <a class="btn btn-wa" id="hero-cta" href={waTurno} target="_blank" rel="noopener"><Fragment set:html={waGlyph} />Pedir turno por WhatsApp</a>
         <p class="hero-meta"><span class="status" data-status>Lunes a viernes 9:30 a. m. a 7 p. m.</span> <span aria-hidden="true">·</span> <a href="#donde">Cómo llegar</a></p>
       </div>
@@ -184,7 +202,7 @@ const fontFace = `@font-face{font-family:"Lilita One";font-style:normal;font-dis
 
       <a class="shop" href={waTienda} target="_blank" rel="noopener">
         <span class="ic ic-y"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons.bag} /></span>
-        <span><b>Tienda de alimentos</b><span class="tsub">Con entrega a domicilio. Pregunte por WhatsApp.</span></span>
+        <span><b>Venta de alimentos, accesorios y snack</b><span class="tsub">Con entrega a domicilio. Pregunte por WhatsApp.</span></span>
       </a>
     </section>
 
@@ -217,11 +235,11 @@ const fontFace = `@font-face{font-family:"Lilita One";font-style:normal;font-dis
 
     <section class="fotos" aria-labelledby="h-fotos">
       <h2 id="h-fotos">Fotos</h2>
-      <div class="photos">
-        <div class="ph ph-1"><p>Aquí van las fotos de su local y de los perros que atienden. Las tomamos hoy.</p></div>
-        <div class="ph"></div>
-        <div class="ph"></div>
-      </div>
+      <ul class="photos">
+        {photos.map((ph, i) => (
+          <li class={ph.tall ? 'tall' : ''}><img src={ph.img.src} width={ph.img.width} height={ph.img.height} alt={ph.alt} loading="lazy" decoding="async" /></li>
+        ))}
+      </ul>
     </section>
 
     <section class="rev" aria-labelledby="h-rev">
@@ -352,8 +370,8 @@ const fontFace = `@font-face{font-family:"Lilita One";font-style:normal;font-dis
 
 <style is:global>
   :root {
-    --navy: #27335E; --navy-deep: #1B2342; --red: #F24848; --red-ink: #C1272D; --yellow: #FFF180;
-    --green: #BFE58A; --green-soft: #E8F5D3; --paper: #FAF8F2; --ink: #1A2140; --muted: #535A6E;
+    --navy: #27335E; --navy-deep: #1B2342; --red: #ED1B24; --red-ink: #C1272D; --yellow: #FFF200;
+    --green: #A6CE3A; --green-soft: #E8F5D3; --paper: #FAF8F2; --ink: #1A2140; --muted: #535A6E;
     --display: "Lilita One", "Arial Rounded MT Bold", system-ui, sans-serif;
     color-scheme: light;
   }
@@ -374,7 +392,7 @@ const fontFace = `@font-face{font-family:"Lilita One";font-style:normal;font-dis
 
   .hero { background: var(--navy); color: #fff; position: relative; }
   .hero-in { max-width: 1040px; margin: 0 auto; padding: 18px 20px 52px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; }
-  .logo { width: 240px; flex: none; }
+  .logo { width: 200px; flex: none; filter: drop-shadow(0 4px 0 rgb(5 20 77 / .5)); }
   .logo img { width: 100%; height: auto; display: block; }
   .hero h1 { font-size: 30px; line-height: 1.1; margin: 0 0 6px; text-wrap: balance; }
   .lead { margin: 0 0 18px; font-size: 17px; color: rgb(255 255 255 / .9); }
@@ -425,10 +443,11 @@ const fontFace = `@font-face{font-family:"Lilita One";font-style:normal;font-dis
   #send { margin-top: 14px; max-width: none; }
   .fine { margin: 6px 0 0; text-align: center; font-size: 15px; color: var(--muted); }
 
-  .photos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .ph { aspect-ratio: 4 / 5; border: 2px dashed var(--red); border-radius: 18px; }
-  .ph-1 { grid-column: 1 / -1; display: grid; place-items: center; padding: 24px; }
-  .ph-1 p { margin: 0; max-width: 26ch; text-align: center; font-size: 15px; color: var(--muted); }
+  .photos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .photos li { border-radius: 16px; overflow: hidden; background: #E9E5DA; }
+  .photos li.tall { grid-column: 1 / -1; }
+  .photos img { display: block; width: 100%; height: 100%; aspect-ratio: 1; object-fit: cover; }
+  .photos li.tall img { aspect-ratio: 4 / 5; }
 
   .rating { margin: 0; font-size: 17px; }
   .rcar { position: relative; margin-top: 16px; }
@@ -470,7 +489,7 @@ const fontFace = `@font-face{font-family:"Lilita One";font-style:normal;font-dis
   @media (min-width: 720px) { .rtrack { grid-auto-columns: calc((100% - 24px) / 3); } }
   @media (min-width: 900px) {
     .hero-in { flex-direction: row-reverse; justify-content: space-between; text-align: left; padding: 52px 20px 92px; gap: 48px; }
-    .logo { width: 380px; }
+    .logo { width: 340px; }
     .hero h1 { font-size: 50px; }
     .lead { font-size: 20px; }
     .tiles { grid-template-columns: repeat(3, 1fr); gap: 16px; }
@@ -479,6 +498,6 @@ const fontFace = `@font-face{font-family:"Lilita One";font-style:normal;font-dis
     .loc { border-top: 0; padding-top: 22px; }
     .card { margin: 0; padding: 28px; }
     .photos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-    .ph-1 { grid-column: auto; }
+    .photos li.tall { grid-column: auto; grid-row: span 2; }
   }
 </style>
