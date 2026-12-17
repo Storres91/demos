@@ -1,0 +1,450 @@
+---
+// Borrador para Huellitas Medellín, centro veterinario (visita 17 dic 2026). Página independiente:
+// no usa los componentes compartidos ni el content collection, y no se enlaza desde el índice.
+// Hechos: cada uno con su fuente. Lo que está "toConfirm" se muestra con el marcador "por confirmar".
+// Colores tomados de su logo: aguamarina #24B4CC (huella), rojo #C02430 (cinta). Ver tokens abajo.
+import fredokaUrl from '@fontsource-variable/fredoka/files/fredoka-latin-wght-normal.woff2?url';
+import logo264 from '../../assets/clients/huellitas/logo-264.webp';
+import logo396 from '../../assets/clients/huellitas/logo-396.webp';
+import logoPng from '../../assets/clients/huellitas/logo-264.png';
+
+type Fact<T> = { value: T; source: string; status: 'verified' | 'toConfirm' };
+
+const facts = {
+  name: { value: 'Huellitas Medellín', source: 'logo, letrero de la calle, letrero interior', status: 'verified' },
+  short: { value: 'Huellitas', source: 'logo', status: 'verified' },
+  what: { value: 'Centro veterinario', source: 'letrero de la calle y letrero interior', status: 'verified' },
+  barrio: { value: 'Santa Mónica, Medellín', source: 'Google Maps; letrero "Huellitas Santa Mónica"', status: 'verified' },
+  street: { value: 'Cra. 89 #38-23', source: 'Google Maps', status: 'verified' },
+  whatsappDisplay: { value: '324 575 0577', source: 'letrero de la calle, Google Maps', status: 'verified' },
+  whatsapp: { value: '573245750577', source: 'letrero de la calle, Google Maps', status: 'verified' },
+  landlineDisplay: { value: '604 609 0409', source: 'letrero de la calle ("Línea única 609 04 09")', status: 'verified' },
+  landline: { value: '+576046090409', source: 'letrero de la calle', status: 'verified' },
+  payLater: { value: 'Addi y Sistecrédito', source: 'su Instagram ("Compra ahora, paga después")', status: 'verified' },
+  services: {
+    value: [
+      // Los cinco primeros en el orden y con las palabras de su letrero de la calle.
+      { id: 'general', name: 'Consulta general', kind: 'cita', icon: 'steth' },
+      { id: 'especialistas', name: 'Consulta con especialistas', kind: 'cita', icon: 'clip' },
+      { id: 'vacunacion', name: 'Vacunación', kind: 'cita', icon: 'syringe' },
+      { id: 'cirugia', name: 'Cirugía', kind: 'cita', icon: 'scalpel' },
+      { id: 'laboratorio', name: 'Laboratorio', kind: 'cita', icon: 'flask' },
+      // De sus publicaciones de Instagram.
+      { id: 'ecografia', name: 'Ecografía', kind: 'cita', icon: 'echo' },
+      { id: 'profilaxis', name: 'Profilaxis dental', kind: 'cita', icon: 'tooth' },
+      // Su eslogan, en el logo y en el aviso del local.
+      { id: 'tienda', name: 'Todo para tu mascota', kind: 'tienda', icon: 'bag' },
+    ],
+    source: 'letrero de la calle (5, en su orden); Instagram (ecografía, profilaxis); logo (tienda)',
+    status: 'verified',
+  },
+  hours: { value: null, source: 'falta: se pregunta en la visita', status: 'toConfirm' },
+  prices: { value: null, source: 'falta: se pregunta en la visita', status: 'toConfirm' },
+  // Copiado a mano de su ficha de Google Maps el 17 dic 2026 ("Más relevantes"), en el orden de Google, sin editar.
+  // Regla client-pages.md 3.6.1: hasta 10, nombre + inicial. Omitidas: una de 1 y una de 3 estrellas (permitido),
+  // la escrita por el propio negocio, y 8 sin texto.
+  reviews: {
+    value: {
+      rating: '4,6',
+      count: 16,
+      items: [
+        { name: 'Jenii G.', stars: 5, when: 'Hace 2 semanas', text: 'La atención fue muy buena !\nSe les ve el amor por los animalitos\nLos recomiendo full 🐶' },
+        { name: 'Maria G.', stars: 5, when: 'Hace 2 semanas', text: 'Súper buena atención ! mi perrita queda súper bien bañada muy buen servicio' },
+        { name: 'Jose Z.', stars: 5, when: 'Hace una semana', text: 'Un lugar muy agradable y organizado, la atención es excelente y las doctoras son muy atentas' },
+        { name: 'Raquel J.', stars: 5, when: 'Hace 2 semanas', text: 'Me encanta esta veterinaria! Son excelentes veterinarios, hacen todo con amor' },
+        { name: 'Juan A.', stars: 5, when: 'Hace 4 meses', text: 'Buenísima..  se las recomiendo con el personal humano a su servicio' },
+      ],
+    },
+    source: 'Google Maps, copiado el 17 dic 2026',
+    status: 'verified',
+  },
+  placeUrl: { value: 'https://www.google.com/maps/place/veterinaria+huellitas+medellin/@6.2491693,-75.6101805,17z/data=!4m8!3m7!1s0x8e4429deb3c8ea6b:0x18bdfd9adf72b7f5!8m2!3d6.2491693!4d-75.6101805!9m1!1b1!16s%2Fg%2F11yzc38h3_?hl=es', source: 'Google Maps', status: 'verified' },
+} satisfies Record<string, Fact<unknown>>;
+
+const services = facts.services.value;
+const citaServices = services.filter((s) => s.kind === 'cita');
+const wa = (msg: string) => `https://wa.me/${facts.whatsapp.value}?text=${encodeURIComponent(msg)}`;
+const waCita = wa(`Hola ${facts.short.value}, quiero pedir una cita.`);
+const waTienda = wa(`Hola ${facts.short.value}, quiero preguntar por un producto de la tienda.`);
+const mapsUrl = 'https://www.google.com/maps/search/?api=1&query=Huellitas+Medell%C3%ADn+centro+veterinario+Cra.+89+%2338-23+Santa+M%C3%B3nica+Medell%C3%ADn';
+// Su ficha de Maps, abierta en las reseñas. Cambiar por el enlace corto "Pedir reseñas" (g.page/r/.../review) cuando lo compartan.
+const reviewUrl = facts.placeUrl.value;
+const rv = facts.reviews.value;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const asset = (p: string) => `${base}huellitas/${p}`;
+const pageUrl = new URL(`${base}huellitas/`, Astro.site).href;
+const ogUrl = new URL(asset('og.jpg'), Astro.site).href;
+
+const title = `${facts.name.value} | ${facts.what.value} en ${facts.barrio.value}`;
+const description = 'Consulta, vacunación, cirugía y laboratorio en Santa Mónica. Pide tu cita por WhatsApp.';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'VeterinaryCare',
+  name: facts.name.value,
+  url: pageUrl,
+  image: ogUrl,
+  telephone: `+${facts.whatsapp.value}`,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: facts.street.value,
+    addressLocality: 'Medellín',
+    addressRegion: 'Antioquia',
+    addressCountry: 'CO',
+  },
+  geo: { '@type': 'GeoCoordinates', latitude: 6.2491693, longitude: -75.6101805 },
+};
+
+const icons: Record<string, string> = {
+  steth: '<path d="M5 3H4v5a5 5 0 0 0 10 0V3h-1"/><path d="M9 13v2a5 5 0 0 0 10 0v-2"/><circle cx="19" cy="10.5" r="2.2"/>',
+  clip: '<rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V2.8h6V4"/><path d="M12 9v6M9 12h6"/>',
+  syringe: '<path d="m17 3 4 4M19 5l-3 3"/><path d="M14 6l4 4-9.5 9.5H4.5v-4L14 6Z"/><path d="m10 10 2 2M7.5 12.5l2 2"/><path d="M4.5 19.5 2.5 21.5"/>',
+  scalpel: '<path d="M3 21 12 12"/><path d="M12 12 19.5 4.5c1.6 1.6 1.6 4.4-.6 6.4L14.5 15Z"/>',
+  flask: '<path d="M9 3h6M10 3v6.5L4.6 18.4A2 2 0 0 0 6.3 21.5h11.4a2 2 0 0 0 1.7-3.1L14 9.5V3"/><path d="M7.2 15h9.6"/>',
+  echo: '<rect x="3" y="4" width="18" height="12" rx="2.5"/><path d="M8 20h8M12 16v4"/><path d="M6.5 10.5h2.5l1.5-3 2 6 1.5-3h3.5"/>',
+  tooth: '<path d="M7.5 3C5 3 4 5 4 7.5c0 3 1.5 4.5 2 7 .5 3 1 6.5 2.5 6.5S10 17 12 17s2 4 3.5 4 2-3.5 2.5-6.5c.5-2.5 2-4 2-7C20 5 19 3 16.5 3c-2 0-3 1-4.5 1S9.5 3 7.5 3Z"/>',
+  bag: '<path d="M4.5 8h15l-1 13h-13l-1-13Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/><ellipse cx="12" cy="16.6" rx="2" ry="1.7" fill="currentColor" stroke="none"/><circle cx="9.4" cy="13.3" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="12.2" r="1" fill="currentColor" stroke="none"/><circle cx="14.6" cy="13.3" r="1" fill="currentColor" stroke="none"/>',
+};
+const waGlyph = '<svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg>';
+
+const fontFace = `@font-face{font-family:"Fredoka";font-style:normal;font-display:swap;font-weight:300 700;src:url(${fredokaUrl}) format("woff2-variations"),url(${fredokaUrl}) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}`;
+---
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#24B4CC" />
+  <meta name="color-scheme" content="light" />
+  <link rel="canonical" href={pageUrl} />
+  <link rel="icon" type="image/png" sizes="32x32" href={asset('favicon-32.png')} />
+  <link rel="apple-touch-icon" href={asset('apple-touch-icon.png')} />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_CO" />
+  <meta property="og:title" content={`${facts.name.value} · ${facts.what.value}`} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={pageUrl} />
+  <meta property="og:image" content={ogUrl} />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preload" href={fredokaUrl} as="font" type="font/woff2" crossorigin />
+  <style is:inline set:html={fontFace}></style>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
+</head>
+<body>
+  <p class="draft">Borrador para Huellitas Medellín. Lo marcado "por confirmar" se completa con ustedes.</p>
+
+  <header class="hero">
+    <div class="hero-in">
+      <div class="hero-text">
+        <h1><span class="sr-only">{facts.name.value}: </span>{facts.what.value} en Santa Mónica</h1>
+        <p class="lead">Consulta, vacunación, cirugía y laboratorio. Y todo para tu mascota.</p>
+        <a class="btn btn-wa" id="hero-cta" href={waCita} target="_blank" rel="noopener"><Fragment set:html={waGlyph} />Pedir cita por WhatsApp</a>
+        <p class="hero-meta">Horario: <span class="tbc">por confirmar</span> <span aria-hidden="true">·</span> <a href="#donde">Cómo llegar</a></p>
+      </div>
+      <div class="logo-wrap">
+        <picture>
+          <source type="image/webp" srcset={`${logo264.src} 264w, ${logo396.src} 396w`} sizes="(min-width: 900px) 220px, 112px" />
+          <img src={logoPng.src} width="264" height="264" alt="Huellitas Medellín, todo para tu mascota" fetchpriority="high" />
+        </picture>
+      </div>
+    </div>
+    <svg class="wave" viewBox="0 0 360 28" preserveAspectRatio="none" aria-hidden="true"><path d="M0 28V12C50 26 100 26 150 14S260 -2 360 14V28Z" /></svg>
+  </header>
+
+  <main class="wrap">
+    <section class="serv" aria-labelledby="h-serv">
+      <h2 id="h-serv">Servicios</h2>
+      <ul class="tiles">
+        {services.map((s) => (
+          <li>
+            {s.kind === 'tienda' ? (
+              <a class="tile" href={waTienda} target="_blank" rel="noopener">
+                <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons[s.icon]} /></span>
+                <span class="tn">{s.name}</span>
+              </a>
+            ) : (
+              <button class="tile" type="button" data-service={s.name}>
+                <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons[s.icon]} /></span>
+                <span class="tn">{s.name}</span>
+              </button>
+            )}
+          </li>
+        ))}
+      </ul>
+      <p class="note">Precios: <span class="tbc">por confirmar</span></p>
+    </section>
+
+    <section class="card" id="cita" aria-labelledby="h-cita">
+      <h2 id="h-cita">Pide tu cita</h2>
+      <form id="f" action={`https://wa.me/${facts.whatsapp.value}`} method="get" target="_blank">
+        <label class="lbl" for="f-serv">Servicio</label>
+        <select id="f-serv" name="servicio">
+          {citaServices.map((s) => <option>{s.name}</option>)}
+        </select>
+
+        <fieldset>
+          <legend class="lbl">Mascota</legend>
+          <div class="seg seg-3">
+            <label><input type="radio" name="mascota" value="perro" checked /><span>Perro</span></label>
+            <label><input type="radio" name="mascota" value="gato" /><span>Gato</span></label>
+            <label><input type="radio" name="mascota" value="otra" /><span>Otra</span></label>
+          </div>
+        </fieldset>
+
+        <label class="lbl" for="f-dia">Día</label>
+        <select id="f-dia" name="dia"></select>
+
+        <fieldset>
+          <legend class="lbl">Jornada</legend>
+          <div class="seg">
+            <label><input type="radio" name="jornada" value="mañana" checked /><span>Mañana</span></label>
+            <label><input type="radio" name="jornada" value="tarde" /><span>Tarde</span></label>
+          </div>
+        </fieldset>
+
+        <button class="btn btn-wa" id="send" type="submit"><Fragment set:html={waGlyph} />Enviar por WhatsApp</button>
+        <p class="fine">Te confirmamos la hora por WhatsApp.</p>
+      </form>
+    </section>
+
+    <section class="fotos" aria-labelledby="h-fotos">
+      <h2 id="h-fotos">Fotos</h2>
+      <div class="photos">
+        <div class="ph ph-1"><p>Aquí van las fotos del centro y de las mascotas que atienden. Pueden ser las de tu Instagram, con tu permiso.</p></div>
+        <div class="ph"></div>
+        <div class="ph"></div>
+      </div>
+    </section>
+
+    <section class="rev" aria-labelledby="h-rev">
+      <h2 id="h-rev">Reseñas en Google</h2>
+      <p class="rating"><b>{rv.rating} de 5</b> · {rv.count} reseñas</p>
+      <div class="rcar" data-rcar>
+        <ul class="rtrack" tabindex="0" aria-label="Reseñas copiadas de Google">
+          {rv.items.slice(0, 10).map((r) => (
+            <li><blockquote>
+              <p class="stars" aria-label={`${r.stars} de 5 estrellas`}>{'★'.repeat(r.stars)}<span aria-hidden="true">{'★'.repeat(5 - r.stars)}</span></p>
+              <p class="rtext">{r.text}</p>
+              <cite>{r.name} · {r.when}</cite>
+            </blockquote></li>
+          ))}
+        </ul>
+        {rv.items.length > 1 && (
+          <div class="rnav">
+            <button type="button" data-dir="-1" aria-label="Reseña anterior">‹</button>
+            <button type="button" data-dir="1" aria-label="Reseña siguiente">›</button>
+          </div>
+        )}
+      </div>
+      <p class="rall"><a href={reviewUrl} target="_blank" rel="noopener">Ver las {rv.count} reseñas en Google</a> · <a href={reviewUrl} target="_blank" rel="noopener">Déjanos tu reseña</a></p>
+    </section>
+
+    <section class="loc" id="donde" aria-labelledby="h-donde">
+      <h2 id="h-donde">Dónde estamos</h2>
+      <address>
+        <p class="addr">{facts.street.value}<br />{facts.barrio.value}</p>
+        <a class="btn btn-line" href={mapsUrl} target="_blank" rel="noopener">Abrir en Google Maps</a>
+        <dl>
+          <div><dt>WhatsApp</dt><dd><a href={waCita} target="_blank" rel="noopener">{facts.whatsappDisplay.value}</a></dd></div>
+          <div><dt>Línea única</dt><dd><a href={`tel:${facts.landline.value}`}>{facts.landlineDisplay.value}</a></dd></div>
+          <div><dt>Paga después</dt><dd>{facts.payLater.value}</dd></div>
+        </dl>
+      </address>
+      <p class="note">Horario: <span class="tbc">por confirmar</span></p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p class="fn">{facts.name.value}</p>
+      <p>{facts.what.value}</p>
+      <p>{facts.street.value}, {facts.barrio.value}</p>
+      <p><a href={waCita} target="_blank" rel="noopener">WhatsApp {facts.whatsappDisplay.value}</a></p>
+      <p><a href={`tel:${facts.landline.value}`}>Línea única {facts.landlineDisplay.value}</a></p>
+      <p class="by"><a href="https://torresdigital.co/">Hecho por Torres Digital</a></p>
+    </div>
+  </footer>
+
+  <div class="bar" id="bar">
+    <a class="btn btn-wa" href={waCita} target="_blank" rel="noopener" tabindex="-1"><Fragment set:html={waGlyph} />Pedir cita por WhatsApp</a>
+  </div>
+
+  <script is:inline define:vars={{ phone: facts.whatsapp.value, shop: facts.short.value }}>
+    (function () {
+      var d = document, $ = function (s) { return d.querySelector(s); };
+      var f = $('#f'), serv = $('#f-serv'), dia = $('#f-dia');
+      // Días: hoy y los seis siguientes, hora de Medellín. Sin horas ni cupos.
+      var fmt = new Intl.DateTimeFormat('es-CO', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'America/Bogota' });
+      var now = Date.now();
+      for (var i = 0; i < 7; i++) {
+        var t = fmt.format(new Date(now + i * 864e5)).replace(',', '');
+        dia.add(new Option(t, t));
+      }
+      function go() { $('#cita').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); }
+      d.querySelectorAll('button.tile').forEach(function (b) {
+        b.addEventListener('click', function () { serv.value = b.dataset.service; go(); });
+      });
+      f.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var fd = new FormData(f);
+        var msg = 'Hola ' + shop + ', quiero pedir una cita.\n' +
+          'Servicio: ' + fd.get('servicio') + '\n' +
+          'Mascota: ' + fd.get('mascota') + '\n' +
+          'Día: ' + fd.get('dia') + ', en la ' + fd.get('jornada');
+        window.open('https://wa.me/' + phone + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+      });
+      d.querySelectorAll('[data-rcar]').forEach(function (car) {
+        var tr = car.querySelector('.rtrack');
+        car.querySelectorAll('.rnav button').forEach(function (b) {
+          b.addEventListener('click', function () {
+            var li = tr.querySelector('li'), w = (li ? li.getBoundingClientRect().width : tr.clientWidth) + 12;
+            tr.scrollBy({ left: Number(b.dataset.dir) * w, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+          });
+        });
+      });
+      // Barra inferior: oculta mientras el botón del inicio o el de enviar están en pantalla.
+      var bar = $('#bar'), seen = new Set();
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (es) {
+          es.forEach(function (x) { x.isIntersecting ? seen.add(x.target) : seen.delete(x.target); });
+          bar.classList.toggle('on', seen.size === 0);
+        });
+        io.observe($('#hero-cta')); io.observe($('#send'));
+      } else { bar.classList.add('on'); }
+    })();
+  </script>
+</body>
+</html>
+
+<style is:global>
+  :root {
+    /* Muestreado del logo: huella #24B4CC (se usa tal cual, con tinta oscura encima: 5,8:1), cinta #C02430. */
+    --aqua: #24B4CC; --aqua-deep: #0A6E80; --red: #C02430; --ice: #E3F6F9;
+    --paper: #F7FBFC; --ink: #0B2E3A; --muted: #56676C; --navy: #0B3C4A; --line: #D5E6EA;
+    --display: "Fredoka", ui-rounded, "Arial Rounded MT Bold", system-ui, sans-serif;
+    color-scheme: light;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-padding-top: 12px; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  h1, h2, .tn, .btn, .fn { font-family: var(--display); }
+  h2 { font-size: 24px; line-height: 1.2; font-weight: 600; margin: 0 0 16px; }
+  a { color: var(--aqua-deep); }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .tbc { border-bottom: 2px dashed var(--red); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  .note { margin: 16px 0 0; color: var(--muted); }
+  .note .tbc { color: var(--ink); }
+
+  .draft { margin: 0; padding: 8px 20px; background: var(--ice); color: var(--ink); font-size: 13px; line-height: 1.35; text-align: center; }
+
+  .hero { background: var(--aqua); color: var(--ink); position: relative; }
+  .hero-in { max-width: 1040px; margin: 0 auto; padding: 20px 20px 46px; display: flex; flex-direction: column-reverse; align-items: center; text-align: center; gap: 14px; }
+  .logo-wrap { width: 148px; height: 148px; border-radius: 50%; background: #fff; padding: 18px; overflow: hidden; flex: none; box-shadow: 0 0 0 4px rgb(255 255 255 / .45); }
+  .logo-wrap img { width: 100%; height: 100%; display: block; }
+  .hero h1 { font-size: 30px; line-height: 1.12; font-weight: 600; margin: 0 0 8px; text-wrap: balance; }
+  .lead { margin: 0 0 20px; font-size: 17px; text-wrap: balance; }
+  .hero-meta { margin: 14px 0 0; font-size: 15px; }
+  .hero-meta a { color: var(--ink); text-underline-offset: 3px; }
+  .hero-meta .tbc { border-color: var(--ink); }
+  .wave { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: 28px; display: block; }
+  .wave path { fill: var(--paper); }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; padding: 0 24px; border-radius: 999px; font-size: 19px; font-weight: 600; text-decoration: none; border: 0; cursor: pointer; }
+  .btn-wa { background: var(--red); color: #fff; width: 100%; max-width: 360px; }
+  .btn-wa:hover { background: #A81E29; }
+  .hero .btn-wa, .bar .btn-wa { box-shadow: 0 0 0 3px #fff; }
+  .wa { width: 24px; height: 24px; flex: none; }
+  .btn-line { min-height: 48px; font-size: 17px; color: var(--aqua-deep); border: 2px solid var(--aqua-deep); background: transparent; }
+  .btn-line:hover { background: var(--aqua-deep); color: #fff; }
+
+  main { display: grid; gap: 40px; padding-top: 20px; }
+  main > section { min-width: 0; }
+  .tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .tile { width: 100%; height: 100%; min-height: 96px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 10px; padding: 16px 10px 14px; background: #fff; border: 1px solid var(--line); border-radius: 20px; color: var(--ink); text-decoration: none; text-align: center; font: inherit; cursor: pointer; }
+  .tile:hover { border-color: var(--aqua); }
+  .tile:active { transform: scale(.98); }
+  .ic { width: 48px; height: 48px; border-radius: 50%; background: var(--ice); display: grid; place-items: center; }
+  .ic svg { width: 26px; height: 26px; fill: none; stroke: currentColor; color: var(--aqua-deep); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .tn { font-size: 17px; font-weight: 500; line-height: 1.2; }
+
+  .card { background: var(--ice); border-radius: 20px; padding: 22px 18px 18px; margin: 0 -4px; }
+  form { display: grid; gap: 6px; }
+  .lbl { font-weight: 600; font-size: 16px; margin-top: 10px; padding: 0; }
+  form > .lbl:first-child { margin-top: 0; }
+  select { appearance: none; width: 100%; min-height: 48px; font: inherit; font-size: 17px; color: var(--ink); background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230A6E80' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center / 20px; border: 1.5px solid #8FC3CE; border-radius: 14px; padding: 0 44px 0 14px; }
+  fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: #fff; border: 1.5px solid #8FC3CE; border-radius: 999px; padding: 4px; }
+  .seg-3 { grid-template-columns: 1fr 1fr 1fr; }
+  .seg label { position: relative; }
+  .seg input { position: absolute; opacity: 0; inset: 0; margin: 0; }
+  .seg span { display: grid; place-items: center; min-height: 40px; border-radius: 999px; font-size: 17px; font-weight: 600; cursor: pointer; }
+  .seg input:checked + span { background: var(--aqua-deep); color: #fff; }
+  .seg input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 1px; }
+  #send { margin-top: 16px; max-width: none; }
+  .fine { margin: 6px 0 0; text-align: center; font-size: 15px; color: var(--muted); }
+
+  .photos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .ph { aspect-ratio: 4 / 5; border: 2px dashed var(--aqua); border-radius: 20px; }
+  .ph-1 { grid-column: 1 / -1; aspect-ratio: 16 / 11; display: grid; place-items: center; padding: 24px; }
+  .ph-1 p { margin: 0; max-width: 28ch; text-align: center; font-size: 15px; color: var(--muted); }
+
+  .rating { margin: 0 0 14px; font-size: 17px; }
+  .stars { color: #A86B00; letter-spacing: 2px; margin: 0 0 8px; font-size: 15px; }
+  .stars span { opacity: .25; }
+  .rcar { position: relative; }
+  .rtrack { display: grid; grid-auto-flow: column; grid-auto-columns: 86%; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; list-style: none; margin: 0; padding: 0 0 8px; scrollbar-width: thin; }
+  .rtrack li { scroll-snap-align: start; display: flex; }
+  .rtrack blockquote { margin: 0; flex: 1; display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 16px 18px; }
+  .rtext { margin: 0; flex: 1; font-size: 17px; line-height: 1.45; white-space: pre-line; }
+  .rtrack cite { display: block; margin-top: 10px; font-style: normal; font-size: 15px; color: var(--muted); }
+  .rnav { display: flex; gap: 8px; justify-content: flex-end; margin-top: 8px; }
+  .rnav button { width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--aqua-deep); background: transparent; color: var(--aqua-deep); font-size: 24px; line-height: 1; cursor: pointer; }
+  .rall { margin: 12px 0 0; font-size: 15px; color: var(--muted); }
+
+  .loc { border-top: 1px solid var(--line); padding-top: 28px; }
+  address { font-style: normal; }
+  .addr { font-size: 19px; line-height: 1.4; margin: 0 0 16px; }
+  dl { margin: 20px 0 0; display: grid; gap: 4px; }
+  dl div { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  dt { color: var(--muted); }
+  dd { margin: 0; font-weight: 600; text-align: right; }
+  dd a { display: inline-block; padding: 2px 0; }
+
+  .foot { background: var(--navy); color: var(--paper); font-size: 15px; margin-top: 44px; padding: 28px 0 calc(96px + env(safe-area-inset-bottom)); }
+  .foot p { margin: 0 0 6px; }
+  .foot a { color: var(--paper); text-underline-offset: 3px; display: inline-block; padding: 4px 0; }
+  .fn { font-size: 20px; font-weight: 600; }
+  .by { margin-top: 14px !important; opacity: .85; }
+
+  .bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; background: var(--aqua); padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); display: flex; justify-content: center; box-shadow: 0 -4px 16px rgb(11 46 58 / .18); transform: translateY(calc(100% + 24px)); transition: transform .25s ease; }
+  .bar.on { transform: none; }
+  .bar .btn { min-height: 52px; }
+
+  @media (prefers-reduced-motion: reduce) { .bar { transition: none; } }
+
+  @media (min-width: 900px) {
+    .hero-in { flex-direction: row; justify-content: space-between; text-align: left; padding: 56px 20px 84px; gap: 48px; }
+    .hero h1 { font-size: 52px; }
+    .lead { font-size: 20px; }
+    .logo-wrap { width: 280px; height: 280px; padding: 38px; }
+    .tiles { grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    main { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); grid-template-areas: "serv serv" "cita donde" "fotos fotos" "rev rev"; column-gap: 48px; row-gap: 56px; align-items: start; padding-top: 32px; }
+    .serv { grid-area: serv; } .card { grid-area: cita; } .fotos { grid-area: fotos; } .loc { grid-area: donde; } .rev { grid-area: rev; }
+    .loc { border-top: 0; padding-top: 22px; }
+    .card { margin: 0; padding: 28px; }
+    .photos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .ph-1 { grid-column: auto; aspect-ratio: 4 / 5; }
+    .rtrack { grid-auto-columns: calc((100% - 24px) / 3); }
+  }
+</style>
