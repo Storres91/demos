@@ -1,0 +1,157 @@
+---
+// Tira de fotos (client-pages.md 3.5.1): una sola fila horizontal en todas las pantallas.
+// Celular: deslizar nativo, una foto y un quinto de la siguiente, sin JS ni lightbox.
+// Escritorio (900px+): cuatro en línea; con más de cuatro, botones anterior/siguiente.
+// Lightbox solo en escritorio con puntero fino (<dialog>); la foto grande se pide al abrir.
+// La página fija los colores con variables: --ps-tint (fondo de cada foto), --ps-accent
+// (botones y marcos punteados), --ps-ink, --ps-muted, --ps-radius.
+import { Picture, getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+export interface StripPhoto { src: ImageMetadata; alt: string; pos?: string; label?: 'Antes' | 'Después' }
+interface Props {
+  name: string;             // nombre del negocio, para aria-label
+  photos?: StripPhoto[];    // 3 a 8 (2: fila estática). Vacío + draftText = tres marcos punteados
+  draftText?: string;
+  instagram?: string;       // solo si el usuario está verificado
+  title?: string;
+  headingId?: string;
+  class?: string;
+}
+const { name, photos = [], draftText, instagram, title = 'Fotos', headingId = 'h-fotos', class: cls } = Astro.props;
+const list = photos.slice(0, 8);
+const draft = list.length === 0;
+const two = list.length === 2;
+const full = await Promise.all(list.map((p) => getImage({ src: p.src, width: Math.min(1200, p.src.width), format: 'webp' })));
+const sizes = '(min-width: 900px) 25vw, 78vw';
+---
+{(list.length >= 2 || (draft && draftText)) && (
+  <section class:list={['ps', cls, { 'ps-two': two }]} aria-labelledby={headingId} data-ps>
+    <div class="ps-head">
+      <h2 id={headingId}>{title}</h2>
+      {!draft && <p class="ps-count">{list.length} fotos</p>}
+    </div>
+    <div class="ps-strip" role="region" aria-label={`Fotos de ${name}`} tabindex="0">
+      <ul class="ps-track">
+        {draft ? (
+          [0, 1, 2].map((i) => (
+            <li class="ps-slide ps-ph">{i === 0 && <p>{draftText}</p>}</li>
+          ))
+        ) : (
+          list.map((p, i) => (
+            <li class="ps-slide" data-full={full[i].src} data-alt={p.alt}>
+              <Picture src={p.src} alt={p.alt} formats={['avif', 'webp']} widths={[320, 480, 640, 960].filter((w) => w <= p.src.width)} sizes={sizes}
+                width={p.src.width} height={p.src.height} loading="lazy" decoding="async" style={p.pos ? `object-position:${p.pos}` : undefined} />
+              {p.label && <span class="ps-label">{p.label}</span>}
+            </li>
+          ))
+        )}
+      </ul>
+    </div>
+    {(list.length > 4 || instagram) && (
+      <div class="ps-foot">
+        {instagram && <a class="ps-ig" href={`https://instagram.com/${instagram}`} target="_blank" rel="noopener">Más fotos en Instagram</a>}
+        {list.length > 4 && (
+          <div class="ps-nav">
+            <button type="button" data-dir="-1" aria-label="Foto anterior" disabled>‹</button>
+            <button type="button" data-dir="1" aria-label="Foto siguiente">›</button>
+          </div>
+        )}
+      </div>
+    )}
+    {!draft && (
+      <dialog class="ps-box" aria-label={`Fotos de ${name}`}>
+        <img alt="" />
+        <button type="button" class="ps-x" aria-label="Cerrar">×</button>
+        {list.length > 1 && <button type="button" class="ps-bp" aria-label="Foto anterior">‹</button>}
+        {list.length > 1 && <button type="button" class="ps-bn" aria-label="Foto siguiente">›</button>}
+      </dialog>
+    )}
+  </section>
+)}
+
+<script is:inline>
+  (function () {
+    var d = document, smooth = function () { return matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'; };
+    d.querySelectorAll('[data-ps]').forEach(function (ps) {
+      if (ps.dataset.psOn) return; ps.dataset.psOn = '1';
+      var strip = ps.querySelector('.ps-strip'), slides = [].slice.call(ps.querySelectorAll('.ps-slide[data-full]'));
+      var nav = [].slice.call(ps.querySelectorAll('.ps-nav button'));
+      function step() { var s = slides[0]; return s ? s.getBoundingClientRect().width + 12 : strip.clientWidth; }
+      function sync() {
+        if (!nav.length) return;
+        var max = strip.scrollWidth - strip.clientWidth - 2;
+        nav[0].disabled = strip.scrollLeft <= 2; nav[1].disabled = strip.scrollLeft >= max;
+      }
+      nav.forEach(function (b) { b.addEventListener('click', function () { strip.scrollBy({ left: Number(b.dataset.dir) * step(), behavior: smooth() }); }); });
+      strip.addEventListener('scroll', sync, { passive: true }); addEventListener('resize', sync); sync();
+
+      var box = ps.querySelector('.ps-box'); if (!box || !box.showModal) return;
+      var mq = matchMedia('(min-width: 900px) and (pointer: fine)'), img = box.querySelector('img'), cur = 0, opener = null;
+      function show(i) { cur = (i + slides.length) % slides.length; img.src = slides[cur].dataset.full; img.alt = slides[cur].dataset.alt; }
+      function arm() {
+        slides.forEach(function (s, i) {
+          if (mq.matches) { s.tabIndex = 0; s.setAttribute('role', 'button'); s.setAttribute('aria-label', 'Ampliar foto ' + (i + 1) + ': ' + s.dataset.alt); }
+          else { s.removeAttribute('tabindex'); s.removeAttribute('role'); s.removeAttribute('aria-label'); }
+        });
+      }
+      arm(); mq.addEventListener ? mq.addEventListener('change', arm) : mq.addListener(arm);
+      slides.forEach(function (s, i) {
+        function open() { if (!mq.matches) return; opener = s; show(i); box.showModal(); }
+        s.addEventListener('click', open);
+        s.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+      });
+      box.querySelector('.ps-x').addEventListener('click', function () { box.close(); });
+      var bp = box.querySelector('.ps-bp'), bn = box.querySelector('.ps-bn');
+      if (bp) bp.addEventListener('click', function () { show(cur - 1); });
+      if (bn) bn.addEventListener('click', function () { show(cur + 1); });
+      box.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') show(cur - 1); if (e.key === 'ArrowRight') show(cur + 1); });
+      box.addEventListener('click', function (e) { if (e.target === box) box.close(); });
+      box.addEventListener('close', function () { img.removeAttribute('src'); if (opener) opener.focus(); });
+    });
+  })();
+</script>
+
+<style is:global>
+  .ps { --ps-gap: 8px; min-width: 0; }
+  .ps-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .ps-head h2 { margin-bottom: 12px; }
+  .ps-count { margin: 0; font-size: 15px; color: var(--ps-muted, #5c5c5c); white-space: nowrap; }
+  .ps-strip { overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none;
+    margin-inline: calc(50% - 50vw); padding-inline: 20px; scroll-padding-inline: 20px; }
+  .ps-strip::-webkit-scrollbar { display: none; }
+  .ps-strip:focus-visible { outline: 3px solid var(--ps-ink, currentColor); outline-offset: 2px; }
+  .ps-track { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: min(78vw, 300px); gap: var(--ps-gap); width: max-content; }
+  .ps-track::after { content: ''; width: 12px; } /* aire al final del deslizamiento */
+  .ps-slide { position: relative; scroll-snap-align: start; aspect-ratio: 4 / 5; overflow: hidden; border-radius: var(--ps-radius, 16px); background: var(--ps-tint, #eee); }
+  .ps-slide picture, .ps-slide img { display: block; width: 100%; height: 100%; }
+  .ps-slide img { object-fit: cover; }
+  .ps-label { position: absolute; left: 10px; bottom: 10px; padding: 3px 10px; border-radius: 999px; background: #fff; color: var(--ps-ink, #111); font-size: 15px; font-weight: 600; }
+  .ps-ph { background: transparent; border: 2px dashed var(--ps-accent, #999); display: grid; place-items: center; padding: 24px; }
+  .ps-ph p { margin: 0; max-width: 24ch; text-align: center; font-size: 15px; color: var(--ps-muted, #5c5c5c); }
+  .ps-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; min-height: 24px; }
+  .ps-ig { font-size: 15px; color: var(--ps-accent, inherit); }
+  .ps-nav { display: none; gap: 8px; margin-left: auto; }
+  .ps-nav button, .ps-box button { width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--ps-accent, currentColor); background: #fff; color: var(--ps-accent, currentColor); font-size: 26px; line-height: 1; cursor: pointer; }
+  .ps-nav button:disabled { opacity: .35; cursor: default; }
+  .ps-two .ps-strip { margin-inline: 0; padding-inline: 0; overflow: visible; }
+  .ps-two .ps-track { width: auto; grid-auto-columns: 1fr; }
+  .ps-two .ps-track::after { display: none; }
+  @media (prefers-reduced-motion: no-preference) { .ps-strip { scroll-behavior: smooth; } }
+  @media (min-width: 900px) {
+    .ps-strip { margin-inline: 0; padding-inline: 0; scroll-padding-inline: 0; }
+    .ps { --ps-gap: 12px; }
+    .ps-track { width: auto; grid-auto-columns: min(272px, calc((100% - 3 * var(--ps-gap)) / 4)); }
+    .ps-track::after { display: none; }
+    .ps-nav { display: flex; }
+    .ps-slide[role="button"] { cursor: zoom-in; }
+    .ps-slide[role="button"]:focus-visible { outline: 3px solid var(--ps-ink, currentColor); outline-offset: -3px; }
+  }
+  .ps-box { padding: 0; border: 0; background: transparent; max-width: min(1200px, 92vw); max-height: 92vh; overflow: visible; }
+  .ps-box::backdrop { background: rgb(0 0 0 / .82); }
+  .ps-box img { display: block; max-width: min(1200px, 92vw); max-height: 88vh; width: auto; height: auto; border-radius: 8px; }
+  .ps-box button { position: absolute; }
+  .ps-x { top: 12px; right: 12px; }
+  .ps-bp { left: 12px; top: 50%; translate: 0 -50%; }
+  .ps-bn { right: 12px; top: 50%; translate: 0 -50%; }
+</style>

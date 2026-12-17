@@ -2,6 +2,7 @@
 // Borrador para Animales Felices (visita 17 dic 2026). Página independiente:
 // no usa los componentes compartidos ni el content collection, y no se enlaza desde el índice.
 // Hechos: cada uno con su fuente. Lo que está "toConfirm" se muestra con el marcador "por confirmar".
+import PhotoStrip from '../../components/PhotoStrip.astro';
 import fredokaUrl from '@fontsource-variable/fredoka/files/fredoka-latin-wght-normal.woff2?url';
 import logo264 from '../../assets/clients/animales-felices/logo-264.webp';
 import logo396 from '../../assets/clients/animales-felices/logo-396.webp';
@@ -200,14 +201,7 @@ const fontFace = `@font-face{font-family:"Fredoka";font-style:normal;font-displa
         </form>
       </section>
 
-      <section class="fotos" aria-labelledby="h-fotos">
-        <h2 id="h-fotos">Fotos</h2>
-        <div class="photos">
-          <div class="ph ph-1"><p>Aquí van las fotos de su local y de las mascotas que atienden. Las tomamos hoy.</p></div>
-          <div class="ph"></div>
-          <div class="ph"></div>
-        </div>
-      </section>
+      <PhotoStrip class="fotos" name={facts.name.value} draftText="Aquí van las fotos de su local. Las tomamos hoy." />
 
       <section class="rev" aria-labelledby="h-rev">
         <h2 id="h-rev">Reseñas en Google</h2>
@@ -408,10 +402,8 @@ const fontFace = `@font-face{font-family:"Fredoka";font-style:normal;font-displa
   dd { margin: 0; font-weight: 600; }
   dd a { display: inline-block; padding: 2px 0; }
 
-  .photos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .ph { aspect-ratio: 4 / 5; border: 2px dashed var(--mustard); border-radius: 20px; }
-  .ph-1 { grid-column: 1 / -1; display: grid; place-items: center; padding: 24px; }
-  .ph-1 p { margin: 0; max-width: 26ch; text-align: center; font-size: 15px; color: var(--muted); }
+  .fotos { --ps-tint: var(--mint); --ps-accent: var(--teal-deep); --ps-ink: var(--ink); --ps-muted: var(--muted); --ps-radius: 20px; }
+  .fotos .ps-ph { border-color: var(--mustard); }
 
   .foot { background: var(--teal-deep); color: var(--paper); font-size: 15px; margin-top: 44px; padding: 28px 0 calc(96px + env(safe-area-inset-bottom)); }
   .foot p { margin: 0 0 6px; }
@@ -435,7 +427,5 @@ const fontFace = `@font-face{font-family:"Fredoka";font-style:normal;font-displa
     .serv { grid-area: serv; } .card { grid-area: turno; } .fotos { grid-area: fotos; } .rev { grid-area: rev; } .loc { grid-area: donde; }
     .loc { border-top: 0; padding-top: 22px; }
     .card { margin: 0; padding: 28px; }
-    .photos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-    .ph-1 { grid-column: auto; }
   }
 </style>

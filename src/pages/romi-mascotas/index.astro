@@ -2,7 +2,7 @@
 // Borrador para Romi Pets (visita 17 dic 2026). Página independiente, como animales-felices:
 // no usa los componentes compartidos ni el content collection, y no se enlaza desde el índice.
 // Hechos: cada uno con su fuente. Lo "toConfirm" se muestra con el marcador "por confirmar".
-import { Picture } from 'astro:assets';
+import PhotoStrip from '../../components/PhotoStrip.astro';
 import marcellusUrl from '@fontsource/marcellus/files/marcellus-latin-400-normal.woff2?url';
 import wordmark from '../../assets/clients/romi-mascotas/wordmark.svg?url';
 import antes from '../../assets/clients/romi-mascotas/antes.jpg';
@@ -109,7 +109,6 @@ const waGlyph = '<svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path fi
 const arrow = '<svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 const fontFace = `@font-face{font-family:"Marcellus";font-style:normal;font-display:swap;font-weight:400;src:url(${marcellusUrl}) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}`;
-const pic: { formats: ('avif' | 'webp')[]; widths: number[]; fallbackFormat: 'jpg'; loading: 'lazy'; decoding: 'async' } = { formats: ['avif', 'webp'], widths: [360, 540, 720], fallbackFormat: 'jpg', loading: 'lazy', decoding: 'async' };
 ---
 <!doctype html>
 <html lang="es-CO">
@@ -176,24 +175,6 @@ const pic: { formats: ('avif' | 'webp')[]; widths: number[]; fallbackFormat: 'jp
       <p class="note">Precios: <span class="tbc">por confirmar</span></p>
     </section>
 
-    <section class="fotos" aria-labelledby="h-fotos">
-      <div class="wrap">
-        <h2 id="h-fotos">Fotos</h2>
-      </div>
-      <div class="gal">
-        <figure class="g-ba">
-          <div class="ba">
-            <Picture src={antes} {...pic} sizes="(min-width: 900px) 33vw, 50vw" alt="Yorkie sobre la mesa de peluquería antes del baño, con el texto Sin bañarme" />
-            <Picture src={despues} {...pic} sizes="(min-width: 900px) 33vw, 50vw" alt="El mismo yorkie después del corte y baño, con pañoleta navideña y el texto Listo para irme" />
-          </div>
-        </figure>
-        <figure class="g-wide"><Picture src={pomRosado} {...pic} sizes="(min-width: 900px) 33vw, 100vw" alt="Pomerania recién arreglado sobre la mesa, con la cola teñida de rosado y moños en las orejas" /></figure>
-        <figure><Picture src={pomBN} {...pic} sizes="(min-width: 900px) 33vw, 50vw" alt="Pomerania blanco y negro sonriendo en la mesa de peluquería" /></figure>
-        <figure><Picture src={gato} {...pic} sizes="(min-width: 900px) 33vw, 50vw" alt="Gato blanco y negro con pañoleta navideña después de su arreglo" /></figure>
-        <figure class="g-wide"><Picture src={secado} {...pic} sizes="(min-width: 900px) 33vw, 100vw" alt="Perro salchicha dentro de la cabina de secado del local" /></figure>
-      </div>
-    </section>
-
     <section class="card-wrap wrap" id="turno" aria-labelledby="h-turno">
       <div class="card">
         <h2 id="h-turno">Pida su turno de corte y baño</h2>
@@ -222,6 +203,15 @@ const pic: { formats: ('avif' | 'webp')[]; widths: number[]; fallbackFormat: 'jp
         </form>
       </div>
     </section>
+
+    <PhotoStrip class="fotos wrap" name={facts.name.value} photos={[
+      { src: antes, alt: 'Yorkie sobre la mesa de peluquería antes del baño, con el texto Sin bañarme' },
+      { src: despues, alt: 'El mismo yorkie después del corte y baño, con pañoleta navideña y el texto Listo para irme' },
+      { src: pomRosado, alt: 'Pomerania recién arreglado sobre la mesa, con la cola teñida de rosado y moños en las orejas' },
+      { src: pomBN, alt: 'Pomerania blanco y negro sonriendo en la mesa de peluquería' },
+      { src: gato, alt: 'Gato blanco y negro con pañoleta navideña después de su arreglo' },
+      { src: secado, alt: 'Perro salchicha dentro de la cabina de secado del local' },
+    ]} />
 
     <section class="rev" aria-labelledby="h-rev">
       <div class="wrap">
@@ -394,11 +384,7 @@ const pic: { formats: ('avif' | 'webp')[]; widths: number[]; fallbackFormat: 'jp
   .arr { width: 18px; height: 18px; transition: transform .15s; }
   .row:hover .arr { transform: translateX(3px); }
 
-  .gal { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; max-width: 1040px; margin: 0 auto; padding: 0 6px; }
-  .gal figure { margin: 0; overflow: hidden; background: var(--sage); }
-  .gal img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
-  .g-wide, .g-ba { grid-column: 1 / -1; }
-  .ba { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .fotos { --ps-tint: var(--sage); --ps-accent: var(--forest); --ps-ink: var(--ink); --ps-muted: var(--muted); --ps-radius: 4px; }
 
   .card { background: var(--sage); padding: 26px 18px 20px; border-radius: 6px; }
   .card h2 { font-size: 24px; }
@@ -464,10 +450,6 @@ const pic: { formats: ('avif' | 'webp')[]; widths: number[]; fallbackFormat: 'jp
     main { gap: 88px; padding-top: 72px; }
     .row { grid-template-columns: 56px 1fr auto; grid-template-areas: "num name act"; align-items: center; padding: 24px 0; }
     .rn { font-size: 28px; }
-    .gal { grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 0 20px; }
-    .g-ba { grid-column: span 2; }
-    .g-wide { grid-column: auto; }
-    .ba { gap: 10px; }
     .card-wrap { max-width: 640px; }
     .card { padding: 36px; }
     .rtrack { grid-auto-columns: calc((min(1040px, 100vw) - 40px - 24px) / 3); padding: 0 max(20px, calc((100vw - 1000px) / 2)); scroll-padding: 0 max(20px, calc((100vw - 1000px) / 2)); }
