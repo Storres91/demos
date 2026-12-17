@@ -109,7 +109,7 @@ legend{margin-bottom:8px}
 .rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:20px}
 .rgrid blockquote{margin:0;background:var(--bg);padding:18px;border-radius:var(--r);border:1px solid var(--rule)}
 .rgrid p{margin:0}.rgrid cite{display:block;margin-top:10px;font-style:normal;color:var(--mute);font-size:14px}
-.rph{border:2px dashed var(--rule);border-radius:var(--r);padding:22px;max-width:720px}.rph h2{font-size:24px}.rph p{margin:8px 0 0;color:var(--mute)}
+.ract{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:20px 0 0}.rnote{margin:12px 0 0;color:var(--mute);font-size:15px;max-width:640px}
 
 table.hours{width:100%;border-collapse:collapse;margin-top:16px}
 table.hours td{padding:9px 0;border-bottom:1px solid var(--rule)}

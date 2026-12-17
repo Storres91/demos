@@ -44,7 +44,9 @@ const sites = defineCollection({
       landmark: z.string().optional(),
       url: z.url().optional(),
       instagram: z.string().optional(),
+      /** Enlace "Pedir reseñas" del perfil (g.page/r/.../review). Si falta, se arma con googlePlaceId. */
       googleReviewUrl: z.url().optional(),
+      googlePlaceId: z.string().optional(),
       googleMapsUrl: z.url().optional(),
       embedMap: z.boolean().default(true),
       geo: z.tuple([z.number(), z.number()]).optional(),
