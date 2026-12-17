@@ -31,6 +31,8 @@ const facts = {
   },
   hours: { value: null, source: 'falta: se pregunta en la visita', status: 'toConfirm' },
   prices: { value: null, source: 'falta: se pregunta en la visita', status: 'toConfirm' },
+  // Sin reseñas copiadas aún y sin enlace "Pedir reseñas" del perfil (Maps sin reclamar el 15 dic): botón con marcador.
+  reviewLink: { value: null, source: 'falta: enlace de su perfil de Google', status: 'toConfirm' },
 } satisfies Record<string, Fact<unknown>>;
 
 const services = facts.services.value;
@@ -40,6 +42,8 @@ const waTurno = wa(`Hola ${facts.name.value}, quiero pedir un turno.`);
 const waTienda = wa(`Hola ${facts.name.value}, quiero preguntar por un producto de la tienda.`);
 const igUrl = `https://www.instagram.com/${facts.instagram.value}/`;
 const mapsUrl = 'https://www.google.com/maps/search/?api=1&query=Animales+Felices+Diagonal+81A+%2345-54+La+Floresta+Medell%C3%ADn';
+// Draft only: Maps search until they share their "Pedir reseñas" link (g.page/r/.../review).
+const reviewUrl = facts.reviewLink.value ?? mapsUrl;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const asset = (p: string) => `${base}animales-felices/${p}`;
 const pageUrl = new URL(`${base}animales-felices/`, Astro.site).href;
@@ -191,6 +195,13 @@ const fontFace = `@font-face{font-family:"Fredoka";font-style:normal;font-displa
         </div>
       </section>
 
+      <section class="rev" aria-labelledby="h-rev">
+        <h2 id="h-rev">Reseñas en Google</h2>
+        <p class="rev-q">¿Ya nos visitó? Cuéntele a otros cómo le fue.</p>
+        <a class="btn btn-line" href={reviewUrl} target="_blank" rel="noopener">Déjenos su reseña</a>
+        <p class="note"><span class="tbc">Enlace por confirmar</span> · <a href={mapsUrl} target="_blank" rel="noopener">Ver en Google Maps</a></p>
+      </section>
+
       <section class="loc" id="donde" aria-labelledby="h-donde">
         <h2 id="h-donde">Dónde estamos</h2>
         <address>
@@ -334,6 +345,7 @@ const fontFace = `@font-face{font-family:"Fredoka";font-style:normal;font-displa
   #send { margin-top: 12px; max-width: none; }
   .fine { margin: 6px 0 0; text-align: center; font-size: 15px; color: var(--muted); }
 
+  .rev-q { margin: 0 0 16px; font-size: 17px; }
   .loc { border-top: 1px solid #E2D8C6; padding-top: 28px; }
   address { font-style: normal; }
   .addr { font-size: 19px; line-height: 1.4; margin: 0 0 16px; }
@@ -366,8 +378,8 @@ const fontFace = `@font-face{font-family:"Fredoka";font-style:normal;font-displa
     .lead { font-size: 20px; }
     .logo-wrap { width: 280px; height: 280px; padding: 28px; }
     .tiles { grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    main { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); grid-template-areas: "serv serv" "turno donde" "fotos fotos"; column-gap: 48px; row-gap: 56px; align-items: start; padding-top: 32px; }
-    .serv { grid-area: serv; } .card { grid-area: turno; } .fotos { grid-area: fotos; } .loc { grid-area: donde; }
+    main { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); grid-template-areas: "serv serv" "turno donde" "fotos fotos" "rev rev"; column-gap: 48px; row-gap: 56px; align-items: start; padding-top: 32px; }
+    .serv { grid-area: serv; } .card { grid-area: turno; } .fotos { grid-area: fotos; } .rev { grid-area: rev; } .loc { grid-area: donde; }
     .loc { border-top: 0; padding-top: 22px; }
     .card { margin: 0; padding: 28px; }
     .photos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
