@@ -8,6 +8,7 @@ import lilitaUrl from '@fontsource/lilita-one/files/lilita-one-latin-400-normal.
 import logo300 from '../../assets/clients/la-tienda-de-dino/logo-300.webp';
 import logo448 from '../../assets/clients/la-tienda-de-dino/logo-448.webp';
 import logoPng from '../../assets/clients/la-tienda-de-dino/logo-300.png';
+import PhotoStrip from '../../components/PhotoStrip.astro';
 import fFachada from '../../assets/clients/la-tienda-de-dino/foto-fachada.webp';
 import fBichon from '../../assets/clients/la-tienda-de-dino/foto-bichon.webp';
 import fAntes from '../../assets/clients/la-tienda-de-dino/foto-antes-despues.webp';
@@ -72,13 +73,14 @@ const facts = {
 } satisfies Record<string, Fact<unknown>>;
 
 const services = facts.services.value;
+// Orden (3.5.1): el mejor resultado primero, luego antes/después, luego el local.
 const photos = [
-  { img: fFachada, alt: 'Fachada de La Tienda de Dino en la Calle 50 #81A-31, con su aviso y camas para perros a la entrada', tall: true },
-  { img: fAntes, alt: 'Pomerania blanco y negro antes y después del corte', tall: false },
-  { img: fShih, alt: 'Shih tzu: cómo llegó, con el pelo largo y enredado, y cómo se fue, peinado y con moños rosados', tall: false },
-  { img: fBichon, alt: 'Perro blanco recién motilado, con pañoleta roja', tall: true },
-  { img: fDos, alt: 'Dos perros después del baño, con pañoletas de Navidad', tall: false },
-  { img: fTienda, alt: 'Exhibidor de la tienda con collares, cepillos y kits de cuidado dental', tall: false },
+  { src: fBichon, alt: 'Perro blanco recién motilado, con pañoleta roja', pos: '50% 40%' },
+  { src: fAntes, alt: 'Pomerania blanco y negro antes y después del corte' },
+  { src: fShih, alt: 'Shih tzu: cómo llegó, con el pelo largo y enredado, y cómo se fue, peinado y con moños rosados' },
+  { src: fDos, alt: 'Dos perros después del baño, con pañoletas de Navidad' },
+  { src: fTienda, alt: 'Exhibidor de la tienda con collares, cepillos y kits de cuidado dental' },
+  { src: fFachada, alt: 'Fachada de La Tienda de Dino en la Calle 50 #81A-31, con su aviso y camas para perros a la entrada' },
 ];
 const shopName = facts.name.value;
 const wa = (msg: string) => `https://wa.me/${facts.whatsapp.value}?text=${encodeURIComponent(msg)}`;
@@ -233,14 +235,7 @@ const fontFace = `@font-face{font-family:"Lilita One";font-style:normal;font-dis
       </form>
     </section>
 
-    <section class="fotos" aria-labelledby="h-fotos">
-      <h2 id="h-fotos">Fotos</h2>
-      <ul class="photos">
-        {photos.map((ph, i) => (
-          <li class={ph.tall ? 'tall' : ''}><img src={ph.img.src} width={ph.img.width} height={ph.img.height} alt={ph.alt} loading="lazy" decoding="async" /></li>
-        ))}
-      </ul>
-    </section>
+    <PhotoStrip class="fotos" name={facts.name.value} photos={photos} />
 
     <section class="rev" aria-labelledby="h-rev">
       <h2 id="h-rev">Reseñas en Google</h2>
@@ -443,11 +438,7 @@ const fontFace = `@font-face{font-family:"Lilita One";font-style:normal;font-dis
   #send { margin-top: 14px; max-width: none; }
   .fine { margin: 6px 0 0; text-align: center; font-size: 15px; color: var(--muted); }
 
-  .photos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .photos li { border-radius: 16px; overflow: hidden; background: #E9E5DA; }
-  .photos li.tall { grid-column: 1 / -1; }
-  .photos img { display: block; width: 100%; height: 100%; aspect-ratio: 1; object-fit: cover; }
-  .photos li.tall img { aspect-ratio: 4 / 5; }
+  .fotos { --ps-tint: var(--green-soft); --ps-accent: var(--navy); --ps-ink: var(--ink); --ps-muted: var(--muted); --ps-radius: 16px; }
 
   .rating { margin: 0; font-size: 17px; }
   .rcar { position: relative; margin-top: 16px; }
@@ -497,7 +488,5 @@ const fontFace = `@font-face{font-family:"Lilita One";font-style:normal;font-dis
     .serv { grid-area: serv; } .card { grid-area: turno; } .fotos { grid-area: fotos; } .rev { grid-area: rev; } .loc { grid-area: donde; }
     .loc { border-top: 0; padding-top: 22px; }
     .card { margin: 0; padding: 28px; }
-    .photos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-    .photos li.tall { grid-column: auto; grid-row: span 2; }
   }
 </style>

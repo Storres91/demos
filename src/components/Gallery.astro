@@ -1,21 +1,18 @@
 ---
+// Fotos de los demos: una sola tira horizontal (client-pages.md 3.5.1), nunca una cuadrícula.
 import type { Site } from '../lib/site';
-import Photo from './Photo.astro';
+import PhotoStrip from './PhotoStrip.astro';
 interface Props { site: Site }
 const { site } = Astro.props;
-const gal = site.photos?.gallery ?? [];
-const n = Math.min(gal.length, 4);
+const photos = (site.photos?.gallery ?? []).map((src, i) => ({
+  src, alt: site.photos?.alt[`g${i}`] ?? site.name, pos: site.photos?.pos[`g${i}`],
+}));
 ---
-{gal.length > 0 && (
-  <section class="gallery" aria-label="Fotos"><div class="wrap">
-    <div class="ghead">
-      <h2>{site.galleryTitle ?? 'Así se ve'}</h2>
-      {site.instagram && <a class="lnk" href={`https://instagram.com/${site.instagram}`} target="_blank" rel="noopener">Más fotos en Instagram @{site.instagram}</a>}
-    </div>
-    <div class={`ggrid n${n}`}>
-      {gal.map((img, i) => (
-        <figure><Photo src={img} alt={site.photos?.alt[`g${i}`] ?? site.name} sizes={i === 0 && n === 4 ? '(max-width: 620px) 92vw, 50vw' : '(max-width: 620px) 46vw, 25vw'} widths={[400, 800, 1200]} pos={site.photos?.pos[`g${i}`]} /></figure>
-      ))}
-    </div>
-  </div></section>
+{photos.length >= 2 && (
+  <div class="wrap">
+    <PhotoStrip class="gallery" name={site.name} title={site.galleryTitle ?? 'Así se ve'} headingId="h-gal" photos={photos} instagram={site.instagram} />
+  </div>
 )}
+<style is:global>
+  .gallery { --ps-tint: var(--soft); --ps-accent: var(--p); --ps-ink: var(--ink); --ps-muted: var(--mute); --ps-radius: var(--r); }
+</style>
