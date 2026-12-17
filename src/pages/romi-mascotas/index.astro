@@ -1,0 +1,476 @@
+---
+// Borrador para Romi Pets (visita 17 dic 2026). Página independiente, como animales-felices:
+// no usa los componentes compartidos ni el content collection, y no se enlaza desde el índice.
+// Hechos: cada uno con su fuente. Lo "toConfirm" se muestra con el marcador "por confirmar".
+import { Picture } from 'astro:assets';
+import marcellusUrl from '@fontsource/marcellus/files/marcellus-latin-400-normal.woff2?url';
+import wordmark from '../../assets/clients/romi-mascotas/wordmark.svg?url';
+import antes from '../../assets/clients/romi-mascotas/antes.jpg';
+import despues from '../../assets/clients/romi-mascotas/despues.jpg';
+import pomRosado from '../../assets/clients/romi-mascotas/pompon-rosado.jpg';
+import pomBN from '../../assets/clients/romi-mascotas/pompon-blanco-negro.jpg';
+import gato from '../../assets/clients/romi-mascotas/gato.jpg';
+import secado from '../../assets/clients/romi-mascotas/secado.jpg';
+
+type Fact<T> = { value: T; source: string; status: 'verified' | 'toConfirm' };
+
+// Colores (muestreados del letrero, el logo y la pared del local; ajustados solo en luminosidad):
+// letrero verde #354A33 -> --forest #33482F · letras del letrero #C9B49A -> --sand #D6C19E
+// fondo del logo #868E65 -> --olive (solo filetes) · pared menta #7FA28E -> --sage #E6EADB (superficies)
+const facts = {
+  name: { value: 'Romi Pets', source: 'letrero, logo, Google Maps ("ROMI PETS")', status: 'verified' },
+  tagline: { value: 'Tierra de mascotas', source: 'letrero y logo', status: 'verified' },
+  what: { value: 'Corte y baño de mascotas', source: 'vitrina', status: 'verified' },
+  barrio: { value: 'Calasanz, Medellín', source: 'Google Maps', status: 'verified' },
+  street: { value: 'Cl. 49A #80-22', source: 'Google Maps', status: 'verified' },
+  whatsappDisplay: { value: '301 383 1677', source: 'Google Maps; respondió por WhatsApp el 16 dic', status: 'verified' },
+  whatsapp: { value: '573013831677', source: 'Google Maps', status: 'verified' },
+  // Vitrina, en su orden y con sus palabras.
+  services: {
+    value: [
+      { id: 'corte', name: 'Corte y baño de mascotas', kind: 'turno' },
+      { id: 'comida', name: 'Comida premium', kind: 'tienda', ask: 'quiero preguntar por la comida premium.' },
+      { id: 'accesorios', name: 'Accesorios, moda y juguetes exclusivos', kind: 'tienda', ask: 'quiero preguntar por accesorios y juguetes.' },
+    ],
+    source: 'vitrina del local',
+    status: 'verified',
+  },
+  // Vitrina: "Horario: Lunes a Sábado 9:00 am - 7:00 pm". Domingo no aparece.
+  hours: { value: { days: [1, 2, 3, 4, 5, 6], open: 9, close: 19 }, source: 'vitrina del local', status: 'verified' },
+  sunday: { value: null, source: 'la vitrina no lo dice', status: 'toConfirm' },
+  prices: { value: null, source: 'falta: se pregunta en la visita', status: 'toConfirm' },
+  // Copiado a mano de su ficha de Google Maps el 17 dic 2026 (orden por defecto). Solo reseñas con texto, tal cual.
+  // Se omite la de Carol G. porque Google la muestra cortada ("…").
+  reviews: {
+    value: {
+      rating: '5,0',
+      count: 17,
+      items: [
+        { name: 'Itzaren C.', stars: 5, when: 'Hace 6 meses', text: 'Son súper buenos y la atención excelente, muy contenta con sus servicios y con el trato que le dan a mi peludita, siempre en su baño le queda su pelo suave y ella queda oliendo delicioso; de todo he encontrado en la tienda, los elegiría 1000 veces' },
+        { name: 'Liz B.', stars: 5, when: 'Hace 6 meses', text: 'Mis peluditas aman ir a ROMI 🐾💛\nY eso dice muchísimo, porque normalmente a los perritos no les encanta la peluquería… pero de allá siempre salen felices.\nLas tratan con muchísimo amor, paciencia y cuidado.\nSe nota que realmente aman lo que hacen ✨\nSúper recomendados 🫶🏼' },
+        { name: 'Eliana A.', stars: 5, when: 'Hace 2 meses', text: 'Es un lugar seguro y confiable en el baño y el cuidad de nuestro peluditos.\nMuchas gracias' },
+        { name: 'Carolina R.', stars: 5, when: 'Hace 2 años', text: 'El servicio es excelente, me dejaron mis perritos divinos ❤️❤️ y con un olor delicioso' },
+        { name: 'Yury T.', stars: 5, when: 'Hace 6 meses', text: 'Muy profesionales las niñas, te asesora y te guían, amables y cariñosas con las mascoticas.  La groomer una super Tesa, me deja mis bebes perfectos. ♥' },
+        { name: 'Melissa B.', stars: 5, when: 'Hace 6 meses', text: 'Excelente lugar, tratan con amor a mi mascota\nSuper Super recomendado' },
+        { name: 'Maria G.', stars: 5, when: 'Hace 2 años', text: 'Resumen: Excelente servicio!!...las instalaciones son muy cómodas y el surtido en productos muy completo...Daniela la pet groomer es excelente!!!!...quede sorprendida por su paciencia y su carisma con mi perrita...siempre he sido muy cuidadosa de los lugares a los que llevo mi perrita...y debo decir que al fin encontré el sitio perfecto...gracias por la terapia de hidratación en el pelo de mi perrita...quedó super suave 🤗' },
+        { name: 'Luisa C.', stars: 5, when: 'Hace 6 meses', text: 'Súper buena la atención para mi bebé 🐶' },
+        { name: 'David V.', stars: 5, when: 'Hace 6 meses', text: 'Llevé a mi perrito al spa y quedó muy bien. A parte encontré su alimentación.' },
+      ],
+    },
+    source: 'Google Maps, copiado el 17 dic 2026',
+    status: 'verified',
+  },
+  placeUrl: { value: 'https://www.google.com/maps/place/ROMI+PETS/@6.2619568,-75.59737,17z/data=!4m8!3m7!1s0x8e4429005be193ed:0x205f856b481e5886!8m2!3d6.2619568!4d-75.59737!9m1!1b1!16s%2Fg%2F11wngkpjj8?hl=es', source: 'Google Maps', status: 'verified' },
+  // Fotos: de su Instagram, enviadas por Santiago. Antes de publicar en vivo: su OK por WhatsApp.
+  photosSource: { value: 'Instagram del local', source: 'Santiago, 17 dic', status: 'verified' },
+} satisfies Record<string, Fact<unknown>>;
+
+const services = facts.services.value;
+const shop = facts.name.value;
+const wa = (msg: string) => `https://wa.me/${facts.whatsapp.value}?text=${encodeURIComponent(msg)}`;
+const waTurno = wa(`Hola ${shop}, quiero pedir un turno para corte y baño.`);
+const mapsUrl = 'https://www.google.com/maps/search/?api=1&query=ROMI+PETS+Cl.+49A+%2380-22+Calasanz+Medell%C3%ADn';
+// Su ficha de Maps abierta en las reseñas. Cambiar por el enlace corto "Pedir reseñas" (g.page/r/.../review) cuando lo compartan.
+const reviewUrl = facts.placeUrl.value;
+const rv = facts.reviews.value;
+const h = facts.hours.value;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const asset = (p: string) => `${base}romi-mascotas/${p}`;
+const pageUrl = new URL(`${base}romi-mascotas/`, Astro.site).href;
+const ogUrl = new URL(asset('og.jpg'), Astro.site).href;
+
+const title = `${shop} | ${facts.what.value} en ${facts.barrio.value}`;
+const description = 'Corte y baño, comida premium y accesorios en Calasanz. Pida su turno por WhatsApp.';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'PetStore',
+  name: 'ROMI PETS',
+  url: pageUrl,
+  image: ogUrl,
+  telephone: `+${facts.whatsapp.value}`,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: facts.street.value,
+    addressLocality: 'Medellín',
+    addressRegion: 'Antioquia',
+    addressCountry: 'CO',
+  },
+  geo: { '@type': 'GeoCoordinates', latitude: 6.2619568, longitude: -75.59737 },
+  openingHoursSpecification: [{
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+    opens: '09:00',
+    closes: '19:00',
+  }],
+};
+
+const waGlyph = '<svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg>';
+const arrow = '<svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+const fontFace = `@font-face{font-family:"Marcellus";font-style:normal;font-display:swap;font-weight:400;src:url(${marcellusUrl}) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}`;
+const pic: { formats: ('avif' | 'webp')[]; widths: number[]; fallbackFormat: 'jpg'; loading: 'lazy'; decoding: 'async' } = { formats: ['avif', 'webp'], widths: [360, 540, 720], fallbackFormat: 'jpg', loading: 'lazy', decoding: 'async' };
+---
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#33482F" />
+  <meta name="color-scheme" content="light" />
+  <link rel="canonical" href={pageUrl} />
+  <link rel="icon" type="image/svg+xml" href={asset('favicon.svg')} />
+  <link rel="icon" type="image/png" sizes="32x32" href={asset('favicon-32.png')} />
+  <link rel="apple-touch-icon" href={asset('apple-touch-icon.png')} />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_CO" />
+  <meta property="og:title" content="Romi Pets · Corte y baño de mascotas en Calasanz" />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={pageUrl} />
+  <meta property="og:image" content={ogUrl} />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preload" href={marcellusUrl} as="font" type="font/woff2" crossorigin />
+  <style is:inline set:html={fontFace}></style>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
+</head>
+<body>
+  <p class="draft">Borrador para Romi Pets. Lo marcado "por confirmar" se completa con ustedes.</p>
+
+  <header class="hero">
+    <div class="frame">
+      <h1>
+        <img class="wm" src={wordmark} width="1616" height="360" alt="Romi Pets, Tierra de mascotas" fetchpriority="high" />
+        <span class="what">{facts.what.value} en Calasanz</span>
+      </h1>
+      <p class="lead">Comida premium, accesorios, moda y juguetes exclusivos.</p>
+      <a class="btn btn-main" id="hero-cta" href={waTurno} target="_blank" rel="noopener"><Fragment set:html={waGlyph} />Pedir turno por WhatsApp</a>
+      <p class="now" id="now">Lunes a sábado, 9 a. m. a 7 p. m.</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="serv wrap" aria-labelledby="h-serv">
+      <p class="kicker">En el local</p>
+      <h2 id="h-serv">Lo que encuentra en Romi Pets</h2>
+      <ul class="rows">
+        {services.map((s, i) => (
+          <li>
+            {s.kind === 'turno' ? (
+              <a class="row" href="#turno" data-go>
+                <span class="num">0{i + 1}</span><span class="rn">{s.name}</span><span class="ra">Pedir turno<Fragment set:html={arrow} /></span>
+              </a>
+            ) : (
+              <a class="row" href={wa(`Hola ${shop}, ${s.ask}`)} target="_blank" rel="noopener">
+                <span class="num">0{i + 1}</span><span class="rn">{s.name}</span><span class="ra">Preguntar<Fragment set:html={arrow} /></span>
+              </a>
+            )}
+          </li>
+        ))}
+      </ul>
+      <p class="note">Precios: <span class="tbc">por confirmar</span></p>
+    </section>
+
+    <section class="fotos" aria-labelledby="h-fotos">
+      <div class="wrap">
+        <h2 id="h-fotos">Fotos</h2>
+      </div>
+      <div class="gal">
+        <figure class="g-ba">
+          <div class="ba">
+            <Picture src={antes} {...pic} sizes="(min-width: 900px) 33vw, 50vw" alt="Yorkie sobre la mesa de peluquería antes del baño, con el texto Sin bañarme" />
+            <Picture src={despues} {...pic} sizes="(min-width: 900px) 33vw, 50vw" alt="El mismo yorkie después del corte y baño, con pañoleta navideña y el texto Listo para irme" />
+          </div>
+        </figure>
+        <figure class="g-wide"><Picture src={pomRosado} {...pic} sizes="(min-width: 900px) 33vw, 100vw" alt="Pomerania recién arreglado sobre la mesa, con la cola teñida de rosado y moños en las orejas" /></figure>
+        <figure><Picture src={pomBN} {...pic} sizes="(min-width: 900px) 33vw, 50vw" alt="Pomerania blanco y negro sonriendo en la mesa de peluquería" /></figure>
+        <figure><Picture src={gato} {...pic} sizes="(min-width: 900px) 33vw, 50vw" alt="Gato blanco y negro con pañoleta navideña después de su arreglo" /></figure>
+        <figure class="g-wide"><Picture src={secado} {...pic} sizes="(min-width: 900px) 33vw, 100vw" alt="Perro salchicha dentro de la cabina de secado del local" /></figure>
+      </div>
+    </section>
+
+    <section class="card-wrap wrap" id="turno" aria-labelledby="h-turno">
+      <div class="card">
+        <h2 id="h-turno">Pida su turno de corte y baño</h2>
+        <form id="f" action={`https://wa.me/${facts.whatsapp.value}`} method="get" target="_blank">
+          <fieldset>
+            <legend class="lbl">Mascota</legend>
+            <div class="seg">
+              <label><input type="radio" name="mascota" value="perro" checked /><span>Perro</span></label>
+              <label><input type="radio" name="mascota" value="gato" /><span>Gato</span></label>
+            </div>
+          </fieldset>
+
+          <label class="lbl" for="f-dia">Día</label>
+          <select id="f-dia" name="dia"></select>
+
+          <fieldset>
+            <legend class="lbl">Jornada</legend>
+            <div class="seg">
+              <label><input type="radio" name="jornada" value="mañana" checked /><span>Mañana</span></label>
+              <label><input type="radio" name="jornada" value="tarde" /><span>Tarde</span></label>
+            </div>
+          </fieldset>
+
+          <button class="btn btn-main" id="send" type="submit"><Fragment set:html={waGlyph} />Enviar por WhatsApp</button>
+          <p class="fine">Le confirmamos la hora por WhatsApp.</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="rev" aria-labelledby="h-rev">
+      <div class="wrap">
+        <h2 id="h-rev">Reseñas en Google</h2>
+        <p class="rating"><span class="stars" aria-hidden="true">★★★★★</span> <b>{rv.rating} de 5</b> · {rv.count} reseñas</p>
+      </div>
+      <div class="rcar" data-rcar>
+        <ul class="rtrack" tabindex="0" aria-label="Reseñas copiadas de Google">
+          {rv.items.map((r) => (
+            <li><blockquote>
+              <p class="rstars" aria-label={`${r.stars} de 5 estrellas`}>{'★'.repeat(r.stars)}</p>
+              <p class="rtext">{r.text}</p>
+              <cite>{r.name} · {r.when}</cite>
+            </blockquote></li>
+          ))}
+        </ul>
+        <div class="rnav wrap">
+          <button type="button" data-dir="-1" aria-label="Reseña anterior">‹</button>
+          <button type="button" data-dir="1" aria-label="Reseña siguiente">›</button>
+        </div>
+      </div>
+      <p class="rall wrap"><a href={reviewUrl} target="_blank" rel="noopener">Ver las {rv.count} reseñas en Google</a> · <a href={reviewUrl} target="_blank" rel="noopener">Déjenos su reseña</a></p>
+    </section>
+
+    <section class="loc wrap" id="donde" aria-labelledby="h-donde">
+      <h2 id="h-donde">Dónde y cuándo</h2>
+      <div class="loc-grid">
+        <address>
+          <p class="addr">{facts.street.value}<br />{facts.barrio.value}</p>
+          <a class="btn btn-line" href={mapsUrl} target="_blank" rel="noopener">Abrir en Google Maps</a>
+          <p class="wa-row">WhatsApp <a href={waTurno} target="_blank" rel="noopener">{facts.whatsappDisplay.value}</a></p>
+        </address>
+        <table class="hours" aria-label="Horario">
+          <tbody>
+            {['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'].map((d, i) => (
+              <tr data-day={i + 1}><th scope="row">{d[0].toUpperCase() + d.slice(1)}</th><td>9 a. m. a 7 p. m.</td></tr>
+            ))}
+            <tr data-day="0"><th scope="row">Domingo</th><td><span class="tbc">por confirmar</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p class="fn">Romi Pets</p>
+      <p class="tl">{facts.tagline.value}</p>
+      <p>{facts.street.value}, {facts.barrio.value}</p>
+      <p><a href={waTurno} target="_blank" rel="noopener">WhatsApp {facts.whatsappDisplay.value}</a></p>
+      <p class="by"><a href="https://torresdigital.co/">Hecho por Torres Digital</a></p>
+    </div>
+  </footer>
+
+  <div class="bar" id="bar">
+    <a class="btn btn-main" href={waTurno} target="_blank" rel="noopener" tabindex="-1"><Fragment set:html={waGlyph} />Pedir turno por WhatsApp</a>
+  </div>
+
+  <script is:inline define:vars={{ phone: facts.whatsapp.value, shop, days: h.days, open: h.open, close: h.close }}>
+    (function () {
+      var d = document, $ = function (s) { return d.querySelector(s); };
+      var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      // Hora de Medellín.
+      var parts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Bogota', weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(new Date());
+      var get = function (t) { return (parts.find(function (p) { return p.type === t; }) || {}).value; };
+      var wd = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(get('weekday'));
+      var hr = Number(get('hour')) + Number(get('minute')) / 60;
+      var row = d.querySelector('.hours tr[data-day="' + wd + '"]');
+      if (row) row.classList.add('today');
+      var now = $('#now'), isDay = days.indexOf(wd) > -1;
+      if (isDay && hr >= open && hr < close) now.innerHTML = '<span class="dot on"></span>Abierto ahora · hasta las 7 p. m.';
+      else if (isDay && hr < open) now.innerHTML = '<span class="dot"></span>Cerrado ahora · abre hoy a las 9 a. m.';
+      else if (wd === 0) now.innerHTML = '<span class="dot"></span>Domingo: horario <span class="tbc">por confirmar</span>';
+      else now.innerHTML = '<span class="dot"></span>Cerrado ahora · abre ' + (wd === 6 ? 'el lunes' : 'mañana') + ' a las 9 a. m.';
+
+      // Días: los próximos siete días abiertos (lunes a sábado), sin horas ni cupos.
+      var fmt = new Intl.DateTimeFormat('es-CO', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'America/Bogota' });
+      var wdf = new Intl.DateTimeFormat('en-US', { weekday: 'short', timeZone: 'America/Bogota' });
+      var sel = $('#f-dia'), t0 = Date.now(), n = 0;
+      for (var i = 0; n < 7 && i < 10; i++) {
+        var dt = new Date(t0 + i * 864e5);
+        if (wdf.format(dt) === 'Sun') continue;
+        if (i === 0 && hr >= close) continue;
+        var label = fmt.format(dt).replace(',', '');
+        sel.add(new Option((i === 0 ? 'Hoy, ' : i === 1 ? 'Mañana, ' : '') + label, label)); n++;
+      }
+      d.querySelectorAll('[data-go]').forEach(function (a) {
+        a.addEventListener('click', function (e) { e.preventDefault(); $('#turno').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); });
+      });
+      var f = $('#f');
+      f.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var fd = new FormData(f);
+        var msg = 'Hola ' + shop + ', quiero pedir un turno para corte y baño.\n' +
+          'Mascota: ' + fd.get('mascota') + '\n' +
+          'Día: ' + fd.get('dia') + ', en la ' + fd.get('jornada');
+        window.open('https://wa.me/' + phone + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+      });
+      // Carrusel de reseñas.
+      var track = $('.rtrack');
+      d.querySelectorAll('.rnav button').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var li = track.querySelector('li'); var step = (li ? li.getBoundingClientRect().width : track.clientWidth) + 12;
+          track.scrollBy({ left: Number(b.dataset.dir) * step, behavior: reduce ? 'auto' : 'smooth' });
+        });
+      });
+      // Barra inferior: oculta mientras el botón del inicio o el de enviar están en pantalla.
+      var bar = $('#bar'), seen = new Set();
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (es) {
+          es.forEach(function (x) { x.isIntersecting ? seen.add(x.target) : seen.delete(x.target); });
+          bar.classList.toggle('on', seen.size === 0);
+        });
+        io.observe($('#hero-cta')); io.observe($('#send'));
+      } else { bar.classList.add('on'); }
+    })();
+  </script>
+</body>
+</html>
+
+<style is:global>
+  :root {
+    --forest: #33482F; --forest-deep: #24331F; --sand: #D6C19E; --sand-soft: #EFE5D2;
+    --sage: #E6EADB; --olive: #868E65; --paper: #FAF7F0; --ink: #1E2A1B; --muted: #566050; --line: #DCD6C6;
+    --display: "Marcellus", "Iowan Old Style", Georgia, serif;
+    color-scheme: light;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-padding-top: 12px; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  h1, h2, .rn, .fn { font-family: var(--display); font-weight: 400; }
+  h2 { font-size: 26px; line-height: 1.2; margin: 0 0 20px; letter-spacing: .01em; }
+  a { color: var(--forest); }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .tbc { border-bottom: 2px dashed var(--olive); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  .note { margin: 18px 0 0; color: var(--muted); font-size: 15px; }
+  .note .tbc { color: var(--ink); }
+  .kicker { margin: 0 0 6px; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+
+  .draft { margin: 0; padding: 8px 20px; background: var(--sand-soft); color: var(--ink); font-size: 13px; line-height: 1.35; text-align: center; }
+
+  .hero { background: var(--forest); color: #fff; padding: 14px; }
+  .frame { border: 1px solid rgb(214 193 158 / .55); max-width: 1040px; margin: 0 auto; padding: 34px 18px 26px; text-align: center; }
+  .hero h1 { margin: 0; }
+  .wm { display: block; width: min(300px, 100%); height: auto; margin: 0 auto 22px; }
+  .what { display: block; font-size: 28px; line-height: 1.15; text-wrap: balance; }
+  .lead { margin: 12px auto 24px; max-width: 30ch; font-size: 17px; color: rgb(255 255 255 / .86); }
+  .now { margin: 16px 0 0; font-size: 15px; color: rgb(255 255 255 / .9); display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .now .tbc { border-color: var(--sand); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #E0A9A0; flex: none; }
+  .dot.on { background: #9FD98B; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; padding: 0 16px; border-radius: 4px; font-size: 17px; white-space: nowrap; font-weight: 600; text-decoration: none; border: 0; cursor: pointer; letter-spacing: .01em; }
+  .btn:active { transform: translateY(1px); }
+  .btn-main { background: var(--sand); color: var(--forest-deep); width: 100%; max-width: 360px; }
+  .btn-main:hover { background: #E1CFB0; }
+  .wa { width: 22px; height: 22px; flex: none; }
+  .btn-line { min-height: 48px; font-size: 16px; color: var(--forest); border: 1.5px solid var(--forest); background: transparent; }
+  .btn-line:hover { background: var(--forest); color: #fff; }
+
+  main { display: grid; gap: 56px; padding-top: 48px; }
+  main > section { min-width: 0; width: 100%; }
+
+  .rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .row { display: grid; grid-template-columns: 34px 1fr; grid-template-areas: "num name" ". act"; column-gap: 10px; row-gap: 6px; padding: 18px 0; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+  .num { grid-area: num; color: #6E7651; font-size: 14px; letter-spacing: .06em; padding-top: 6px; font-variant-numeric: tabular-nums; }
+  .rn { grid-area: name; font-size: 22px; line-height: 1.2; }
+  .ra { grid-area: act; display: inline-flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 600; color: var(--forest); min-height: 28px; }
+  .arr { width: 18px; height: 18px; transition: transform .15s; }
+  .row:hover .arr { transform: translateX(3px); }
+
+  .gal { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; max-width: 1040px; margin: 0 auto; padding: 0 6px; }
+  .gal figure { margin: 0; overflow: hidden; background: var(--sage); }
+  .gal img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+  .g-wide, .g-ba { grid-column: 1 / -1; }
+  .ba { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+
+  .card { background: var(--sage); padding: 26px 18px 20px; border-radius: 6px; }
+  .card h2 { font-size: 24px; }
+  form { display: grid; gap: 6px; }
+  .lbl { font-weight: 600; font-size: 16px; margin-top: 10px; padding: 0; }
+  fieldset:first-child .lbl { margin-top: 0; }
+  select { appearance: none; width: 100%; min-height: 48px; font: inherit; font-size: 17px; color: var(--ink); background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2333482F' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center / 20px; border: 1.5px solid #B9BFA6; border-radius: 4px; padding: 0 44px 0 14px; }
+  fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: #fff; border: 1.5px solid #B9BFA6; border-radius: 4px; padding: 3px; }
+  .seg label { position: relative; }
+  .seg input { position: absolute; opacity: 0; inset: 0; margin: 0; }
+  .seg span { display: grid; place-items: center; min-height: 42px; border-radius: 2px; font-size: 17px; font-weight: 600; cursor: pointer; }
+  .seg input:checked + span { background: var(--forest); color: #fff; }
+  .seg input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 1px; }
+  #send { margin-top: 16px; max-width: none; background: var(--forest); color: #fff; }
+  #send:hover { background: var(--forest-deep); }
+  .fine { margin: 6px 0 0; text-align: center; font-size: 15px; color: var(--muted); }
+
+  .rating { margin: -8px 0 16px; font-size: 17px; }
+  .stars, .rstars { color: #8A6A2E; letter-spacing: 2px; }
+  .rtrack { list-style: none; margin: 0; padding: 0 20px; display: grid; grid-auto-flow: column; grid-auto-columns: 84%; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 20px; scrollbar-width: none; }
+  .rtrack::-webkit-scrollbar { display: none; }
+  .rtrack li { scroll-snap-align: start; display: flex; }
+  .rtrack blockquote { margin: 0; flex: 1; background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 18px; display: flex; flex-direction: column; }
+  .rstars { margin: 0 0 8px; font-size: 14px; }
+  .rtext { margin: 0 0 12px; font-size: 16px; line-height: 1.5; white-space: pre-line; flex: 1; }
+  cite { font-style: normal; font-size: 15px; color: var(--muted); }
+  .rnav { display: flex; gap: 8px; margin-top: 12px; }
+  .rnav button { width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid var(--forest); background: transparent; color: var(--forest); font-size: 26px; line-height: 1; cursor: pointer; }
+  .rnav button:hover { background: var(--forest); color: #fff; }
+  .rall { margin-top: 14px; font-size: 15px; color: var(--muted); }
+  .rall a { display: inline-block; padding: 6px 0; }
+
+  .loc-grid { display: grid; gap: 28px; }
+  address { font-style: normal; }
+  .addr { font-size: 20px; line-height: 1.4; margin: 0 0 16px; font-weight: 600; }
+  .wa-row { margin: 18px 0 0; color: var(--muted); }
+  .wa-row a { font-weight: 600; margin-left: 6px; display: inline-block; padding: 6px 0; }
+  .hours { width: 100%; border-collapse: collapse; font-size: 16px; }
+  .hours th, .hours td { text-align: left; padding: 11px 10px; border-bottom: 1px solid var(--line); font-weight: 400; }
+  .hours td { text-align: right; font-variant-numeric: tabular-nums; }
+  .hours tr.today { background: var(--sage); }
+  .hours tr.today th, .hours tr.today td { font-weight: 700; }
+
+  .foot { background: var(--forest-deep); color: var(--sand-soft); font-size: 15px; margin-top: 64px; padding: 36px 0 calc(96px + env(safe-area-inset-bottom)); }
+  .foot p { margin: 0 0 6px; }
+  .foot a { color: var(--sand-soft); text-underline-offset: 3px; display: inline-block; padding: 4px 0; }
+  .fn { font-size: 24px; margin-bottom: 0 !important; color: #fff; }
+  .tl { margin-bottom: 14px !important; opacity: .8; }
+  .by { margin-top: 16px !important; opacity: .8; }
+
+  .bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; background: var(--forest); padding: 8px 16px calc(8px + env(safe-area-inset-bottom)); display: flex; justify-content: center; box-shadow: 0 -4px 16px rgb(30 42 27 / .2); transform: translateY(calc(100% + 24px)); transition: transform .25s ease; }
+  .bar.on { transform: none; }
+  @media (prefers-reduced-motion: reduce) { .bar, .arr { transition: none; } }
+
+  @media (min-width: 900px) {
+    .hero { padding: 20px; }
+    .frame { padding: 64px 40px 52px; }
+    .wm { width: 460px; margin-bottom: 30px; }
+    .what { font-size: 44px; }
+    .lead { font-size: 19px; }
+    h2 { font-size: 32px; }
+    main { gap: 88px; padding-top: 72px; }
+    .row { grid-template-columns: 56px 1fr auto; grid-template-areas: "num name act"; align-items: center; padding: 24px 0; }
+    .rn { font-size: 28px; }
+    .gal { grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 0 20px; }
+    .g-ba { grid-column: span 2; }
+    .g-wide { grid-column: auto; }
+    .ba { gap: 10px; }
+    .card-wrap { max-width: 640px; }
+    .card { padding: 36px; }
+    .rtrack { grid-auto-columns: calc((min(1040px, 100vw) - 40px - 24px) / 3); padding: 0 max(20px, calc((100vw - 1000px) / 2)); scroll-padding: 0 max(20px, calc((100vw - 1000px) / 2)); }
+    .loc-grid { grid-template-columns: 1fr 1fr; gap: 56px; }
+  }
+</style>
