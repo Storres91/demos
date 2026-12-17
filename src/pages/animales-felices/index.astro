@@ -31,8 +31,20 @@ const facts = {
   },
   hours: { value: null, source: 'falta: se pregunta en la visita', status: 'toConfirm' },
   prices: { value: null, source: 'falta: se pregunta en la visita', status: 'toConfirm' },
-  // Sin reseñas copiadas aún y sin enlace "Pedir reseñas" del perfil (Maps sin reclamar el 15 dic): botón con marcador.
-  reviewLink: { value: null, source: 'falta: enlace de su perfil de Google', status: 'toConfirm' },
+  // Copiado a mano de su ficha de Google Maps el 17 dic 2026 ("Más relevantes"). Solo las reseñas con texto, tal cual.
+  reviews: {
+    value: {
+      rating: '5,0',
+      count: 4,
+      items: [
+        { name: 'Mary', stars: 5, when: 'Hace 2 años', text: 'Me encanta la atención y cuidado que tienen con mi mascota.' },
+        { name: 'Jorge', stars: 5, when: 'Hace 4 años', text: 'Calidad para tus peludos' },
+      ],
+    },
+    source: 'Google Maps, copiado el 17 dic 2026',
+    status: 'verified',
+  },
+  placeUrl: { value: 'https://www.google.com/maps/place/Animales+Felices/data=!4m8!3m7!1s0x8e4429bd01544b81:0x2311510ce2a85256!8m2!3d6.2529717!4d-75.6023092!9m1!1b1!16s%2Fg%2F11ll53h2t8?hl=es', source: 'Google Maps', status: 'verified' },
 } satisfies Record<string, Fact<unknown>>;
 
 const services = facts.services.value;
@@ -42,8 +54,9 @@ const waTurno = wa(`Hola ${facts.name.value}, quiero pedir un turno.`);
 const waTienda = wa(`Hola ${facts.name.value}, quiero preguntar por un producto de la tienda.`);
 const igUrl = `https://www.instagram.com/${facts.instagram.value}/`;
 const mapsUrl = 'https://www.google.com/maps/search/?api=1&query=Animales+Felices+Diagonal+81A+%2345-54+La+Floresta+Medell%C3%ADn';
-// Draft only: Maps search until they share their "Pedir reseñas" link (g.page/r/.../review).
-const reviewUrl = facts.reviewLink.value ?? mapsUrl;
+// Their Maps place, opened on the reviews tab. Swap for the "Pedir reseñas" short link (g.page/r/.../review) when they share it.
+const reviewUrl = facts.placeUrl.value;
+const rv = facts.reviews.value;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const asset = (p: string) => `${base}animales-felices/${p}`;
 const pageUrl = new URL(`${base}animales-felices/`, Astro.site).href;
@@ -197,9 +210,19 @@ const fontFace = `@font-face{font-family:"Fredoka";font-style:normal;font-displa
 
       <section class="rev" aria-labelledby="h-rev">
         <h2 id="h-rev">Reseñas en Google</h2>
+        <p class="rating"><span class="stars" aria-hidden="true">★★★★★</span> <b>{rv.rating}</b> · {rv.count} reseñas en Google</p>
+        <ul class="revs">
+          {rv.items.map((r) => (
+            <li>
+              <p class="stars sm" aria-label={`${r.stars} de 5 estrellas`}>{'★'.repeat(r.stars)}</p>
+              <blockquote>{r.text}</blockquote>
+              <p class="who">{r.name} · {r.when}</p>
+            </li>
+          ))}
+        </ul>
         <p class="rev-q">¿Ya nos visitó? Cuéntele a otros cómo le fue.</p>
         <a class="btn btn-line" href={reviewUrl} target="_blank" rel="noopener">Déjenos su reseña</a>
-        <p class="note"><span class="tbc">Enlace por confirmar</span> · <a href={mapsUrl} target="_blank" rel="noopener">Ver en Google Maps</a></p>
+        <p class="note"><a href={reviewUrl} target="_blank" rel="noopener">Ver todas en Google</a></p>
       </section>
 
       <section class="loc" id="donde" aria-labelledby="h-donde">
@@ -345,7 +368,15 @@ const fontFace = `@font-face{font-family:"Fredoka";font-style:normal;font-displa
   #send { margin-top: 12px; max-width: none; }
   .fine { margin: 6px 0 0; text-align: center; font-size: 15px; color: var(--muted); }
 
-  .rev-q { margin: 0 0 16px; font-size: 17px; }
+  .rev-q { margin: 20px 0 14px; font-size: 17px; }
+  .rating { margin: 0 0 14px; font-size: 17px; }
+  .stars { color: #C98516; letter-spacing: 1px; }
+  .revs { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .revs li { background: #fff; border: 1px solid #E6DECF; border-radius: 20px; padding: 16px 18px; }
+  .stars.sm { margin: 0 0 6px; font-size: 15px; }
+  .revs blockquote { margin: 0; font-size: 17px; line-height: 1.45; }
+  .who { margin: 8px 0 0; font-size: 15px; color: var(--muted); }
+  @media (min-width: 900px) { .revs { grid-template-columns: 1fr 1fr; } }
   .loc { border-top: 1px solid #E2D8C6; padding-top: 28px; }
   address { font-style: normal; }
   .addr { font-size: 19px; line-height: 1.4; margin: 0 0 16px; }
