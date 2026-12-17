@@ -31,14 +31,15 @@ const facts = {
   },
   hours: { value: null, source: 'falta: se pregunta en la visita', status: 'toConfirm' },
   prices: { value: null, source: 'falta: se pregunta en la visita', status: 'toConfirm' },
-  // Copiado a mano de su ficha de Google Maps el 17 dic 2026 ("Más relevantes"). Solo las reseñas con texto, tal cual.
+  // Copiado a mano de su ficha de Google Maps el 17 dic 2026 ("Más relevantes"), en el orden de Google, sin editar.
+  // Regla client-pages.md 3.6.1: hasta 10, nombre + inicial; las reseñas solo con estrellas no llevan tarjeta.
   reviews: {
     value: {
       rating: '5,0',
       count: 4,
       items: [
-        { name: 'Mary', stars: 5, when: 'Hace 2 años', text: 'Me encanta la atención y cuidado que tienen con mi mascota.' },
-        { name: 'Jorge', stars: 5, when: 'Hace 4 años', text: 'Calidad para tus peludos' },
+        { name: 'Mary B.', stars: 5, when: 'Hace 2 años', text: 'Me encanta la atención y cuidado que tienen con mi mascota.' },
+        { name: 'Jorge V.', stars: 5, when: 'Hace 4 años', text: 'Calidad para tus peludos' },
       ],
     },
     source: 'Google Maps, copiado el 17 dic 2026',
@@ -210,19 +211,25 @@ const fontFace = `@font-face{font-family:"Fredoka";font-style:normal;font-displa
 
       <section class="rev" aria-labelledby="h-rev">
         <h2 id="h-rev">Reseñas en Google</h2>
-        <p class="rating"><span class="stars" aria-hidden="true">★★★★★</span> <b>{rv.rating}</b> · {rv.count} reseñas en Google</p>
-        <ul class="revs">
-          {rv.items.map((r) => (
-            <li>
-              <p class="stars sm" aria-label={`${r.stars} de 5 estrellas`}>{'★'.repeat(r.stars)}</p>
-              <blockquote>{r.text}</blockquote>
-              <p class="who">{r.name} · {r.when}</p>
-            </li>
-          ))}
-        </ul>
-        <p class="rev-q">¿Ya nos visitó? Cuéntele a otros cómo le fue.</p>
-        <a class="btn btn-line" href={reviewUrl} target="_blank" rel="noopener">Déjenos su reseña</a>
-        <p class="note"><a href={reviewUrl} target="_blank" rel="noopener">Ver todas en Google</a></p>
+        <p class="rating"><span class="stars" aria-hidden="true">★★★★★</span> <b>{rv.rating} de 5</b> · {rv.count} reseñas</p>
+        <div class="rcar" data-rcar>
+          <ul class="rtrack" tabindex="0" aria-label="Reseñas copiadas de Google">
+            {rv.items.slice(0, 10).map((r) => (
+              <li><blockquote>
+                <p class="stars sm" aria-label={`${r.stars} de 5 estrellas`}>{'★'.repeat(r.stars)}<span aria-hidden="true">{'★'.repeat(5 - r.stars)}</span></p>
+                <p class="rtext">{r.text}</p>
+                <cite>{r.name} · {r.when}</cite>
+              </blockquote></li>
+            ))}
+          </ul>
+          {rv.items.length > 1 && (
+            <div class="rnav">
+              <button type="button" data-dir="-1" aria-label="Reseña anterior">‹</button>
+              <button type="button" data-dir="1" aria-label="Reseña siguiente">›</button>
+            </div>
+          )}
+        </div>
+        <p class="rall"><a href={reviewUrl} target="_blank" rel="noopener">Ver las {rv.count} reseñas en Google</a> · <a href={reviewUrl} target="_blank" rel="noopener">Déjenos su reseña</a></p>
       </section>
 
       <section class="loc" id="donde" aria-labelledby="h-donde">
@@ -282,6 +289,15 @@ const fontFace = `@font-face{font-family:"Fredoka";font-style:normal;font-displa
           'Día: ' + fd.get('dia') + ', en la ' + fd.get('jornada') + '\n' +
           'Transporte: ' + (trans.checked ? 'sí' : 'no');
         window.open('https://wa.me/' + phone + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+      });
+      d.querySelectorAll('[data-rcar]').forEach(function (car) {
+        var tr = car.querySelector('.rtrack');
+        car.querySelectorAll('.rnav button').forEach(function (b) {
+          b.addEventListener('click', function () {
+            var li = tr.querySelector('li'), w = (li ? li.getBoundingClientRect().width : tr.clientWidth) + 12;
+            tr.scrollBy({ left: Number(b.dataset.dir) * w, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+          });
+        });
       });
       // Barra inferior: oculta mientras el botón del inicio o el de enviar están en pantalla.
       var bar = $('#bar'), seen = new Set();
@@ -368,15 +384,21 @@ const fontFace = `@font-face{font-family:"Fredoka";font-style:normal;font-displa
   #send { margin-top: 12px; max-width: none; }
   .fine { margin: 6px 0 0; text-align: center; font-size: 15px; color: var(--muted); }
 
-  .rev-q { margin: 20px 0 14px; font-size: 17px; }
   .rating { margin: 0 0 14px; font-size: 17px; }
-  .stars { color: #C98516; letter-spacing: 1px; }
-  .revs { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-  .revs li { background: #fff; border: 1px solid #E6DECF; border-radius: 20px; padding: 16px 18px; }
-  .stars.sm { margin: 0 0 6px; font-size: 15px; }
-  .revs blockquote { margin: 0; font-size: 17px; line-height: 1.45; }
-  .who { margin: 8px 0 0; font-size: 15px; color: var(--muted); }
-  @media (min-width: 900px) { .revs { grid-template-columns: 1fr 1fr; } }
+  .stars { color: #B87410; letter-spacing: 2px; }
+  .stars span { opacity: .25; }
+  .rcar { position: relative; }
+  .rtrack { display: grid; grid-auto-flow: column; grid-auto-columns: 86%; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; list-style: none; margin: 0; padding: 0 0 8px; scrollbar-width: thin; }
+  .rtrack li { scroll-snap-align: start; display: flex; }
+  .rtrack blockquote { margin: 0; flex: 1; display: flex; flex-direction: column; background: #fff; border: 1px solid #E6DECF; border-radius: 20px; padding: 16px 18px; }
+  .stars.sm { margin: 0 0 8px; font-size: 15px; }
+  .rtext { margin: 0; flex: 1; font-size: 17px; line-height: 1.45; }
+  .rtrack cite { display: block; margin-top: 10px; font-style: normal; font-size: 15px; color: var(--muted); }
+  .rnav { display: flex; gap: 8px; justify-content: flex-end; margin-top: 8px; }
+  .rnav button { width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--teal-deep); background: transparent; color: var(--teal-deep); font-size: 24px; line-height: 1; cursor: pointer; }
+  .rall { margin: 12px 0 0; font-size: 15px; color: var(--muted); }
+  .rall a { color: var(--teal-deep); }
+  @media (min-width: 900px) { .rtrack { grid-auto-columns: calc((100% - 24px) / 3); } }
   .loc { border-top: 1px solid #E2D8C6; padding-top: 28px; }
   address { font-style: normal; }
   .addr { font-size: 19px; line-height: 1.4; margin: 0 0 16px; }
