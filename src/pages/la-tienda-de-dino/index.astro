@@ -1,0 +1,484 @@
+---
+// Borrador para La Tienda de Dino (visita 17 dic 2026). Página independiente, sin enlace desde el índice.
+// Hechos: cada uno con su fuente. Lo que está "toConfirm" se muestra con el marcador "por confirmar".
+// Marca: colores muestreados del aviso de la fachada (foto subida por la dueña a su perfil de Google, mar 2026).
+//   azul aviso #27335E (muestras #3C4473 #2E3159), rojo "DINO" #F24848, verde "Tienda de" #BFE58A, franja amarilla #FFF180.
+// El logotipo es una recreación tipográfica del aviso (no hay archivo del logo). Se cambia por el real cuando lo tengamos.
+import lilitaUrl from '@fontsource/lilita-one/files/lilita-one-latin-400-normal.woff2?url';
+import wm440 from '../../assets/clients/la-tienda-de-dino/wordmark-440.webp';
+import wm660 from '../../assets/clients/la-tienda-de-dino/wordmark-660.webp';
+import wmPng from '../../assets/clients/la-tienda-de-dino/wordmark-440.png';
+
+type Fact<T> = { value: T; source: string; status: 'verified' | 'toConfirm' };
+
+const facts = {
+  name: { value: 'La Tienda de Dino', source: 'aviso, perfil de Google', status: 'verified' },
+  what: { value: 'Peluquería canina', source: 'nombre en Google ("Peluquería canina - Calazans"), aviso', status: 'verified' },
+  barrio: { value: 'Calasanz, Medellín', source: 'perfil de Google', status: 'verified' },
+  street: { value: 'Calle 50 #81A-31', source: 'perfil de Google ("C. 50 #81A 31")', status: 'verified' },
+  whatsappDisplay: { value: '312 534 9264', source: 'perfil de Google, aviso; responde en WhatsApp (saludo automático 16 dic)', status: 'verified' },
+  whatsapp: { value: '573125349264', source: 'perfil de Google, aviso', status: 'verified' },
+  services: {
+    value: [
+      { name: 'Peluquería canina', note: '', icon: 'scissors' },
+      { name: 'Baños medicados', note: '', icon: 'bathplus' },
+      { name: 'Limpieza de oídos', note: '', icon: 'ear' },
+      { name: 'Corte de uñas', note: '', icon: 'clipper' },
+      { name: 'Enjuague bucal', note: 'Si trae cepillo de dientes', icon: 'tooth' },
+      { name: 'Baño antipulgas', note: '', icon: 'bathdrop' },
+    ],
+    source: 'aviso de la fachada, en su orden',
+    status: 'verified',
+  },
+  shop: { value: 'Tienda de alimentos para mascotas, con entrega a domicilio', source: 'perfil de Google: categoría "Tienda de alimentos para animales", atributo "Entrega a domicilio"', status: 'verified' },
+  // Perfil de Google, 17 dic 2026. 0 = domingo.
+  hours: {
+    value: [
+      { days: 'Lunes a viernes', d: [1, 2, 3, 4, 5], open: '9:30', close: '19:00', label: '9:30 a. m. a 7 p. m.' },
+      { days: 'Sábado', d: [6], open: '9:30', close: '17:00', label: '9:30 a. m. a 5 p. m.' },
+      { days: 'Domingo', d: [0], open: null, close: null, label: 'Cerrado' },
+    ],
+    source: 'perfil de Google, 17 dic 2026',
+    status: 'verified',
+  },
+  prices: { value: null, source: 'falta: se pregunta en la visita', status: 'toConfirm' },
+  // Copiado a mano del perfil de Google el 17 dic 2026 ("Más relevantes"). Solo las reseñas con texto, tal cual.
+  reviews: {
+    value: {
+      rating: '4,9',
+      count: 14,
+      items: [
+        { name: 'Carlos R.', stars: 5, when: 'Hace 5 años', text: 'Buen servicio, atención y calidad/cantidad de productos. El espacio de la tienda es bueno y el acceso a ella también.' },
+        { name: 'Diego M.', stars: 5, when: 'Hace 3 años', text: 'Excelente atención para los peluditos 🐶 😺…' },
+        { name: 'Juan A.', stars: 5, when: 'Hace 9 meses', text: 'Nueva sede en Calazans' },
+        { name: 'Jose R.', stars: 4, when: 'Hace 4 años', text: 'Eficaz' },
+        { name: 'Camilo C.', stars: 5, when: 'Hace 5 años', text: 'Excelente' },
+      ],
+    },
+    source: 'Google Maps, copiado el 17 dic 2026',
+    status: 'verified',
+  },
+  placeUrl: { value: 'https://www.google.com/maps/place/La+Tienda+de+Dino+-+Peluquer%C3%ADa+canina+-+Calazans/data=!4m8!3m7!1s0x8e4429a38c8733a9:0xf23fbe12e3159efa!8m2!3d6.2638346!4d-75.5987345!9m1!1b1!16s%2Fg%2F11lkzy60cq?hl=es', source: 'Google Maps', status: 'verified' },
+  // Sin Place ID ni enlace "Pedir reseñas" todavía: el botón de reseña abre el perfil y va marcado "por confirmar".
+  reviewLink: { value: null, source: 'falta: enlace "Pedir reseñas" de su perfil', status: 'toConfirm' },
+} satisfies Record<string, Fact<unknown>>;
+
+const services = facts.services.value;
+const shopName = facts.name.value;
+const wa = (msg: string) => `https://wa.me/${facts.whatsapp.value}?text=${encodeURIComponent(msg)}`;
+const waTurno = wa(`Hola, quiero pedir un turno en ${shopName}.`);
+const waTienda = wa(`Hola, quiero preguntar por un alimento en ${shopName}.`);
+const mapsUrl = 'https://www.google.com/maps/search/?api=1&query=La+Tienda+de+Dino+Calle+50+%2381A-31+Calasanz+Medell%C3%ADn';
+const placeUrl = facts.placeUrl.value;
+const rv = facts.reviews.value;
+const hours = facts.hours.value;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const asset = (p: string) => `${base}la-tienda-de-dino/${p}`;
+const pageUrl = new URL(`${base}la-tienda-de-dino/`, Astro.site).href;
+const ogUrl = new URL(asset('og.jpg'), Astro.site).href;
+
+const title = `${shopName} | Peluquería canina en ${facts.barrio.value}`;
+const description = 'Peluquería canina y tienda de alimentos en Calasanz. Pida su turno por WhatsApp.';
+
+const dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'PetStore',
+  name: shopName,
+  url: pageUrl,
+  image: ogUrl,
+  telephone: `+${facts.whatsapp.value}`,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: facts.street.value,
+    addressLocality: 'Medellín',
+    addressRegion: 'Antioquia',
+    addressCountry: 'CO',
+  },
+  geo: { '@type': 'GeoCoordinates', latitude: 6.2638346, longitude: -75.5987345 },
+  openingHoursSpecification: hours
+    .filter((h) => h.open)
+    .map((h) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: h.d.map((i) => dayNames[i]), opens: h.open, closes: h.close })),
+};
+
+const icons: Record<string, string> = {
+  scissors: '<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.2 15.8M14.5 14.5 20 20M8.2 8.2 12 12"/>',
+  bathplus: '<path d="M3 12h18v2a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5v-2Z"/><path d="M6 12V6a2 2 0 0 1 4 0"/><path d="M7 19l-1 2M17 19l1 2"/><path d="M16.5 3.5v5M14 6h5"/>',
+  ear: '<path d="M6 9a6 6 0 1 1 12 0c0 3-2 4-3 5.5S14 18 12.5 19.5A3 3 0 0 1 7 18"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 1.5-1.5 2-2.5 3"/>',
+  clipper: '<path d="M2.5 9A6.5 6.5 0 0 1 9 2.5l3 9.5-9.5-3Z"/><circle cx="7.3" cy="7.3" r="1.6"/><path d="M12 12c4 .8 7 3.3 9.5 7.5"/><path d="M12 12c.8 4 3.3 7 7.5 9.5"/><path d="M15.5 17.5l2-2"/>',
+  tooth: '<path d="M7.5 3C5 3 4 5 4 7.5c0 3 1.5 4.5 2 7 .5 3 1 6.5 2.5 6.5S10 17 12 17s2 4 3.5 4 2-3.5 2.5-6.5c.5-2.5 2-4 2-7C20 5 19 3 16.5 3c-2 0-3 1-4.5 1S9.5 3 7.5 3Z"/>',
+  bathdrop: '<path d="M3 12h18v2a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5v-2Z"/><path d="M6 12V6a2 2 0 0 1 4 0"/><path d="M7 19l-1 2M17 19l1 2"/><path d="M16.5 2.8c1.5 2 2.5 3.3 2.5 4.5a2.5 2.5 0 0 1-5 0c0-1.2 1-2.5 2.5-4.5Z"/>',
+  bag: '<path d="M4.5 8h15l-1 13h-13l-1-13Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/><ellipse cx="12" cy="16.6" rx="2" ry="1.7" fill="currentColor" stroke="none"/><circle cx="9.4" cy="13.3" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="12.2" r="1" fill="currentColor" stroke="none"/><circle cx="14.6" cy="13.3" r="1" fill="currentColor" stroke="none"/>',
+};
+const waGlyph = '<svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg>';
+
+const fontFace = `@font-face{font-family:"Lilita One";font-style:normal;font-display:swap;font-weight:400;src:url(${lilitaUrl}) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}`;
+---
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#27335E" />
+  <meta name="color-scheme" content="light" />
+  <link rel="canonical" href={pageUrl} />
+  <link rel="icon" type="image/png" sizes="32x32" href={asset('favicon-32.png')} />
+  <link rel="apple-touch-icon" href={asset('apple-touch-icon.png')} />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_CO" />
+  <meta property="og:title" content={`${shopName} · Peluquería canina en Calasanz`} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={pageUrl} />
+  <meta property="og:image" content={ogUrl} />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preload" href={lilitaUrl} as="font" type="font/woff2" crossorigin />
+  <style is:inline set:html={fontFace}></style>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
+</head>
+<body>
+  <p class="draft">Borrador para La Tienda de Dino. Lo marcado "por confirmar" se completa con ustedes.</p>
+
+  <header class="hero">
+    <div class="hero-in">
+      <div class="logo">
+        <picture>
+          <source type="image/webp" srcset={`${wm440.src} 440w, ${wm660.src} 660w`} sizes="(min-width: 900px) 330px, 240px" />
+          <img src={wmPng.src} width="440" height="240" alt="La Tienda de Dino" fetchpriority="high" />
+        </picture>
+      </div>
+      <div class="hero-text">
+        <h1><span class="sr-only">{shopName}: </span>Peluquería canina en Calasanz</h1>
+        <p class="lead">Y tienda de alimentos para su mascota, con domicilio.</p>
+        <a class="btn btn-wa" id="hero-cta" href={waTurno} target="_blank" rel="noopener"><Fragment set:html={waGlyph} />Pedir turno por WhatsApp</a>
+        <p class="hero-meta"><span class="status" data-status>Lunes a viernes 9:30 a. m. a 7 p. m.</span> <span aria-hidden="true">·</span> <a href="#donde">Cómo llegar</a></p>
+      </div>
+    </div>
+    <svg class="wave" viewBox="0 0 360 34" preserveAspectRatio="none" aria-hidden="true">
+      <path class="w-y" d="M0 20C60 4 120 4 180 16S300 34 360 12V34H0Z" />
+      <path class="w-r" d="M0 26C64 12 124 12 186 22S300 36 360 20V34H0Z" />
+      <path class="w-p" d="M0 31C66 19 126 19 190 27S302 38 360 27V34H0Z" />
+    </svg>
+  </header>
+
+  <main class="wrap">
+    <section class="serv" aria-labelledby="h-serv">
+      <h2 id="h-serv">Servicios</h2>
+      <ul class="tiles">
+        {services.map((s) => (
+          <li>
+            <button class="tile" type="button" data-service={s.name}>
+              <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons[s.icon]} /></span>
+              <span class="tn">{s.name}</span>
+              {s.note && <span class="tsub">{s.note}</span>}
+            </button>
+          </li>
+        ))}
+      </ul>
+      <p class="note">Precios: <span class="tbc">por confirmar</span></p>
+
+      <a class="shop" href={waTienda} target="_blank" rel="noopener">
+        <span class="ic ic-y"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons.bag} /></span>
+        <span><b>Tienda de alimentos</b><span class="tsub">Con entrega a domicilio. Pregunte por WhatsApp.</span></span>
+      </a>
+    </section>
+
+    <section class="card" id="turno" aria-labelledby="h-turno">
+      <h2 id="h-turno">Pida su turno</h2>
+      <form id="f" action={`https://wa.me/${facts.whatsapp.value}`} method="get" target="_blank">
+        <label class="lbl" for="f-serv">Servicio</label>
+        <select id="f-serv" name="servicio">
+          {services.map((s) => <option>{s.name}</option>)}
+        </select>
+
+        <label class="lbl" for="f-dia">Día</label>
+        <select id="f-dia" name="dia"></select>
+
+        <fieldset>
+          <legend class="lbl">Jornada</legend>
+          <div class="seg">
+            <label><input type="radio" name="jornada" value="mañana" checked /><span>Mañana</span></label>
+            <label><input type="radio" name="jornada" value="tarde" /><span>Tarde</span></label>
+          </div>
+        </fieldset>
+
+        <label class="lbl" for="f-raza">Raza o tamaño de su perro <span class="opt">(opcional)</span></label>
+        <input id="f-raza" name="raza" type="text" autocomplete="off" />
+
+        <button class="btn btn-wa" id="send" type="submit"><Fragment set:html={waGlyph} />Enviar por WhatsApp</button>
+        <p class="fine">Le confirmamos la hora por WhatsApp.</p>
+      </form>
+    </section>
+
+    <section class="fotos" aria-labelledby="h-fotos">
+      <h2 id="h-fotos">Fotos</h2>
+      <div class="photos">
+        <div class="ph ph-1"><p>Aquí van las fotos de su local y de los perros que atienden. Las tomamos hoy.</p></div>
+        <div class="ph"></div>
+        <div class="ph"></div>
+      </div>
+    </section>
+
+    <section class="rev" aria-labelledby="h-rev">
+      <h2 id="h-rev">Reseñas en Google</h2>
+      <p class="rating"><b>{rv.rating} de 5</b> · {rv.count} reseñas</p>
+      <div class="rcar" data-rcar>
+        <ul class="rtrack" tabindex="0" aria-label="Reseñas copiadas de Google">
+          {rv.items.map((r) => (
+            <li><blockquote>
+              <p class="rstars" aria-label={`${r.stars} de 5 estrellas`}>{'★'.repeat(r.stars)}<span aria-hidden="true">{'★'.repeat(5 - r.stars)}</span></p>
+              <p class="rtext">{r.text}</p>
+              <cite>{r.name} · {r.when}</cite>
+            </blockquote></li>
+          ))}
+        </ul>
+        <div class="rnav">
+          <button type="button" data-dir="-1" aria-label="Reseña anterior">‹</button>
+          <button type="button" data-dir="1" aria-label="Reseña siguiente">›</button>
+        </div>
+      </div>
+      <p class="rall"><a href={placeUrl} target="_blank" rel="noopener">Ver las {rv.count} reseñas en Google</a> · <a href={placeUrl} target="_blank" rel="noopener"><span class="tbc">Déjenos su reseña</span></a></p>
+    </section>
+
+    <section class="loc" id="donde" aria-labelledby="h-donde">
+      <h2 id="h-donde">Dónde y cuándo</h2>
+      <address>
+        <p class="addr">{facts.street.value}<br />{facts.barrio.value}</p>
+        <a class="btn btn-line" href={mapsUrl} target="_blank" rel="noopener">Abrir en Google Maps</a>
+      </address>
+      <table class="hours">
+        <caption class="sr-only">Horario</caption>
+        <tbody>
+          {hours.map((h) => (
+            <tr data-days={h.d.join(',')}><th scope="row">{h.days}</th><td>{h.label}</td></tr>
+          ))}
+        </tbody>
+      </table>
+      <dl>
+        <div><dt>WhatsApp</dt><dd><a href={waTurno} target="_blank" rel="noopener">{facts.whatsappDisplay.value}</a></dd></div>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p class="fn">{shopName}</p>
+      <p>{facts.street.value}, {facts.barrio.value}</p>
+      <p><a href={waTurno} target="_blank" rel="noopener">WhatsApp {facts.whatsappDisplay.value}</a></p>
+      <p class="by"><a href="https://torresdigital.co/">Hecho por Torres Digital</a></p>
+    </div>
+  </footer>
+
+  <div class="bar" id="bar">
+    <a class="btn btn-wa" href={waTurno} target="_blank" rel="noopener" tabindex="-1"><Fragment set:html={waGlyph} />Pedir turno por WhatsApp</a>
+  </div>
+
+  <script is:inline define:vars={{ phone: facts.whatsapp.value, shop: shopName, hours: hours }}>
+    (function () {
+      var d = document, $ = function (s) { return d.querySelector(s); };
+      var f = $('#f'), serv = $('#f-serv'), dia = $('#f-dia');
+      var tz = 'America/Bogota';
+      // Hora de Medellín ahora.
+      var parts = new Intl.DateTimeFormat('en-US', { timeZone: tz, weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(new Date());
+      var get = function (t) { return (parts.find(function (p) { return p.type === t; }) || {}).value; };
+      var wd = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(get('weekday'));
+      var mins = (+get('hour')) * 60 + (+get('minute'));
+      var toM = function (s) { var a = s.split(':'); return a[0] * 60 + (+a[1]); };
+      var today = hours.find(function (h) { return h.d.indexOf(wd) > -1; });
+      var st = $('[data-status]');
+      if (st && today) {
+        var close12 = function (s) { var h = +s.split(':')[0]; return (h > 12 ? h - 12 : h) + ' p. m.'; };
+        if (today.open && mins >= toM(today.open) && mins < toM(today.close)) {
+          st.textContent = 'Abierto ahora. Cierra a las ' + close12(today.close);
+          st.classList.add('open');
+        } else {
+          var nxt = today.open && mins < toM(today.open) ? 'hoy' : (wd === 6 || wd === 0 ? 'el lunes' : 'mañana');
+          st.textContent = 'Cerrado ahora. Abre ' + nxt + ' a las 9:30 a. m.';
+        }
+      }
+      d.querySelectorAll('.hours tr').forEach(function (tr) {
+        if (tr.dataset.days.split(',').indexOf(String(wd)) > -1) { tr.classList.add('today'); tr.querySelector('th').insertAdjacentHTML('beforeend', ' <small>(hoy)</small>'); }
+      });
+      // Días: hoy y los seis siguientes, sin domingos (cerrado). Sin horas ni cupos.
+      var fmt = new Intl.DateTimeFormat('es-CO', { weekday: 'long', day: 'numeric', month: 'long', timeZone: tz });
+      var wdf = new Intl.DateTimeFormat('en-US', { weekday: 'short', timeZone: tz });
+      var now = Date.now();
+      for (var i = 0, n = 0; n < 6 && i < 10; i++) {
+        var dt = new Date(now + i * 864e5);
+        if (wdf.format(dt) === 'Sun') continue;
+        var t = fmt.format(dt).replace(',', '');
+        dia.add(new Option(t, t)); n++;
+      }
+      function go() { $('#turno').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); }
+      d.querySelectorAll('button.tile').forEach(function (b) {
+        b.addEventListener('click', function () { serv.value = b.dataset.service; go(); });
+      });
+      f.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var fd = new FormData(f);
+        var raza = String(fd.get('raza') || '').trim();
+        var msg = 'Hola, quiero pedir un turno en ' + shop + '.\n' +
+          'Servicio: ' + fd.get('servicio') + '\n' +
+          'Día: ' + fd.get('dia') + ', en la ' + fd.get('jornada') +
+          (raza ? '\nMi perro: ' + raza : '');
+        window.open('https://wa.me/' + phone + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+      });
+      // Carrusel de reseñas.
+      d.querySelectorAll('[data-rcar]').forEach(function (car) {
+        var track = car.querySelector('.rtrack');
+        var step = function () { var li = track.querySelector('li'); return (li ? li.getBoundingClientRect().width : track.clientWidth) + 12; };
+        car.querySelectorAll('.rnav button').forEach(function (b) {
+          b.addEventListener('click', function () { track.scrollBy({ left: Number(b.dataset.dir) * step(), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
+        });
+      });
+      // Barra inferior: oculta mientras el botón del inicio o el de enviar están en pantalla.
+      var bar = $('#bar'), seen = new Set();
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (es) {
+          es.forEach(function (x) { x.isIntersecting ? seen.add(x.target) : seen.delete(x.target); });
+          bar.classList.toggle('on', seen.size === 0);
+        });
+        io.observe($('#hero-cta')); io.observe($('#send'));
+      } else { bar.classList.add('on'); }
+    })();
+  </script>
+</body>
+</html>
+
+<style is:global>
+  :root {
+    --navy: #27335E; --navy-deep: #1B2342; --red: #F24848; --red-ink: #C1272D; --yellow: #FFF180;
+    --green: #BFE58A; --green-soft: #E8F5D3; --paper: #FAF8F2; --ink: #1A2140; --muted: #535A6E;
+    --display: "Lilita One", "Arial Rounded MT Bold", system-ui, sans-serif;
+    color-scheme: light;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-padding-top: 12px; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  h1, h2, .tn, .btn, .fn, .shop b { font-family: var(--display); font-weight: 400; }
+  h2 { font-size: 26px; line-height: 1.15; margin: 0 0 16px; letter-spacing: .2px; }
+  a { color: var(--navy); }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .tbc { border-bottom: 2px dashed var(--red); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  .note { margin: 14px 0 0; color: var(--muted); }
+  .note .tbc { color: var(--ink); }
+
+  .draft { margin: 0; padding: 8px 20px; background: var(--yellow); color: var(--ink); font-size: 13px; line-height: 1.35; text-align: center; }
+
+  .hero { background: var(--navy); color: #fff; position: relative; }
+  .hero-in { max-width: 1040px; margin: 0 auto; padding: 18px 20px 52px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; }
+  .logo { width: 240px; flex: none; }
+  .logo img { width: 100%; height: auto; display: block; }
+  .hero h1 { font-size: 30px; line-height: 1.1; margin: 0 0 6px; text-wrap: balance; }
+  .lead { margin: 0 0 18px; font-size: 17px; color: rgb(255 255 255 / .9); }
+  .hero-meta { margin: 14px 0 0; font-size: 15px; }
+  .hero-meta a { color: #fff; text-underline-offset: 3px; }
+  .status::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #9AA3C0; margin-right: 7px; vertical-align: 1px; }
+  .status.open::before { background: var(--green); }
+  .wave { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: 34px; display: block; }
+  .w-y { fill: var(--yellow); } .w-r { fill: var(--red); } .w-p { fill: var(--paper); }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; padding: 0 24px; border-radius: 999px; font-size: 20px; text-decoration: none; border: 0; cursor: pointer; letter-spacing: .3px; }
+  .btn-wa { background: var(--yellow); color: var(--navy-deep); width: 100%; max-width: 360px; box-shadow: 0 3px 0 #C9AA4D; }
+  .btn-wa:hover { background: #FFF59B; }
+  .btn-wa:active { transform: translateY(2px); box-shadow: 0 1px 0 #C9AA4D; }
+  .wa { width: 24px; height: 24px; flex: none; }
+  .btn-line { min-height: 48px; font-size: 18px; color: var(--navy); border: 2px solid var(--navy); background: transparent; }
+  .btn-line:hover { background: var(--navy); color: #fff; }
+
+  main { display: grid; gap: 44px; padding-top: 20px; }
+  main > section { min-width: 0; }
+  .tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .tile { width: 100%; height: 100%; min-height: 104px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; padding: 16px 10px 14px; background: #fff; border: 1px solid #E4E0D4; border-radius: 18px; color: var(--ink); text-align: center; font: inherit; cursor: pointer; }
+  .tile:hover { border-color: var(--navy); }
+  .tile:active { transform: scale(.98); }
+  .ic { width: 48px; height: 48px; border-radius: 50%; background: var(--green-soft); display: grid; place-items: center; flex: none; }
+  .ic svg { width: 26px; height: 26px; fill: none; stroke: currentColor; color: var(--navy); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .ic-y { background: var(--yellow); }
+  .tn { font-size: 18px; line-height: 1.15; letter-spacing: .2px; }
+  .tsub { display: block; font-size: 15px; line-height: 1.3; color: var(--muted); }
+  .shop { margin-top: 20px; display: flex; align-items: center; gap: 14px; padding: 14px 16px; background: var(--navy); color: #fff; border-radius: 18px; text-decoration: none; min-height: 76px; }
+  .shop b { display: block; font-size: 20px; letter-spacing: .3px; }
+  .shop .tsub { color: rgb(255 255 255 / .85); }
+
+  .card { background: var(--green-soft); border-radius: 20px; padding: 22px 18px 18px; margin: 0 -4px; }
+  form { display: grid; gap: 6px; }
+  .lbl { font-weight: 600; font-size: 16px; margin-top: 10px; padding: 0; }
+  form > .lbl:first-child { margin-top: 0; }
+  .opt { font-weight: 400; color: var(--muted); }
+  select, input[type="text"] { width: 100%; min-height: 48px; font: inherit; font-size: 17px; color: var(--ink); background: #fff; border: 1.5px solid #9DB585; border-radius: 14px; padding: 0 14px; }
+  select { appearance: none; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2327335E' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center / 20px; padding-right: 44px; }
+  fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: #fff; border: 1.5px solid #9DB585; border-radius: 999px; padding: 4px; }
+  .seg label { position: relative; }
+  .seg input { position: absolute; opacity: 0; inset: 0; margin: 0; }
+  .seg span { display: grid; place-items: center; min-height: 40px; border-radius: 999px; font-size: 17px; font-weight: 600; cursor: pointer; }
+  .seg input:checked + span { background: var(--navy); color: #fff; }
+  .seg input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 1px; }
+  #send { margin-top: 14px; max-width: none; }
+  .fine { margin: 6px 0 0; text-align: center; font-size: 15px; color: var(--muted); }
+
+  .photos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .ph { aspect-ratio: 4 / 5; border: 2px dashed var(--red); border-radius: 18px; }
+  .ph-1 { grid-column: 1 / -1; display: grid; place-items: center; padding: 24px; }
+  .ph-1 p { margin: 0; max-width: 26ch; text-align: center; font-size: 15px; color: var(--muted); }
+
+  .rating { margin: 0; font-size: 17px; }
+  .rcar { position: relative; margin-top: 16px; }
+  .rtrack { display: grid; grid-auto-flow: column; grid-auto-columns: 86%; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; list-style: none; margin: 0; padding: 0 0 8px; scrollbar-width: thin; }
+  .rtrack li { scroll-snap-align: start; display: flex; }
+  .rtrack blockquote { margin: 0; flex: 1; display: flex; flex-direction: column; background: #fff; padding: 18px; border-radius: 18px; border: 1px solid #E4E0D4; }
+  .rstars { margin: 0 0 8px; color: #B07A00; letter-spacing: 2px; }
+  .rstars span { opacity: .25; }
+  .rtext { margin: 0; flex: 1; }
+  .rtrack cite { display: block; margin-top: 12px; font-style: normal; color: var(--muted); font-size: 15px; }
+  .rnav { display: flex; gap: 8px; justify-content: flex-end; margin-top: 8px; }
+  .rnav button { width: 48px; height: 48px; border-radius: 50%; border: 1px solid #D8D3C4; background: #fff; color: var(--navy); font-size: 26px; line-height: 1; cursor: pointer; }
+  .rall { margin: 12px 0 0; font-size: 15px; color: var(--muted); }
+  .rall a { color: var(--navy); display: inline-block; padding: 6px 0; }
+
+  .loc { border-top: 1px solid #E2DDCF; padding-top: 28px; }
+  address { font-style: normal; }
+  .addr { font-size: 19px; line-height: 1.4; margin: 0 0 16px; }
+  .hours { width: 100%; border-collapse: collapse; margin-top: 22px; font-size: 17px; }
+  .hours th { text-align: left; padding-right: 12px; font-weight: 400; padding: 10px 0; border-bottom: 1px solid #E2DDCF; }
+  .hours td { text-align: right; white-space: nowrap; padding: 10px 0; border-bottom: 1px solid #E2DDCF; font-variant-numeric: tabular-nums; }
+  .hours tr.today th, .hours tr.today td { font-weight: 700; }
+  .hours small { font-weight: 400; color: var(--muted); font-size: 15px; }
+  dl { margin: 6px 0 0; }
+  dl div { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; }
+  dt { color: var(--muted); }
+  dd { margin: 0; font-weight: 600; }
+
+  .foot { background: var(--navy-deep); color: #fff; font-size: 15px; margin-top: 48px; padding: 28px 0 calc(96px + env(safe-area-inset-bottom)); }
+  .foot p { margin: 0 0 6px; }
+  .foot a { color: #fff; text-underline-offset: 3px; display: inline-block; padding: 4px 0; }
+  .fn { font-size: 22px; color: var(--yellow); }
+  .by { margin-top: 14px !important; opacity: .85; }
+
+  .bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; background: var(--navy); padding: 8px 16px calc(10px + env(safe-area-inset-bottom)); display: flex; justify-content: center; box-shadow: 0 -4px 16px rgb(26 33 64 / .2); transform: translateY(calc(100% + 24px)); transition: transform .25s ease; }
+  .bar.on { transform: none; }
+  @media (prefers-reduced-motion: reduce) { .bar { transition: none; } }
+
+  @media (min-width: 720px) { .rtrack { grid-auto-columns: calc((100% - 24px) / 3); } }
+  @media (min-width: 900px) {
+    .hero-in { flex-direction: row-reverse; justify-content: space-between; text-align: left; padding: 52px 20px 92px; gap: 48px; }
+    .logo { width: 380px; }
+    .hero h1 { font-size: 50px; }
+    .lead { font-size: 20px; }
+    .tiles { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    main { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); grid-template-areas: "serv serv" "turno donde" "fotos fotos" "rev rev"; column-gap: 48px; row-gap: 56px; align-items: start; padding-top: 32px; }
+    .serv { grid-area: serv; } .card { grid-area: turno; } .fotos { grid-area: fotos; } .rev { grid-area: rev; } .loc { grid-area: donde; }
+    .loc { border-top: 0; padding-top: 22px; }
+    .card { margin: 0; padding: 28px; }
+    .photos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .ph-1 { grid-column: auto; }
+  }
+</style>
