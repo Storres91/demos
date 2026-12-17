@@ -2,8 +2,9 @@
 import type { Site } from '../lib/site';
 interface Props { site: Site; demo: boolean }
 const { site, demo } = Astro.props;
-// Regla (client-pages.md 3.6.1): la sección va siempre. Solo reseñas reales copiadas tal cual del perfil de Google;
-// sin reseñas se muestra el estado vacío con "Déjanos tu reseña". Solo enlaces: nada de widgets, scripts ni iframes de Google.
+// Regla (client-pages.md 3.6.1): la sección va siempre. Hasta 10 reseñas reales copiadas tal cual del perfil de Google,
+// en carrusel, con una línea debajo que enlaza a todas. Sin reseñas: estado vacío con "Déjanos tu reseña".
+// Solo enlaces: nada de widgets, scripts ni iframes de Google.
 const placeId = site.googlePlaceId;
 const reviewUrl =
   site.googleReviewUrl ?? (placeId ? `https://search.google.com/local/writereview?placeid=${encodeURIComponent(placeId)}` : undefined);
@@ -13,7 +14,9 @@ const mapsUrl =
 if (!demo && !reviewUrl) {
   throw new Error(`${site.name}: falta googleReviewUrl o googlePlaceId para la sección de reseñas (client-pages.md 3.6.1).`);
 }
-const has = site.reviews.length > 0;
+const reviews = site.reviews.slice(0, 10);
+const has = reviews.length > 0;
+const allText = site.reviewCount ? `Ver las ${site.reviewCount} reseñas en Google` : 'Ver todas las reseñas en Google';
 ---
 <section class="reviews" aria-labelledby="h-reviews"><div class="wrap">
   <h2 id="h-reviews">Reseñas en Google</h2>
@@ -22,11 +25,24 @@ const has = site.reviews.length > 0;
       {site.rating && (
         <p class="sub"><b>{String(site.rating).replace('.', ',')} de 5</b>{site.reviewCount && ` · ${site.reviewCount} reseñas`}</p>
       )}
-      <div class="rgrid">{site.reviews.slice(0, 3).map((r) => <blockquote><p>{r.text}</p><cite>{r.name}{r.when && ` · ${r.when}`}</cite></blockquote>)}</div>
-      <p class="ract">
-        <a class="btn ghost" href={reviewUrl ?? mapsUrl} target="_blank" rel="noopener">Déjanos tu reseña</a>
-        <a href={mapsUrl} target="_blank" rel="noopener">Ver todas en Google</a>
-      </p>
+      <div class="rcar" data-rcar>
+        <ul class="rtrack" tabindex="0" aria-label="Reseñas copiadas de Google">
+          {reviews.map((r) => (
+            <li><blockquote>
+              {r.stars && <p class="rstars" aria-label={`${r.stars} de 5 estrellas`}>{'★'.repeat(r.stars)}<span aria-hidden="true">{'★'.repeat(5 - r.stars)}</span></p>}
+              <p class="rtext">{r.text}</p>
+              <cite>{r.name}{r.when && ` · ${r.when}`}</cite>
+            </blockquote></li>
+          ))}
+        </ul>
+        {reviews.length > 1 && (
+          <div class="rnav">
+            <button type="button" data-dir="-1" aria-label="Reseña anterior">‹</button>
+            <button type="button" data-dir="1" aria-label="Reseña siguiente">›</button>
+          </div>
+        )}
+      </div>
+      <p class="rall"><a href={mapsUrl} target="_blank" rel="noopener">{allText}</a>{reviewUrl && <> · <a href={reviewUrl} target="_blank" rel="noopener">Déjanos tu reseña</a></>}</p>
     </>
   ) : (
     <>
@@ -35,7 +51,16 @@ const has = site.reviews.length > 0;
         <a class="btn ghost" href={reviewUrl ?? mapsUrl} target="_blank" rel="noopener">Déjanos tu reseña</a>
         <a href={mapsUrl} target="_blank" rel="noopener">Ver en Google Maps</a>
       </p>
-      {demo && <p class="rnote">Ejemplo: en tu página este botón abre tu perfil de Google, y aquí aparecen tus reseñas reales, copiadas tal cual.</p>}
+      {demo && <p class="rnote">Ejemplo: en tu página aquí aparecen hasta 10 de tus reseñas reales de Google, copiadas tal cual, en un carrusel.</p>}
     </>
   )}
 </div></section>
+<script>
+  for (const car of document.querySelectorAll<HTMLElement>('[data-rcar]')) {
+    const track = car.querySelector<HTMLElement>('.rtrack')!;
+    const step = () => (track.querySelector('li')?.getBoundingClientRect().width ?? track.clientWidth) + 12;
+    for (const b of car.querySelectorAll<HTMLButtonElement>('.rnav button')) {
+      b.addEventListener('click', () => track.scrollBy({ left: Number(b.dataset.dir) * step(), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
+    }
+  }
+</script>
