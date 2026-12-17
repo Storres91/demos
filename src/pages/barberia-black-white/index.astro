@@ -376,10 +376,10 @@ const fontFace = `@font-face{font-family:"Rye";font-style:normal;font-display:sw
   img.logo, .logo img { width: 232px; height: auto; display: block; }
   .hero h1 { font-size: 28px; line-height: 1.15; margin: 18px 0 20px; }
   .hero-meta { margin: 14px 0 0; font-size: 15px; color: var(--muted); }
-  .hero-meta a { color: var(--text); }
+  .hero-meta a { color: var(--text); white-space: nowrap; }
   .is-open { color: #7FD69A; font-weight: 600; }
   .is-closed { color: var(--text); font-weight: 600; }
-  .hero-photo { margin: 0; aspect-ratio: 4 / 5; max-height: 480px; overflow: hidden; background: var(--surface); }
+  .hero-photo { margin: 0; width: 100%; height: min(125vw, 480px); overflow: hidden; background: var(--surface); }
   .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; display: block; }
 
   .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; padding: 0 22px; border-radius: 2px; font: 700 18px/1.1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; text-decoration: none; border: 0; cursor: pointer; }
@@ -464,7 +464,7 @@ const fontFace = `@font-face{font-family:"Rye";font-style:normal;font-display:sw
     .hero-text { flex: 1; padding: 0; }
     img.logo, .logo img { width: 400px; }
     .hero h1 { font-size: 40px; margin: 24px 0 28px; }
-    .hero-photo { width: 420px; flex: none; max-height: none; }
+    .hero-photo { width: 420px; height: auto; aspect-ratio: 4 / 5; flex: none; }
     main { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-areas: "serv turno" "rev rev" "donde donde"; column-gap: 56px; row-gap: 64px; align-items: start; padding-top: 24px; }
     .serv { grid-area: serv; } .card { grid-area: turno; margin: 0; padding: 28px; } .rev { grid-area: rev; } .loc { grid-area: donde; }
     .loc { display: grid; grid-template-columns: 1fr 1fr; grid-template-areas: "h h" "a t" "l t"; column-gap: 56px; align-items: start; }
