@@ -70,7 +70,8 @@ const sites = defineCollection({
       /** Solo reseñas reales copiadas del perfil de Google del negocio. */
       rating: z.number().min(1).max(5).optional(),
       reviewCount: z.number().int().optional(),
-      reviews: z.array(z.object({ name: z.string(), text: z.string(), when: z.string().optional() })).default([]),
+      /** Hasta 10, copiadas tal cual en el orden de Google. name = nombre + inicial; stars = las que puso esa persona. */
+      reviews: z.array(z.object({ name: z.string(), text: z.string(), when: z.string().optional(), stars: z.number().int().min(1).max(5).optional() })).max(10).default([]),
       catalog: z.object({
         title: z.string().default('Servicios'),
         intro: z.string().optional(),
