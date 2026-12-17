@@ -1,0 +1,474 @@
+---
+// Borrador para Barbería Black & White, Calasanz (17 dic 2026). Página independiente:
+// no usa los componentes compartidos de los demos ni el content collection, y no se enlaza desde el índice.
+// Hechos: cada uno con su fuente. Lo que está "toConfirm" se muestra con el marcador "por confirmar".
+// Colores: su logo es blanco y negro; el dorado sale de las vetas de la pared del local (muestreado #C8A050,
+// subido a #D4A93C para que tenga más luz sobre negro). Tema oscuro porque la marca es negra (client-pages.md 3.2).
+import { Picture } from 'astro:assets';
+import ryeUrl from '@fontsource/rye/files/rye-latin-400-normal.woff?url';
+import logo from '../../assets/clients/barberia-black-white/logo-white.png';
+import local from '../../assets/clients/barberia-black-white/local-silla.jpg';
+
+type Fact<T> = { value: T; source: string; status: 'verified' | 'toConfirm' };
+type Day = { d: number; label: string; open: string | null; close: string | null };
+type Review = { name: string; stars: number; when: string; text: string };
+
+const facts = {
+  name: { value: 'Barbería Black & White', source: 'su logo', status: 'verified' },
+  short: { value: 'Black & White', source: 'su logo', status: 'verified' },
+  what: { value: 'Barbería', source: 'su logo, Google Maps', status: 'verified' },
+  barrio: { value: 'Calasanz', source: 'Google Maps', status: 'verified' },
+  street: { value: null as string | null, source: 'Google Maps solo muestra "050035, Calasanz": se pregunta', status: 'toConfirm' },
+  whatsappDisplay: { value: '300 241 3943', source: 'Google Maps; respondieron por WhatsApp el 17 dic', status: 'verified' },
+  whatsapp: { value: '573002413943', source: 'Google Maps; respondieron por WhatsApp el 17 dic', status: 'verified' },
+  // Sus palabras: "Cortes" y "Productos cuidado personal" (catálogo de WhatsApp Business); barba y servicio a domicilio
+  // (sus publicaciones de Instagram: "barba italiana", "Desde la comodidad de tu hogar"). Precio por servicio: por confirmar.
+  // No se usan las etiquetas que Google sugiere a quien reseña (Rapado, Corte con tijera...): no son su lista.
+  services: {
+    value: [
+      { name: 'Cortes', detail: 'Ajustamos el estilo a tu gusto', book: true },
+      { name: 'Barba', book: true },
+      { name: 'Servicio a domicilio', detail: 'Desde la comodidad de tu hogar', book: true },
+      { name: 'Productos de cuidado personal', detail: 'Shampoo de keratina, aceite y cera para barba, cera capilar, gel de afeitar', book: false },
+    ] as { name: string; detail?: string; price?: string; book: boolean }[],
+    source: 'catálogo de WhatsApp Business; Instagram @barberia_black07',
+    status: 'verified',
+  },
+  prices: { value: null, source: 'falta: se pregunta en la visita', status: 'toConfirm' },
+  // d: 0 = domingo. open/close en 24 h "HH:MM". Vacío = horario por confirmar.
+  hours: {
+    value: [
+      { d: 1, label: 'Lunes', open: '10:00', close: '20:00' },
+      { d: 2, label: 'Martes', open: '10:00', close: '20:00' },
+      { d: 3, label: 'Miércoles', open: '10:00', close: '20:00' },
+      { d: 4, label: 'Jueves', open: '10:00', close: '20:00' },
+      { d: 5, label: 'Viernes', open: '10:00', close: '20:00' },
+      { d: 6, label: 'Sábado', open: '10:00', close: '20:00' },
+      { d: 0, label: 'Domingo', open: null, close: null },
+    ] as Day[],
+    source: 'Google Maps, 17 dic 2026',
+    status: 'verified',
+  },
+  instagram: { value: 'barberia_black07', source: 'Instagram (búsqueda 17 dic 2026)', status: 'verified' },
+  // Copiadas a mano de su ficha de Google Maps el 17 dic 2026, en el orden de Google, sin editar. Nombre + inicial.
+  reviews: {
+    value: {
+      rating: '5,0',
+      count: 4,
+      items: [
+        { name: 'Luis C.', stars: 5, when: 'Hace un mes', text: 'Excelente servicio, de calidad y buen precio. Muy recomendado' },
+        { name: 'Cristian O.', stars: 5, when: 'Hace un mes', text: 'Javier es un excelente barbero súper recomendado muy amable y el lugar 10/10 en todos los aspectos' },
+        { name: 'David G.', stars: 5, when: 'Hace un mes', text: 'Excelente servicio, muy satisfecho 🔥…' },
+        { name: 'Miguel C.', stars: 5, when: 'Hace un mes', text: 'Excelente servicio.' },
+      ] as Review[],
+    },
+    source: 'Google Maps, copiado el 17 dic 2026',
+    status: 'verified',
+  },
+  // Ficha de Google Maps por su CID. Cambiar por el enlace corto "Pedir reseñas" (g.page/r/.../review) cuando lo compartan.
+  placeUrl: { value: 'https://maps.google.com/?cid=6979573058344099591', source: 'Google Maps (CID), 17 dic 2026', status: 'verified' },
+  plusCode: { value: '796W+WM Medellín', source: 'Google Maps', status: 'verified' },
+  photos: { value: ['local-silla.jpg'], source: 'enviada por Santiago, del local (17 dic)', status: 'verified' },
+} satisfies Record<string, Fact<unknown>>;
+
+const services = facts.services.value;
+const hours = facts.hours.value;
+const rv = facts.reviews.value;
+const wa = (msg: string) => `https://wa.me/${facts.whatsapp.value}?text=${encodeURIComponent(msg)}`;
+const waTurno = wa(`Hola ${facts.short.value}, quiero agendar una cita.`);
+const waProd = wa(`Hola ${facts.short.value}, quiero preguntar por los productos de cuidado personal.`);
+const bookable = services.filter((s) => s.book);
+const mapsUrl = facts.placeUrl.value;
+const reviewUrl = facts.placeUrl.value;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const asset = (p: string) => `${base}barberia-black-white/${p}`;
+const pageUrl = new URL(`${base}barberia-black-white/`, Astro.site).href;
+const ogUrl = new URL(asset('og.jpg'), Astro.site).href;
+
+const title = `${facts.name.value} | Barbería en ${facts.barrio.value}, Medellín`;
+const description = 'Barbería en Calasanz, Medellín. Cortes, barba y servicio a domicilio. Agendar por WhatsApp.';
+
+const fmtH = (t: string) => {
+  const [h, m] = t.split(':').map(Number);
+  const ap = h < 12 ? 'a. m.' : 'p. m.';
+  const h12 = ((h + 11) % 12) + 1;
+  return `${h12}${m ? ':' + String(m).padStart(2, '0') : ''} ${ap}`;
+};
+const dayOrder = [1, 2, 3, 4, 5, 6, 0];
+const hoursRows = dayOrder.map((d) => hours.find((h) => h.d === d)).filter(Boolean) as Day[];
+
+const jsonLd: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': 'BarberShop',
+  name: facts.name.value,
+  url: pageUrl,
+  image: ogUrl,
+  telephone: `+${facts.whatsapp.value}`,
+  address: {
+    '@type': 'PostalAddress',
+    ...(facts.street.value ? { streetAddress: facts.street.value } : {}),
+    addressLocality: 'Medellín',
+    addressRegion: 'Antioquia',
+    postalCode: '050035',
+    addressCountry: 'CO',
+  },
+  geo: { '@type': 'GeoCoordinates', latitude: 6.2623119, longitude: -75.6033715 },
+};
+
+const dayCode = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+if (facts.hours.status === 'verified' && hours.length) {
+  jsonLd.openingHoursSpecification = hours.filter((h) => h.open && h.close).map((h) => ({
+    '@type': 'OpeningHoursSpecification', dayOfWeek: dayCode[h.d], opens: h.open, closes: h.close,
+  }));
+}
+jsonLd.sameAs = [`https://instagram.com/${facts.instagram.value}`];
+
+const waGlyph = '<svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg>';
+const star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m12 2.5 2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8Z"/></svg>';
+
+const fontFace = `@font-face{font-family:"Rye";font-style:normal;font-display:swap;font-weight:400;src:url(${ryeUrl}) format("woff");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}`;
+---
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#121110" />
+  <meta name="color-scheme" content="dark" />
+  <link rel="canonical" href={pageUrl} />
+  <link rel="icon" type="image/png" sizes="32x32" href={asset('favicon-32.png')} />
+  <link rel="apple-touch-icon" href={asset('apple-touch-icon.png')} />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_CO" />
+  <meta property="og:title" content={`${facts.name.value} · Barbería en Calasanz`} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={pageUrl} />
+  <meta property="og:image" content={ogUrl} />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preload" href={ryeUrl} as="font" type="font/woff" crossorigin />
+  <style is:inline set:html={fontFace}></style>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
+</head>
+<body>
+  <p class="draft">Borrador para Barbería Black &amp; White. Lo marcado "por confirmar" se completa con ustedes.</p>
+
+  <header class="hero">
+    <div class="hero-in">
+      <div class="hero-text">
+        <Picture class="logo" src={logo} alt="Barbería Black & White" formats={['avif', 'webp']} widths={[260, 400, 640]} sizes="(min-width: 900px) 400px, 240px" width={logo.width} height={logo.height} fetchpriority="high" />
+        <h1><span class="sr-only">{facts.name.value}: </span>Barbería en Calasanz</h1>
+        <a class="btn btn-gold" id="hero-cta" href={waTurno} target="_blank" rel="noopener"><Fragment set:html={waGlyph} />Agendar por WhatsApp</a>
+        <p class="hero-meta" id="estado">
+          {hours.length ? <><span data-open></span>Lun. a sáb., 10 a. m. a 8 p. m.</> : <>Horario: <span class="tbc">por confirmar</span></>}
+          <span aria-hidden="true"> · </span><a href="#donde">Cómo llegar</a>
+        </p>
+      </div>
+      <figure class="hero-photo">
+        <Picture src={local} alt="La silla de la barbería frente al espejo iluminado, con la pared de mármol negro y vetas doradas" formats={['avif', 'webp']} widths={[360, 540, 720, 1080]} sizes="(min-width: 900px) 460px, 100vw" width={local.width} height={local.height} loading="eager" decoding="async" />
+      </figure>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="serv" aria-labelledby="h-serv">
+      <h2 id="h-serv">Servicios</h2>
+      <ul class="menu">
+        {services.map((s) => (
+          <li>
+            <a class="mi" href={s.book ? '#turno' : waProd} data-service={s.book ? s.name : undefined} target={s.book ? undefined : '_blank'} rel={s.book ? undefined : 'noopener'}>
+              <span class="row"><span class="sn">{s.name}</span><span class="dots" aria-hidden="true"></span><span class="sp">{s.price ?? <span class="tbc">por confirmar</span>}</span></span>
+              {s.detail && <span class="sd">{s.detail}</span>}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="note">Rango de precios en Google: $20.000 a $30.000.</p>
+    </section>
+
+    <section class="card" id="turno" aria-labelledby="h-turno">
+      <h2 id="h-turno">Agenda tu cita</h2>
+      <form id="f" action={`https://wa.me/${facts.whatsapp.value}`} method="get" target="_blank">
+        <label class="lbl" for="f-serv">Servicio</label>
+        <select id="f-serv" name="servicio">
+          {bookable.map((s) => <option>{s.name}</option>)}
+        </select>
+        <label class="lbl" for="f-dia">Día</label>
+        <select id="f-dia" name="dia"></select>
+
+        <fieldset>
+          <legend class="lbl">Jornada</legend>
+          <div class="seg">
+            <label><input type="radio" name="jornada" value="mañana" checked /><span>Mañana</span></label>
+            <label><input type="radio" name="jornada" value="tarde" /><span>Tarde</span></label>
+            <label><input type="radio" name="jornada" value="noche" /><span>Noche</span></label>
+          </div>
+        </fieldset>
+
+        <label class="lbl" for="f-nom">Tu nombre <span class="opt">(opcional)</span></label>
+        <input id="f-nom" name="nombre" type="text" autocomplete="given-name" />
+
+        <button class="btn btn-gold" id="send" type="submit"><Fragment set:html={waGlyph} />Enviar por WhatsApp</button>
+        <p class="fine">Te confirmamos la hora por WhatsApp.</p>
+      </form>
+    </section>
+
+    <section class="rev" aria-labelledby="h-rev">
+      <h2 id="h-rev">Reseñas en Google</h2>
+      <p class="rating"><span class="st" set:html={star.repeat(5)} /><b>{rv.rating} de 5</b> · {rv.count} reseñas</p>
+      {rv.items.length > 0 ? (
+        <div class="rcar" data-rcar>
+          <ul class="rtrack" tabindex="0" aria-label="Reseñas copiadas de Google">
+            {rv.items.slice(0, 10).map((r) => (
+              <li><blockquote>
+                <p class="stars" aria-label={`${r.stars} de 5 estrellas`}>{'★'.repeat(r.stars)}<span aria-hidden="true">{'★'.repeat(5 - r.stars)}</span></p>
+                <p class="rtext">{r.text}</p>
+                <cite>{r.name} · {r.when}</cite>
+              </blockquote></li>
+            ))}
+          </ul>
+          {rv.items.length > 1 && (
+            <div class="rnav">
+              <button type="button" data-dir="-1" aria-label="Reseña anterior">‹</button>
+              <button type="button" data-dir="1" aria-label="Reseña siguiente">›</button>
+            </div>
+          )}
+        </div>
+      ) : (
+        <p class="rempty">¿Ya te cortaste aquí? Cuéntale a otros cómo te fue.</p>
+      )}
+      <p class="rall"><a href={reviewUrl} target="_blank" rel="noopener">Ver las {rv.count} reseñas en Google</a> · <a href={reviewUrl} target="_blank" rel="noopener">Déjanos tu reseña</a></p>
+    </section>
+
+    <section class="loc" id="donde" aria-labelledby="h-donde">
+      <h2 id="h-donde">Dónde estamos</h2>
+      <address>
+        <p class="addr">{facts.street.value ?? <span class="tbc">Dirección por confirmar</span>}<br />{facts.barrio.value}, Medellín<br /><span class="pc">Código Plus {facts.plusCode.value.split(' ')[0]}</span></p>
+        <a class="btn btn-line" href={mapsUrl} target="_blank" rel="noopener">Abrir en Google Maps</a>
+      </address>
+      {hoursRows.length ? (
+        <table class="hours">
+          <caption class="sr-only">Horario</caption>
+          <tbody>
+            {hoursRows.map((h) => (
+              <tr data-d={h.d}><th scope="row">{h.label}</th><td>{h.open && h.close ? `${fmtH(h.open)} a ${fmtH(h.close)}` : 'Cerrado'}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      ) : (
+        <p class="note">Horario: <span class="tbc">por confirmar</span></p>
+      )}
+      <dl>
+        <div><dt>WhatsApp</dt><dd><a href={waTurno} target="_blank" rel="noopener">{facts.whatsappDisplay.value}</a></dd></div>
+        <div><dt>Instagram</dt><dd><a href={`https://instagram.com/${facts.instagram.value}`} target="_blank" rel="noopener">@{facts.instagram.value}</a></dd></div>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p class="fn">{facts.name.value}</p>
+      <p>Barbería en {facts.barrio.value}, Medellín</p>
+      <p><a href={waTurno} target="_blank" rel="noopener">WhatsApp {facts.whatsappDisplay.value}</a></p>
+      <p><a href={`https://instagram.com/${facts.instagram.value}`} target="_blank" rel="noopener">Instagram @{facts.instagram.value}</a></p>
+      <p class="by"><a href="https://torresdigital.co/">Hecho por Torres Digital</a></p>
+    </div>
+  </footer>
+
+  <div class="bar" id="bar">
+    <a class="btn btn-gold" href={waTurno} target="_blank" rel="noopener" tabindex="-1"><Fragment set:html={waGlyph} />Agendar por WhatsApp</a>
+  </div>
+
+  <script is:inline define:vars={{ phone: facts.whatsapp.value, shop: facts.short.value, hours }}>
+    (function () {
+      var d = document, $ = function (s) { return d.querySelector(s); };
+      var f = $('#f'), dia = $('#f-dia');
+      var tz = 'America/Bogota';
+      var fmt = new Intl.DateTimeFormat('es-CO', { weekday: 'long', day: 'numeric', month: 'long', timeZone: tz });
+      var now = Date.now();
+      for (var i = 0; i < 7; i++) {
+        var t = fmt.format(new Date(now + i * 864e5)).replace(',', '');
+        dia.add(new Option(t, t));
+      }
+      // Abierto / cerrado ahora, hora de Medellín (solo si el horario está verificado).
+      if (hours.length) {
+        var parts = new Intl.DateTimeFormat('en-US', { weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false, timeZone: tz }).formatToParts(new Date());
+        var get = function (k) { return (parts.find(function (p) { return p.type === k; }) || {}).value; };
+        var wd = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(get('weekday'));
+        var mins = (Number(get('hour')) % 24) * 60 + Number(get('minute'));
+        var toM = function (s) { var a = s.split(':'); return a[0] * 60 + Number(a[1]); };
+        var h = hours.find(function (x) { return x.d === wd; });
+        var open = h && h.open && h.close && mins >= toM(h.open) && mins < toM(h.close);
+        var el = d.querySelector('[data-open]');
+        if (el) {
+          el.textContent = (open ? 'Abierto ahora' : 'Cerrado ahora') + ' · ';
+          el.className = open ? 'is-open' : 'is-closed';
+        }
+        var row = d.querySelector('.hours tr[data-d="' + wd + '"]');
+        if (row) row.classList.add('today');
+      }
+      d.querySelectorAll('a.mi[data-service]').forEach(function (a) {
+        a.addEventListener('click', function () { $('#f-serv').value = a.dataset.service; });
+      });
+      f.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var fd = new FormData(f);
+        var msg = 'Hola ' + shop + ', quiero agendar una cita.\n' +
+          (fd.get('servicio') ? 'Servicio: ' + fd.get('servicio') + '\n' : '') +
+          'Día: ' + fd.get('dia') + ', en la ' + fd.get('jornada') +
+          (fd.get('nombre') ? '\nSoy ' + fd.get('nombre') : '');
+        window.open('https://wa.me/' + phone + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+      });
+      d.querySelectorAll('[data-rcar]').forEach(function (car) {
+        var tr = car.querySelector('.rtrack');
+        car.querySelectorAll('.rnav button').forEach(function (b) {
+          b.addEventListener('click', function () {
+            var li = tr.querySelector('li'), w = (li ? li.getBoundingClientRect().width : tr.clientWidth) + 12;
+            tr.scrollBy({ left: Number(b.dataset.dir) * w, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+          });
+        });
+      });
+      // Barra inferior: oculta mientras el botón del inicio o el de enviar están en pantalla.
+      var bar = $('#bar'), seen = new Set();
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (es) {
+          es.forEach(function (x) { x.isIntersecting ? seen.add(x.target) : seen.delete(x.target); });
+          bar.classList.toggle('on', seen.size === 0);
+        });
+        io.observe($('#hero-cta')); io.observe($('#send'));
+      } else { bar.classList.add('on'); }
+    })();
+  </script>
+</body>
+</html>
+
+<style is:global>
+  :root {
+    /* Logo blanco y negro. Dorado de las vetas de la pared: muestreado #C8A050, ajustado #D4A93C.
+       Pares: texto #F2EFE9 sobre #121110 = 17,6:1; #B8B1A6 sobre #121110 = 9,2:1; tinta #121110 sobre dorado = 9,1:1. */
+    --bg: #121110; --surface: #1C1A18; --raise: #252220; --text: #F2EFE9; --muted: #B8B1A6;
+    --gold: #D4A93C; --gold-hi: #E2BC57; --line: #36312C;
+    --display: "Rye", "Rockwell", Georgia, serif;
+    color-scheme: dark;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-padding-top: 12px; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  h1, h2, .fn { font-family: var(--display); font-weight: 400; letter-spacing: .01em; }
+  h2 { font-size: 25px; line-height: 1.2; margin: 0 0 18px; }
+  a { color: var(--gold-hi); text-underline-offset: 3px; }
+  :focus-visible { outline: 3px solid var(--gold-hi); outline-offset: 2px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .tbc { border-bottom: 2px dashed var(--gold); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  .note { margin: 14px 0 0; color: var(--muted); }
+  .note .tbc { color: var(--text); }
+
+  .draft { margin: 0; padding: 8px 20px; background: var(--gold); color: var(--bg); font-size: 13px; line-height: 1.35; text-align: center; }
+
+  .hero-in { max-width: 1040px; margin: 0 auto; padding: 24px 0 0; display: flex; flex-direction: column; }
+  .hero-text { padding: 0 20px 28px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+  img.logo, .logo img { width: 232px; height: auto; display: block; }
+  .hero h1 { font-size: 28px; line-height: 1.15; margin: 18px 0 20px; }
+  .hero-meta { margin: 14px 0 0; font-size: 15px; color: var(--muted); }
+  .hero-meta a { color: var(--text); }
+  .is-open { color: #7FD69A; font-weight: 600; }
+  .is-closed { color: var(--text); font-weight: 600; }
+  .hero-photo { margin: 0; aspect-ratio: 4 / 5; max-height: 480px; overflow: hidden; background: var(--surface); }
+  .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; display: block; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; padding: 0 22px; border-radius: 2px; font: 700 18px/1.1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; text-decoration: none; border: 0; cursor: pointer; }
+  .btn:active { transform: translateY(1px); }
+  .btn-gold { background: var(--gold); color: var(--bg); width: 100%; max-width: 360px; }
+  .btn-gold:hover { background: var(--gold-hi); }
+  .wa { width: 24px; height: 24px; flex: none; }
+  .btn-line { min-height: 48px; font-size: 15px; color: var(--text); border: 2px solid var(--text); background: transparent; }
+  .btn-line:hover { background: var(--text); color: var(--bg); }
+
+  main { display: grid; gap: 48px; padding-top: 44px; }
+  main > section { min-width: 0; }
+
+  .menu { list-style: none; margin: 0; padding: 0; }
+  .menu li { border-bottom: 1px solid var(--line); }
+  .mi { display: block; padding: 14px 0; color: var(--text); text-decoration: none; }
+  .mi:hover .sn { color: var(--gold-hi); }
+  .row { display: flex; align-items: baseline; gap: 8px; }
+  .sd { display: block; margin-top: 2px; font-size: 15px; color: var(--muted); }
+  .sn { font-weight: 600; }
+  .dots { flex: 1; border-bottom: 2px dotted var(--line); transform: translateY(-4px); }
+  .sp { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  .card { background: var(--surface); border-top: 3px solid var(--gold); padding: 24px 18px 20px; margin: 0 -4px; }
+  form { display: grid; gap: 6px; }
+  .lbl { font-weight: 600; font-size: 16px; margin-top: 12px; padding: 0; }
+  form > .lbl:first-child { margin-top: 0; }
+  .opt { font-weight: 400; color: var(--muted); }
+  select, input[type="text"] { appearance: none; width: 100%; min-height: 48px; font: inherit; font-size: 17px; color: var(--text); background-color: var(--raise); border: 1.5px solid #5A534B; border-radius: 2px; padding: 0 14px; }
+  select { background: var(--raise) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23D4A93C' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center / 20px; padding-right: 44px; }
+  fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; background: var(--raise); border: 1.5px solid #5A534B; border-radius: 2px; padding: 4px; }
+  .seg label { position: relative; }
+  .seg input { position: absolute; opacity: 0; inset: 0; margin: 0; }
+  .seg span { display: grid; place-items: center; min-height: 40px; font-size: 16px; font-weight: 600; cursor: pointer; }
+  .seg input:checked + span { background: var(--text); color: var(--bg); }
+  .seg input:focus-visible + span { outline: 3px solid var(--gold-hi); outline-offset: 1px; }
+  #send { margin-top: 18px; max-width: none; }
+  .fine { margin: 6px 0 0; text-align: center; font-size: 15px; color: var(--muted); }
+
+  .rating { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0 0 14px; }
+  .st { display: inline-flex; color: var(--gold); }
+  .st svg { width: 18px; height: 18px; }
+  .stars { color: var(--gold); letter-spacing: 2px; margin: 0 0 8px; font-size: 15px; }
+  .stars span { opacity: .25; }
+  .rtrack { display: grid; grid-auto-flow: column; grid-auto-columns: 86%; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; list-style: none; margin: 0; padding: 0 0 8px; scrollbar-width: thin; }
+  .rtrack li { scroll-snap-align: start; display: flex; }
+  .rtrack blockquote { margin: 0; flex: 1; display: flex; flex-direction: column; background: var(--surface); border-left: 3px solid var(--gold); padding: 16px 18px; }
+  .rtext { margin: 0; flex: 1; line-height: 1.45; white-space: pre-line; }
+  .rtrack cite { display: block; margin-top: 10px; font-style: normal; font-size: 15px; color: var(--muted); }
+  .rnav { display: flex; gap: 8px; justify-content: flex-end; margin-top: 8px; }
+  .rnav button { width: 48px; height: 48px; border: 2px solid var(--text); border-radius: 2px; background: transparent; color: var(--text); font-size: 24px; line-height: 1; cursor: pointer; }
+  .rempty { margin: 0; }
+  .rall { margin: 12px 0 0; font-size: 15px; color: var(--muted); }
+
+  .loc { border-top: 1px solid var(--line); padding-top: 32px; }
+  address { font-style: normal; }
+  .pc { font-size: 15px; color: var(--muted); }
+  .addr { font-size: 19px; line-height: 1.4; margin: 0 0 16px; }
+  .hours { width: 100%; border-collapse: collapse; margin-top: 20px; font-variant-numeric: tabular-nums; }
+  .hours th, .hours td { padding: 10px 0; border-bottom: 1px solid var(--line); text-align: left; font-weight: 400; }
+  .hours td { text-align: right; }
+  .hours tr.today th, .hours tr.today td { color: var(--gold-hi); font-weight: 700; }
+  dl { margin: 16px 0 0; }
+  dl div { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  dt { color: var(--muted); }
+  dd { margin: 0; font-weight: 600; }
+
+  .foot { background: #0A0908; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; margin-top: 56px; padding: 32px 0 calc(96px + env(safe-area-inset-bottom)); }
+  .foot p { margin: 0 0 6px; }
+  .foot a { color: var(--text); display: inline-block; padding: 4px 0; }
+  .fn { font-size: 21px; color: var(--text); }
+  .by { margin-top: 14px !important; }
+
+  .bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; background: rgb(18 17 16 / .96); border-top: 1px solid var(--line); padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); display: flex; justify-content: center; transform: translateY(calc(100% + 24px)); transition: transform .25s ease; }
+  .bar.on { transform: none; }
+  .bar .btn { min-height: 52px; }
+  @media (prefers-reduced-motion: reduce) { .bar { transition: none; } }
+
+  @media (min-width: 900px) {
+    .hero-in { flex-direction: row; align-items: center; gap: 56px; padding: 56px 20px; }
+    .hero-text { flex: 1; padding: 0; }
+    img.logo, .logo img { width: 400px; }
+    .hero h1 { font-size: 40px; margin: 24px 0 28px; }
+    .hero-photo { width: 420px; flex: none; max-height: none; }
+    main { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-areas: "serv turno" "rev rev" "donde donde"; column-gap: 56px; row-gap: 64px; align-items: start; padding-top: 24px; }
+    .serv { grid-area: serv; } .card { grid-area: turno; margin: 0; padding: 28px; } .rev { grid-area: rev; } .loc { grid-area: donde; }
+    .loc { display: grid; grid-template-columns: 1fr 1fr; grid-template-areas: "h h" "a t" "l t"; column-gap: 56px; align-items: start; }
+    .loc h2 { grid-area: h; } .loc address { grid-area: a; } .loc .hours, .loc > .note { grid-area: t; margin-top: 0; } .loc dl { grid-area: l; margin-top: 24px; }
+    .rtrack { grid-auto-columns: calc((100% - 24px) / 3); }
+  }
+</style>
