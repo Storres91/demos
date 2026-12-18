@@ -5,10 +5,13 @@
   "nicheLabel": "un gimnasio de barrio",
   "schemaType": "ExerciseGym",
   "name": "Gimnasio Fuerza 80",
+  "what": "Gimnasio de barrio",
+  "lead": "Pesas, funcional y clases grupales. La clase de prueba es gratis.",
+  "mark": "dumbbell",
   "headline": "Entrena cerca de casa, con plan y entrenador incluido",
   "tagline": "Pesas, funcional y clases grupales en La América. Agenda tu clase de prueba gratis por WhatsApp.",
   "description": "Gimnasio de barrio en La América, Medellín. Pesas, entrenamiento funcional, clases grupales y entrenador incluido. Clase de prueba gratis.",
-  "ctaText": "Agendar clase de prueba",
+  "ctaText": "Agendar clase por WhatsApp",
   "whatsapp": "573005550108",
   "address": "Cra. 82 #45-60, segundo piso",
   "barrio": "La América",
@@ -155,15 +158,10 @@
     "bg": "#ffffff",
     "soft": "#f0f0f0",
     "ink": "#111111",
-    "bgDark": "#0b0b0b",
-    "softDark": "#1a1a1a",
-    "inkDark": "#f2f2f2",
-    "headFont": "Anton",
-    "bodyFont": "Archivo"
+    "headFont": "Anton"
   },
   "about": "Somos un gimnasio de barrio, no una cadena. Abrimos en 2018 en el segundo piso de la panadería, y los entrenadores son los mismos desde entonces. Aquí te saludan por el nombre y te corrigen la postura.",
   "aboutTitle": "El gimnasio",
-  "embedMap": true,
   "photos": {
     "hero": "../../assets/photos/gimnasio/hero.jpg",
     "people": "../../assets/photos/gimnasio/people.jpg",
@@ -180,5 +178,6 @@
     "pos": {
       "g0": "65% 50%"
     }
-  }
+  },
+  "galleryTitle": "Fotos"
 }

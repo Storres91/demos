@@ -1,26 +1,23 @@
 ---
+// Quiénes somos: foto + texto + lista corta de lo que los hace distintos.
+// Las fotos de los demos son de banco: nunca se nombra a la persona de la foto como dueño o empleado.
 import type { Site } from '../lib/site';
 import Photo from './Photo.astro';
 interface Props { site: Site }
 const { site } = Astro.props;
 const people = site.photos?.people;
-const ow = site.owner;
-const show = people || site.about || site.highlights.length;
+const show = site.about || site.highlights.length;
 ---
 {show && (
-  <section class="about" id="nosotros"><div class:list={['wrap two', { people }]}>
-    {people ? (
-      <figure class="pfig">
-        <Photo src={people} alt={site.photos?.alt.people ?? site.name} sizes="(max-width: 820px) 92vw, 540px" pos={site.photos?.pos.people} />
-        {ow && <figcaption><b>{ow.name}</b>{ow.role && `, ${ow.role}`}</figcaption>}
+  <section class="about" id="nosotros" aria-labelledby="h-about"><div class:list={['wrap', 'about-in', { 'has-photo': people }]}>
+    {people && (
+      <figure class="about-img">
+        <Photo src={people} alt={site.photos?.alt.people ?? site.name} sizes="(min-width: 900px) 460px, calc(100vw - 40px)" widths={[400, 640, 920]} pos={site.photos?.pos.people} />
       </figure>
-    ) : (
-      <div><h2>{site.aboutTitle ?? 'Quiénes somos'}</h2>{site.about && <p>{site.about}</p>}</div>
     )}
-    <div>
-      {people && <h2>{site.aboutTitle ?? 'Quiénes somos'}</h2>}
-      {people && site.about && <p>{site.about}</p>}
-      {ow?.quote && <blockquote>“{ow.quote}”<cite>{ow.name}</cite></blockquote>}
+    <div class="about-text">
+      <h2 id="h-about">{site.aboutTitle ?? 'Quiénes somos'}</h2>
+      {site.about && <p>{site.about}</p>}
       {site.highlights.length > 0 && (
         <ul class="diff">{site.highlights.map((h) => <li><b>{h.t}.</b> {h.d}</li>)}</ul>
       )}

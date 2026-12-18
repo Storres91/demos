@@ -1,30 +1,30 @@
 ---
+// Dónde y cuándo (client-pages.md 3.6): dirección en texto, un botón a Google Maps (sin iframe), horario con hoy resaltado.
 import type { Site } from '../lib/site';
 import { fullAddress } from '../lib/site';
 import { hoursRows } from '../lib/hours';
-import { cop, joinEs, mapsEmbed, mapsUrl } from '../lib/format';
+import { cop, fmtPhone, joinEs, mapsUrl } from '../lib/format';
 interface Props { site: Site }
 const { site } = Astro.props;
 const q = fullAddress(site);
 ---
-<section id="horario"><div class="wrap two">
-  <div>
+<section class="loc" id="donde" aria-labelledby="h-donde"><div class="wrap loc-in">
+  <div class="where">
+    <h2 id="h-donde">Dónde estamos</h2>
+    <address>{site.address}{site.barrio && <><br />{site.barrio}, {site.city}</>}</address>
+    {site.landmark && <p class="landmark">{site.landmark}</p>}
+    <a class="btn btn-line" href={site.googleMapsUrl ?? mapsUrl(q)} target="_blank" rel="noopener">Abrir en Google Maps</a>
+    <dl>
+      <div><dt>WhatsApp</dt><dd>{fmtPhone(site.whatsapp)}</dd></div>
+      {site.delivery?.enabled && <div><dt>Domicilios</dt><dd>{site.delivery.zones}{site.delivery.fee && `, ${cop(site.delivery.fee)}`}</dd></div>}
+      {site.payments.length > 0 && <div><dt>Pagos</dt><dd>{joinEs(site.payments)}</dd></div>}
+    </dl>
+  </div>
+  <div id="horario">
     <h2>Horario</h2>
     <table class="hours"><tbody>
       {hoursRows(site.hours).map((r) => <tr data-days={r.days.join(' ')}><td>{r.label}</td><td>{r.value}</td></tr>)}
     </tbody></table>
     {site.hoursNote && <p class="note">{site.hoursNote}</p>}
-    {site.payments.length > 0 && <p class="pay">Recibimos {joinEs(site.payments)}.</p>}
-  </div>
-  <div class="where" id="ubicacion">
-    <h2>Dónde estamos</h2>
-    <address>{site.address}{site.barrio && <><br />{site.barrio}, {site.city}</>}</address>
-    {site.landmark && <p>{site.landmark}</p>}
-    {site.delivery?.enabled && <p>Domicilios a {site.delivery.zones}{site.delivery.fee && `, ${cop(site.delivery.fee)}`}.</p>}
-    <div class="ctas">
-      <a class="btn ghost" href={site.googleMapsUrl ?? mapsUrl(q)} target="_blank" rel="noopener">Abrir en Google Maps</a>
-      {site.googleReviewUrl && <a class="btn ghost" href={site.googleReviewUrl} target="_blank" rel="noopener">Déjanos una reseña</a>}
-    </div>
-    {site.embedMap && <iframe class="mapframe" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src={mapsEmbed(q)} title={`Mapa: ${q}`}></iframe>}
   </div>
 </div></section>

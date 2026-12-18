@@ -1,11 +1,11 @@
-// Interactividad de la página: estado abierto/cerrado, WhatsApp, filtro de categorías, carrito y reservas.
-import { bogotaNow, bookingDays, h12, openStatus, type Hours } from '../lib/hours';
+// Interactividad de los demos: abierto/cerrado, WhatsApp, filtro de categorías, pedido, cita y barra inferior.
+import { bogotaNow, bookingDays, openStatus, type Hours } from '../lib/hours';
 import { cop, waLink } from '../lib/format';
 
 interface ClientData {
   name: string; wa: string; demo: boolean; hours: Hours; mode: 'cart' | 'book' | 'ask';
   items: { id: string; name: string; price?: number }[];
-  booking: { enabled: boolean; daysAhead: number; step: number; lastSlotBefore?: number; hours?: Hours } | null;
+  booking: { daysAhead: number; hours: Hours | null } | null;
   deliveryFee: number;
   msg: { order?: string; book?: string };
 }
@@ -17,6 +17,7 @@ function init(D: ClientData) {
   const $ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => r.querySelector<T>(s);
   const $$ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => [...r.querySelectorAll<T>(s)];
   const now = bogotaNow();
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // Abierto / cerrado (se recalcula en el navegador: la página puede llevar días compilada)
   const st = openStatus(D.hours, now);
@@ -37,30 +38,17 @@ function init(D: ClientData) {
     dlg.showModal();
   };
   const send = (text: string) => {
-    if (D.demo) return info('Así le llega tu mensaje al negocio', text, 'En el sitio real este botón abre WhatsApp con el mensaje listo para enviar.');
+    if (D.demo) return info('Así le llega tu mensaje al negocio', text, 'En la página real este botón abre WhatsApp con el mensaje listo para enviar.');
     location.href = waLink(D.wa, text);
   };
   $('#dlg-ok')!.addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
   document.addEventListener('click', (e) => {
     const a = (e.target as Element).closest<HTMLAnchorElement>('a.wa');
     if (!a) return;
     e.preventDefault();
     send(a.dataset.text || `Hola ${D.name}`);
   });
-
-  // Modo claro/oscuro: el botón guarda la elección; sin elección guardada se sigue al dispositivo
-  const root = document.documentElement;
-  const mq = matchMedia('(prefers-color-scheme: dark)');
-  const saved = (): string | null => { try { return localStorage.getItem('mode'); } catch { return null; } };
-  const btn = $<HTMLButtonElement>('#mode');
-  const sync = () => btn?.setAttribute('aria-pressed', String(root.dataset.mode === 'dark'));
-  sync();
-  btn?.addEventListener('click', () => {
-    root.dataset.mode = root.dataset.mode === 'dark' ? 'light' : 'dark';
-    try { localStorage.setItem('mode', root.dataset.mode); } catch { /* modo privado */ }
-    sync();
-  });
-  mq.addEventListener('change', (e) => { if (!saved()) { root.dataset.mode = e.matches ? 'dark' : 'light'; sync(); } });
 
   // Filtro de categorías
   $$('.cats button').forEach((b) =>
@@ -71,8 +59,20 @@ function init(D: ClientData) {
     }),
   );
 
+  const watched: Element[] = [$('#hero-cta'), $('#send')].filter((x): x is HTMLElement => !!x);
   if (D.mode === 'cart') cart(D, $, $$, send);
-  if (D.booking?.enabled) booking(D, $, $$, send, info, now);
+  if (D.booking) booking(D, $, $$, send, now, reduce);
+
+  // Barra inferior: oculta mientras el botón del inicio o el de enviar están en pantalla
+  const bar = $('#bar')!;
+  const seen = new Set<Element>();
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => {
+      es.forEach((x) => (x.isIntersecting ? seen.add(x.target) : seen.delete(x.target)));
+      bar.classList.toggle('on', seen.size === 0);
+    });
+    watched.forEach((w) => io.observe(w));
+  } else bar.classList.add('on');
 }
 
 type Q = <T extends Element = HTMLElement>(s: string, r?: ParentNode) => T | null;
@@ -114,48 +114,32 @@ function cart(D: ClientData, $: Q, $$: QQ, send: (t: string) => void) {
   });
 }
 
-function booking(
-  D: ClientData, $: Q, $$: QQ, send: (t: string) => void, info: (h: string, m: string, n: string) => void, now: ReturnType<typeof bogotaNow>,
-) {
+function booking(D: ClientData, $: Q, $$: QQ, send: (t: string) => void, now: ReturnType<typeof bogotaNow>, reduce: boolean) {
   const bk = D.booking!;
-  const days = bookingDays(D.hours, now, { daysAhead: bk.daysAhead, step: bk.step, duration: bk.lastSlotBefore, hours: bk.hours });
+  // Solo días con horario de atención; la hora exacta se confirma en el chat.
+  const days = bookingDays(D.hours, now, { daysAhead: bk.daysAhead, hours: bk.hours ?? undefined });
   const sel = $<HTMLSelectElement>('#b-day')!;
-  const slots = $('#b-slots')!;
-  let picked: number | null = null;
   sel.innerHTML = days.map((d, j) => `<option value="${j}">${d.label}</option>`).join('');
-  const draw = () => {
-    picked = null;
-    const d = days[+sel.value];
-    if (!d) { slots.innerHTML = '<p>No hay días disponibles.</p>'; return; }
-    slots.innerHTML = d.slots.map((m) => `<button type="button" aria-pressed="false" data-m="${m}">${h12(m)}</button>`).join('');
-    $$('button', slots).forEach((b) =>
-      b.addEventListener('click', () => {
-        $$('button', slots).forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-        picked = +b.dataset.m!;
-      }),
-    );
-  };
-  sel.addEventListener('change', draw);
-  draw();
+  const svc = $<HTMLSelectElement>('#b-svc')!;
   $$<HTMLAnchorElement>('[data-pick]').forEach((a) =>
-    a.addEventListener('click', () => {
-      const s = $<HTMLSelectElement>('#b-svc')!;
-      let o = [...s.options].find((o) => o.text === a.dataset.pick);
-      if (!o) { o = new Option(a.dataset.pick); s.add(o); }
-      s.value = o.value;
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      let o = [...svc.options].find((o) => o.text === a.dataset.pick);
+      if (!o) { o = new Option(a.dataset.pick); svc.add(o); }
+      svc.value = o.value;
+      $('#reservar')!.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      svc.focus({ preventScroll: true });
     }),
   );
   $('#bookf')!.addEventListener('submit', (e) => {
     e.preventDefault();
     const d = days[+sel.value];
-    if (picked == null || !d) return info('Elige una hora', 'Toca una de las horas disponibles antes de enviar.', '');
     const staff = $<HTMLSelectElement>('#b-staff');
-    const extra = $$<HTMLInputElement>('[data-label]').map((i) => (i.value.trim() ? `\n${i.dataset.label}: ${i.value.trim()}` : '')).join('');
-    const name = $<HTMLInputElement>('#b-name')!.value.trim() || '(sin nombre)';
+    const jornada = $<HTMLInputElement>('input[name=jornada]:checked')?.value ?? 'mañana';
     send(
-      `${D.msg.book ?? 'Hola, quiero pedir una cita:'}\nServicio: ${$<HTMLSelectElement>('#b-svc')!.value}` +
+      `${D.msg.book ?? `Hola ${D.name}, quiero pedir una cita:`}\nServicio: ${svc.value}` +
         (staff && staff.value !== 'Cualquiera' ? `\nCon: ${staff.value}` : '') +
-        `\nDía: ${d.label}\nHora: ${h12(picked)}\nNombre: ${name}${extra}`,
+        `\nDía: ${d ? d.label : 'el que tengan'}, en la ${jornada}`,
     );
   });
 }

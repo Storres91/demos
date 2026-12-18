@@ -1,5 +1,5 @@
 ---
-// Fotos de los demos: una sola tira horizontal (client-pages.md 3.5.1), nunca una cuadrícula.
+// Fotos de los demos: una sola tira horizontal (client-pages.md 3.5.1), siempre después del formulario.
 import type { Site } from '../lib/site';
 import PhotoStrip from './PhotoStrip.astro';
 interface Props { site: Site }
@@ -10,7 +10,7 @@ const photos = (site.photos?.gallery ?? []).map((src, i) => ({
 ---
 {photos.length >= 2 && (
   <div class="wrap">
-    <PhotoStrip class="gallery" name={site.name} title={site.galleryTitle ?? 'Así se ve'} headingId="h-gal" photos={photos} instagram={site.instagram} />
+    <PhotoStrip class="gallery" name={site.name} title={site.galleryTitle ?? 'Fotos'} headingId="h-gal" photos={photos} instagram={site.instagram} />
   </div>
 )}
 <style is:global>

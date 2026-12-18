@@ -5,6 +5,9 @@
   "nicheLabel": "un taller mecánico",
   "schemaType": "AutoRepair",
   "name": "Taller Mecánico Los Colores",
+  "what": "Taller mecánico",
+  "lead": "Mecánica general, frenos, aceite y sincronización, con precio antes de empezar.",
+  "mark": "wrench",
   "headline": "Su carro revisado y con precio claro antes de tocarlo",
   "tagline": "Mecánica general, frenos, aceite y sincronización. Mándenos foto o video del problema por WhatsApp y le damos un estimado.",
   "description": "Taller mecánico en Los Colores, Medellín. Cambio de aceite, frenos, suspensión, sincronización y diagnóstico con escáner.",
@@ -152,15 +155,10 @@
     "bg": "#ffffff",
     "soft": "#eef1f5",
     "ink": "#121a23",
-    "bgDark": "#0d131a",
-    "softDark": "#18222d",
-    "inkDark": "#eef2f6",
-    "headFont": "Barlow Condensed",
-    "bodyFont": "Barlow"
+    "headFont": "Barlow Condensed"
   },
   "about": "Taller de la familia desde 2005. Antes de tocar el carro te mandamos por WhatsApp el diagnóstico con fotos y el precio. Si no lo apruebas, no se hace nada y no pagas la revisión.",
   "aboutTitle": "El taller",
-  "embedMap": true,
   "photos": {
     "hero": "../../assets/photos/taller/hero.jpg",
     "people": "../../assets/photos/taller/people.jpg",
@@ -175,5 +173,6 @@
       "g1": "Alicates y llaves colgados en la pared"
     },
     "pos": {}
-  }
+  },
+  "galleryTitle": "Fotos"
 }

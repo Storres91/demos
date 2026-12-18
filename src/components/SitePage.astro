@@ -1,8 +1,9 @@
 ---
+// Página de un demo (client-pages.md, orden 3.6): inicio, servicios, cita, quiénes somos, fotos,
+// reseñas, dónde y cuándo, preguntas. WhatsApp es la única conversión; barra inferior en vez de botón flotante.
 import type { CollectionEntry } from 'astro:content';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import DemoBar from './DemoBar.astro';
-import Header from './Header.astro';
 import Hero from './Hero.astro';
 import Catalog from './Catalog.astro';
 import BookingForm from './BookingForm.astro';
@@ -20,16 +21,15 @@ const { entry } = Astro.props;
 const site = entry.data;
 const skin = skinOf(site);
 const demo = site.demo;
-const url = site.url ?? new URL(`${import.meta.env.BASE_URL.replace(/\/?$/, '/')}${routeOf(entry)}/`, Astro.site ?? 'https://torresdigital.co').href;
-const bookBelow = skin !== 'clinic' && site.booking?.enabled;
+const route = routeOf(entry);
+const url = site.url ?? new URL(`${import.meta.env.BASE_URL.replace(/\/?$/, '/')}${route}/`, Astro.site ?? 'https://torresdigital.co').href;
 ---
-<SiteLayout site={site} skin={skin} demo={demo} url={url}>
+<SiteLayout site={site} skin={skin} demo={demo} url={url} route={route}>
   {demo && <DemoBar text={site.demoBar} />}
-  <Header site={site} />
+  <Hero site={site} />
   <main>
-    <Hero site={site} skin={skin} />
     <Catalog site={site} skin={skin} />
-    {bookBelow && <section class="book-wrap"><div class="wrap"><BookingForm site={site} /></div></section>}
+    {site.booking?.enabled && <BookingForm site={site} />}
     <About site={site} />
     <Gallery site={site} />
     <Reviews site={site} demo={demo} />

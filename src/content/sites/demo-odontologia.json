@@ -5,10 +5,13 @@
   "nicheLabel": "un consultorio odontológico",
   "schemaType": "Dentist",
   "name": "Consultorio Dental Sonría",
+  "what": "Consultorio odontológico",
+  "lead": "Valoración, limpieza, resinas, blanqueamiento y ortodoncia.",
+  "mark": "tooth",
   "headline": "Odontología sin miedo y con precios claros",
   "tagline": "Valoración, limpieza, resinas, blanqueamiento y ortodoncia en Laureles. Agenda tu valoración por WhatsApp.",
   "description": "Consultorio odontológico en Laureles, Medellín. Valoración, profilaxis, resinas, blanqueamiento y ortodoncia. Citas por WhatsApp.",
-  "ctaText": "Agendar valoración",
+  "ctaText": "Agendar valoración por WhatsApp",
   "whatsapp": "573005550106",
   "address": "Cra. 70 #44-45, consultorio 204",
   "barrio": "Laureles",
@@ -198,15 +201,10 @@
     "bg": "#ffffff",
     "soft": "#edf5fa",
     "ink": "#0c2233",
-    "bgDark": "#081621",
-    "softDark": "#11283a",
-    "inkDark": "#eaf4fb",
-    "headFont": "Newsreader",
-    "bodyFont": "Source Sans 3"
+    "headFont": "Newsreader"
   },
   "about": "Consultorio de dos sillas en Laureles, con el mismo odontólogo desde 2011. Te explicamos el tratamiento antes de empezar, con el precio por escrito, y si no lo necesitas te lo decimos.",
   "aboutTitle": "El consultorio",
-  "embedMap": true,
   "photos": {
     "hero": "../../assets/photos/odontologia/hero.jpg",
     "people": "../../assets/photos/odontologia/people.jpg",
@@ -221,5 +219,6 @@
       "g1": "Instrumental de revisión sobre la bandeja"
     },
     "pos": {}
-  }
+  },
+  "galleryTitle": "Fotos"
 }

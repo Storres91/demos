@@ -1,25 +1,16 @@
 ---
+// Servicios o menú: la lista del negocio en su orden, una columna, precios a la derecha con puntos guía.
+// Restaurantes y panaderías: tablero de tiza con botones + y − (el pedido se arma abajo).
 import type { Site, Skin } from '../lib/site';
-import { helloText } from '../lib/site';
 import CatalogList from './CatalogList.astro';
-import WaIcon from './WaIcon.astro';
 interface Props { site: Site; skin: Skin }
 const { site, skin } = Astro.props;
-const hasBook = !!site.booking?.enabled;
+const cat = site.catalog;
 ---
-{skin !== 'chalk' && (
-  <section class="cat" id="catalogo"><div class:list={['wrap', { two: skin === 'board' }]}>
-    <div class="cat-head">
-      <h2>{site.catalog.title}</h2>
-      {site.catalog.intro && <p class="sub">{site.catalog.intro}</p>}
-      {skin === 'board' && (
-        <div class="ctas">
-          {hasBook
-            ? <a class="btn" href="#reservar">{site.booking!.title}</a>
-            : <a class="btn wa" href="#" data-text={helloText(site)}><WaIcon /> Preguntar por WhatsApp</a>}
-        </div>
-      )}
-    </div>
-    <div><CatalogList site={site} /></div>
-  </div></section>
-)}
+<section class:list={['cat', { board: skin === 'chalk' }]} id="catalogo" aria-labelledby="h-cat"><div class="wrap">
+  <div class="cat-head">
+    <h2 id="h-cat">{cat.title}</h2>
+    {cat.intro && <p class="sub">{cat.intro}</p>}
+  </div>
+  <CatalogList site={site} />
+</div></section>
