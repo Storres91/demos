@@ -28,8 +28,9 @@ const url = site.url ?? new URL(`${import.meta.env.BASE_URL.replace(/\/?$/, '/')
   {demo && <DemoBar text={site.demoBar} />}
   <Hero site={site} />
   <main>
-    <Catalog site={site} skin={skin} />
-    {site.booking?.enabled && <BookingForm site={site} />}
+    {site.booking?.enabled ? (
+      <div class="svc-grid"><Catalog site={site} skin={skin} /><BookingForm site={site} /></div>
+    ) : <Catalog site={site} skin={skin} />}
     <About site={site} />
     <Gallery site={site} />
     <Reviews site={site} demo={demo} />

@@ -33,3 +33,6 @@
 /* clinic: veterinaria, odontología, uñas. Redondeado y claro */
 [data-skin=clinic]{--r:18px}
 [data-skin=clinic] .it .pr{font-weight:700}
+
+/* Acento y marca de luminancia parecida: anillo claro para que el botón se distinga del fondo (3:1 en contornos) */
+[data-niche=odontologia] :is(.hero,.bar) .btn-wa,[data-niche=veterinaria] :is(.hero,.bar) .btn-wa{box-shadow:0 0 0 3px #fff}

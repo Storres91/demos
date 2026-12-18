@@ -78,6 +78,16 @@ main>section,main>.wrap{padding-block:48px}
 .qty button{width:44px;height:44px;border:0;background:none;color:inherit;font-size:22px;cursor:pointer}
 .qty output{min-width:22px;text-align:center;font-weight:700}
 
+/* Servicios + cita lado a lado en escritorio: "Pedir este" llena el formulario que está al lado */
+.svc-grid>section{padding-block:48px}
+.svc-grid>.book{padding-top:0}
+@media(min-width:900px){
+  .svc-grid{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:64px;max-width:1080px;margin:0 auto;padding:72px 20px;align-items:start}
+  .svc-grid>section{padding:0}
+  .svc-grid .wrap{padding-inline:0;max-width:none}
+  .svc-grid .card{position:sticky;top:24px}
+}
+
 /* Pedir cita */
 .card{background:var(--soft);border-radius:calc(var(--r) + 4px);padding:24px 18px 20px;max-width:560px}
 .card h2{margin-bottom:12px}
@@ -131,6 +141,7 @@ table.hours tr.today td:first-child::after{content:" · hoy";font-weight:600;col
 
 /* Preguntas */
 .faq{padding-top:0!important}
+.faq-in{max-width:760px}
 details{border-bottom:1px solid var(--rule);padding:4px 0}
 summary{font-weight:600;cursor:pointer;min-height:48px;display:flex;align-items:center}
 details p{margin:0 0 14px;color:var(--mute)}
@@ -143,6 +154,7 @@ details p{margin:0 0 14px;color:var(--mute)}
 .by{margin-top:16px!important;opacity:.85}
 
 /* Barra inferior y barra del pedido */
+.gallery.ps-two .ps-track{max-width:560px}
 .bar,.cartbar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--p);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:center;align-items:center;gap:14px;box-shadow:0 -4px 16px #0003}
 .bar{transform:translateY(calc(100% + 24px))}
 .bar.on{transform:none}
