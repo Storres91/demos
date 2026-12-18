@@ -5,10 +5,13 @@
   "nicheLabel": "una panadería",
   "schemaType": "Bakery",
   "name": "Panadería La Espiga de Calasanz",
+  "what": "Panadería",
+  "lead": "Pan caliente desde las 6 a. m., desayunos y tortas por encargo.",
+  "mark": "bread",
   "headline": "Pan caliente a las 6 y pedidos para la oficina",
   "tagline": "Pandebonos, buñuelos, pan francés y tortas por encargo. Arma tu pedido y te lo tenemos listo o te lo llevamos.",
   "description": "Panadería en Calasanz, Medellín. Pan del día, pandebonos, buñuelos, desayunos y tortas por encargo. Pedidos por WhatsApp.",
-  "ctaText": "Hacer pedido",
+  "ctaText": "Pedir por WhatsApp",
   "whatsapp": "573005550107",
   "address": "Cl. 50 #80-12",
   "barrio": "Calasanz",
@@ -191,16 +194,10 @@
     "bg": "#fffaf2",
     "soft": "#f8ecd9",
     "ink": "#2a1505",
-    "bgDark": "#1a1008",
-    "softDark": "#2a1b0e",
-    "inkDark": "#fbf0e0",
-    "headFont": "Alegreya",
-    "bodyFont": "Source Sans 3",
-    "extraFont": "Caveat"
+    "headFont": "Alegreya"
   },
   "about": "Panadería familiar desde 1998. El pandebono sale a las 6 de la mañana y a las 4 de la tarde, y el pan aliñado se hace con la receta de la abuela de la casa. Encargos de tortas con dos días de anticipación.",
   "aboutTitle": "La panadería",
-  "embedMap": true,
   "photos": {
     "hero": "../../assets/photos/panaderia/hero.jpg",
     "people": "../../assets/photos/panaderia/people.jpg",
@@ -215,5 +212,6 @@
       "g1": "Estantería con pan del día"
     },
     "pos": {}
-  }
+  },
+  "galleryTitle": "Fotos"
 }

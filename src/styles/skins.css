@@ -1,55 +1,37 @@
-/* Tres pieles. Cada negocio usa una según su tipo (ver src/lib/site.ts). */
+/* Tres puntos de partida para negocios sin identidad propia (client-pages.md 3.1). Solo cambian la forma:
+   los colores y la fuente siempre vienen de los datos del negocio. */
 
-/* board: barbería, taller, gimnasio. Aviso pintado + foto de fondo */
-[data-skin=board]{--bg:light-dark(#f4f1ea,#111)}
-[data-skin=board] .hero{position:relative;background:var(--p);color:var(--on-p);padding-block:clamp(40px,8vw,110px) clamp(28px,5vw,56px);isolation:isolate}
-[data-niche=barberia] .hero{border-top:10px solid;border-image:repeating-linear-gradient(-45deg,#d62828 0 14px,#fff 14px 28px,#1d3557 28px 42px,#fff 42px 56px) 10}
-[data-skin=board] .hero h1{font-size:clamp(54px,11vw,132px);line-height:.9;text-transform:uppercase;letter-spacing:-.01em;max-width:12ch}
-[data-skin=board] .hero.has-photo{--on-p:#fff;color:#fff;background:#111;min-height:min(88vh,780px);display:flex;align-items:flex-end}
-[data-skin=board] .hero.has-photo>.wrap{width:100%}
-[data-skin=board] .hero .bg,[data-skin=board] .hero .bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
-[data-skin=board] .hero.has-photo::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#000000e6 0%,#000000b3 42%,#00000033 100%)}
-@media(max-width:700px){[data-skin=board] .hero.has-photo::before{background:linear-gradient(180deg,#00000059 0%,#000000d9 50%,#000000f2 100%)}}
-[data-skin=board] .hero.has-photo h1{font-size:clamp(46px,8vw,104px)}
-[data-skin=board] .hero .kicker,[data-skin=board] .hero .info dt{color:color-mix(in srgb,var(--on-p) 70%,transparent)}
-[data-skin=board] .hero .info,[data-skin=board] .hero .info>div+div{border-color:color-mix(in srgb,var(--on-p) 30%,transparent)}
-[data-skin=board] .hero .btn.ghost{color:var(--on-p)}
-[data-skin=board] .cat h2{font-size:clamp(40px,6vw,64px);text-transform:uppercase}
-[data-skin=board] .cat .it .nm{text-transform:uppercase;letter-spacing:.01em;font-family:var(--hf);font-size:20px;font-weight:600}
-[data-skin=board] .cat .it .pr{font-family:var(--hf);font-size:22px}
-[data-skin=board] .cat-head{position:sticky;top:88px}
-@media(max-width:820px){[data-skin=board] .cat-head{position:static}}
+/* board: barbería, taller, gimnasio. Aviso pintado: títulos en mayúscula, esquinas casi rectas */
+[data-skin=board]{--r:4px;--btn-r:6px}
+[data-skin=board] :is(h1,h2,.brand,.fn,.btn){text-transform:uppercase;letter-spacing:.01em}
+[data-skin=board] .hero h1{font-size:clamp(38px,10vw,76px);line-height:.98}
+[data-skin=board] h2{font-size:clamp(30px,5vw,48px)}
+[data-skin=board] .it .nm{font-family:var(--hf);font-weight:var(--hw);text-transform:uppercase;font-size:19px;letter-spacing:.01em}
+[data-skin=board] .it .pr{font-family:var(--hf);font-weight:var(--hw);font-size:20px}
+[data-skin=board] .mark{border-radius:6px}
+[data-niche=barberia] .hero{border-top:8px solid;border-image:repeating-linear-gradient(-45deg,#d62828 0 14px,#fff 14px 28px,#1d3557 28px 42px,#fff 42px 56px) 8}
 
-/* chalk: almuerzos, panadería. Toldo + tablero de tiza con el menú */
-[data-skin=chalk] .awning{height:30px;background:repeating-linear-gradient(90deg,var(--p) 0 40px,#fdfaf3 40px 80px);box-shadow:0 6px 10px -6px #0004;border-radius:0 0 50% 50%/0 0 30% 30%}
-[data-skin=chalk] .hero{padding-top:clamp(20px,3vw,40px)}
-[data-skin=chalk] .hero h1{font-size:clamp(44px,6.5vw,80px);color:var(--p)}
-[data-mode=dark] [data-skin=chalk] .hero h1{color:var(--a-ink)}
-[data-skin=chalk] .board{background:#1f2b25;color:#f2efe6;border:10px solid #7a5230;border-radius:4px;padding:clamp(18px,3vw,30px);box-shadow:inset 0 0 60px #0006;position:sticky;top:84px}
-@media(max-width:820px){[data-skin=chalk] .board{position:static}}
-[data-skin=chalk] .board h2{font-family:var(--xf);font-size:clamp(38px,5vw,52px);color:#f6e7a8}
-[data-skin=chalk] .board h3{font-family:var(--xf);font-size:28px;color:#f6c6a8;margin-top:18px}
-[data-skin=chalk] .board :is(.sub,.note,.it p){color:#f2efe6b3}
-[data-skin=chalk] .board .it{border-color:#ffffff22}
-[data-skin=chalk] .board .it .dt{border-color:#ffffff40}
-[data-skin=chalk] .board .it .pr{font-family:var(--xf);font-size:26px;color:#fff6cf}
-[data-skin=chalk] .board .it .nm em{color:#f6c6a8}
+/* chalk: almuerzos, panadería. El menú va en un tablero de tiza */
+[data-skin=chalk]{--r:10px}
+[data-skin=chalk] .cat.board .wrap{max-width:860px}
+[data-skin=chalk] .cat.board .wrap{background:#1f2b25;color:#f2efe6;border:10px solid #7a5230;border-radius:6px;padding:24px 18px;box-shadow:inset 0 0 60px #0006}
+@media(min-width:900px){[data-skin=chalk] .cat.board .wrap{padding:36px 40px}}
+[data-skin=chalk] .board h2{color:#f6e7a8}
+[data-skin=chalk] .board h3{color:#f6c6a8;font-size:22px}
+[data-skin=chalk] .board :is(.sub,.note,.ds){color:#f2efe6c0}
+[data-skin=chalk] .board .it{border-color:#ffffff24}
+[data-skin=chalk] .board .it .dt{border-color:#ffffff45}
+[data-skin=chalk] .board .it .pr{font-family:var(--hf);font-weight:var(--hw);font-size:20px;color:#fff6cf}
+[data-skin=chalk] .board .it .nm em{background:#ffffff1f;color:#f6c6a8}
 [data-skin=chalk] .board .cats{border-color:#ffffff30}
-[data-skin=chalk] .board .cats button{color:#f2efe6a0}
+[data-skin=chalk] .board .cats button{color:#f2efe6b0}
 [data-skin=chalk] .board .cats button[aria-pressed=true]{color:#fff;border-color:#f6e7a8}
-[data-skin=chalk] .board .qty{border-color:#ffffff40}
-[data-skin=chalk] .board .lnk{color:#f6e7a8}
+[data-skin=chalk] .board .qty{border-color:#ffffff55}
+[data-skin=chalk] .board :focus-visible{outline-color:#f6e7a8}
 
-/* clinic: veterinaria, odontología, uñas. Tarjeta de cita en el hero */
-[data-skin=clinic] .hero{border-bottom:1px solid var(--rule)}
-[data-skin=clinic] .hero h1{font-size:clamp(42px,6vw,72px);font-weight:600;color:var(--p);letter-spacing:-.015em}
-[data-mode=dark] [data-skin=clinic] .hero h1{color:var(--ink)}
-[data-skin=clinic] .hero .book{padding:clamp(20px,3vw,32px);border:1px solid var(--rule);background:var(--bg);border-radius:var(--r);position:sticky;top:84px}
-@media(max-width:820px){[data-skin=clinic] .hero .book{position:static}}
-[data-skin=clinic] .hero .book h2{font-size:28px}
-[data-skin=clinic] .cat-head{margin-bottom:12px}
-[data-skin=clinic] .cat .groups{columns:2 320px;column-gap:56px}
-[data-skin=clinic] .cat .group{break-inside:avoid}
-[data-skin=clinic] .cat .group h3:first-child{margin-top:0}
-[data-skin=clinic] .cat .it .pr{color:var(--p);font-weight:700}
-[data-mode=dark] [data-skin=clinic] .cat .it .pr{color:var(--a-ink)}
+/* clinic: veterinaria, odontología, uñas. Redondeado y claro */
+[data-skin=clinic]{--r:18px}
+[data-skin=clinic] .it .pr{font-weight:700}
+
+/* Acento y marca de luminancia parecida: anillo claro para que el botón se distinga del fondo (3:1 en contornos) */
+[data-niche=odontologia] :is(.hero,.bar) .btn-wa,[data-niche=veterinaria] :is(.hero,.bar) .btn-wa{box-shadow:0 0 0 3px #fff}

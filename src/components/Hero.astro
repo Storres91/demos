@@ -1,63 +1,32 @@
 ---
-import type { Site, Skin } from '../lib/site';
-import InfoBar from './InfoBar.astro';
-import Ctas from './Ctas.astro';
-import CatalogList from './CatalogList.astro';
-import BookingForm from './BookingForm.astro';
+// Primer pantallazo (client-pages.md 3.3): nombre una vez, qué es y el barrio, un botón de WhatsApp,
+// abierto/cerrado y una foto. Nada más.
+import type { Site } from '../lib/site';
+import { helloText } from '../lib/site';
+import { bogotaNow, openStatus } from '../lib/hours';
 import Photo from './Photo.astro';
-interface Props { site: Site; skin: Skin }
-const { site, skin } = Astro.props;
+import Mark from './Mark.astro';
+import WaIcon from './WaIcon.astro';
+interface Props { site: Site }
+const { site } = Astro.props;
 const ph = site.photos;
 const hero = ph?.hero;
-const heroAlt = ph?.alt.hero ?? site.name;
-const kind = site.nicheLabel?.replace(/^una? /, '') ?? '';
-const lead = [site.headline && site.headline !== site.name ? site.headline + '.' : '', site.tagline].filter(Boolean).join(' ');
-const hasBook = !!site.booking?.enabled;
+const what = site.what ?? site.nicheLabel?.replace(/^una? /, '') ?? '';
+const st = openStatus(site.hours, bogotaNow());
 ---
-{skin === 'board' && (
-  <section class:list={['hero', { 'has-photo': hero }]} id="inicio">
-    {hero && <Photo src={hero} alt={heroAlt} sizes="100vw" class="bg" pos={ph?.pos.hero} eager />}
-    <div class="wrap">
-      <p class="kicker">{kind}{site.barrio && ` en ${site.barrio}`}</p>
-      <h1>{site.name}</h1>
-      <p class="lead">{lead}</p>
-      <Ctas site={site} />
-      <InfoBar site={site} />
+<header class="hero" id="inicio">
+  <div class="hero-in">
+    <div class="hero-text">
+      <p class="brand"><Mark mark={site.mark} /><span>{site.name}</span></p>
+      <h1><span class="sr-only">{site.name}: </span>{what}{site.barrio && ` en ${site.barrio}`}</h1>
+      {site.lead && <p class="lead">{site.lead}</p>}
+      <a class="btn btn-wa wa" id="hero-cta" href="#" data-text={helloText(site)}><WaIcon />{site.ctaText}</a>
+      <p class="hero-meta"><span id="status" class={st.open ? 'open' : 'closed'}><i></i><span>{st.text}</span></span> <span aria-hidden="true">·</span> <a href="#donde">Cómo llegar</a></p>
     </div>
-  </section>
-)}
-
-{skin === 'chalk' && (
-  <>
-    <div class="awning" aria-hidden="true"></div>
-    <section class="hero" id="inicio"><div class="wrap two">
-      <div>
-        <h1>{site.name}</h1>
-        <p class="lead">{site.tagline}</p>
-        {site.facts.length > 0 && <p class="facts">{site.facts.join(' · ')}</p>}
-        <Ctas site={site} />
-        <InfoBar site={site} />
-        {hero && <figure class="hero-img"><Photo src={hero} alt={heroAlt} sizes="(max-width: 820px) 92vw, 560px" pos={ph?.pos.hero} eager /></figure>}
-      </div>
-      <div class="board" id="catalogo">
-        <h2>{site.catalog.title === 'Menú' ? 'Menú de hoy' : site.catalog.title}</h2>
-        {site.catalog.intro && <p class="sub">{site.catalog.intro}</p>}
-        <CatalogList site={site} />
-      </div>
-    </div></section>
-  </>
-)}
-
-{skin === 'clinic' && (
-  <section class="hero" id="inicio"><div class="wrap two">
-    <div>
-      <p class="kicker">{[site.barrio, site.city].filter(Boolean).join(', ')}</p>
-      <h1>{site.name}</h1>
-      <p class="lead">{site.tagline}</p>
-      {site.facts.length > 0 && <p class="facts">{site.facts.join(' · ')}</p>}
-      <InfoBar site={site} />
-      {hero && <figure class="hero-img"><Photo src={hero} alt={heroAlt} sizes="(max-width: 820px) 92vw, 560px" pos={ph?.pos.hero} eager /></figure>}
-    </div>
-    {hasBook ? <BookingForm site={site} /> : <div><Ctas site={site} /></div>}
-  </div></section>
-)}
+    {hero && (
+      <figure class="hero-img">
+        <Photo src={hero} alt={ph?.alt.hero ?? site.name} sizes="(min-width: 900px) 520px, 100vw" widths={[480, 720, 960, 1200]} pos={ph?.pos.hero} eager />
+      </figure>
+    )}
+  </div>
+</header>

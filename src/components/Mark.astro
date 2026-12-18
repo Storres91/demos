@@ -1,0 +1,12 @@
+---
+// Marca del negocio de muestra (src/lib/marks.json), en un círculo. La misma del favicon y del og.jpg.
+import marks from '../lib/marks.json';
+interface Props { mark?: string; class?: string }
+const m = (marks as Record<string, { fill: boolean; d: string } | string>)[Astro.props.mark ?? ''];
+const icon = typeof m === 'object' ? m : undefined;
+---
+{icon && (
+  <span class:list={['mark', Astro.props.class]} aria-hidden="true">
+    <svg viewBox="0 0 24 24" class:list={{ filled: icon.fill }} set:html={icon.d} />
+  </span>
+)}

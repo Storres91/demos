@@ -16,32 +16,42 @@ const price = (it: { price?: number; priceText?: string }) =>
     {cat.categories.map((g) => <button type="button" aria-pressed="false" data-cat={g.name}>{g.name}</button>)}
   </nav>
 )}
-<div class="groups">
+<div class="groups" tabindex="0" role="region" aria-label={`Lista de ${cat.title.toLowerCase()}`}>
   {cat.categories.map((g, gi) => (
     <div class="group" data-cat={g.name}>
       {multi && <h3>{g.name}</h3>}
       <ul class="list">
-        {g.items.map((it, ii) => (
-          <li class="it">
-            <div class="ln">
-              <span class="nm">{it.name}{it.tag && <em>{it.tag}</em>}</span>
-              <span class="dt" aria-hidden="true"></span>
-              <b class="pr">{price(it)}</b>
-            </div>
-            {it.desc && <p>{it.desc}</p>}
-            {cat.mode === 'cart' ? (
-              <span class="qty" data-id={`${gi}-${ii}`}>
-                <button type="button" class="minus" aria-label={`Quitar ${it.name}`}>−</button><output>0</output><button type="button" class="plus" aria-label={`Agregar ${it.name}`}>+</button>
+        {g.items.map((it, ii) => {
+          const line = (
+            <>
+              <span class="ln">
+                <span class="nm">{it.name}{it.tag && <em>{it.tag}</em>}</span>
+                <span class="dt" aria-hidden="true"></span>
+                <b class="pr">{price(it)}</b>
               </span>
-            ) : cat.mode === 'book' && hasBook ? (
-              <a class="lnk" href="#reservar" data-pick={it.name}>Reservar este</a>
-            ) : (
-              <a class="lnk wa" href="#" data-text={askText(site, it.name)}>Preguntar por WhatsApp</a>
-            )}
-          </li>
-        ))}
+              {it.desc && <small class="ds">{it.desc}</small>}
+            </>
+          );
+          return (
+            <li class:list={['it', { cart: cat.mode === 'cart' }]}>
+              {cat.mode === 'cart' ? (
+                <>
+                  <div class="row">{line}</div>
+                  <span class="qty" data-id={`${gi}-${ii}`}>
+                    <button type="button" class="minus" aria-label={`Quitar ${it.name}`}>−</button><output>0</output><button type="button" class="plus" aria-label={`Agregar ${it.name}`}>+</button>
+                  </span>
+                </>
+              ) : cat.mode === 'book' && hasBook ? (
+                <a class="row" href="#reservar" data-pick={it.name} aria-label={`${it.name}, ${price(it)}. Pedir cita`}>{line}</a>
+              ) : (
+                <a class="row wa" href="#" data-text={askText(site, it.name)} aria-label={`${it.name}, ${price(it)}. Preguntar por WhatsApp`}>{line}</a>
+              )}
+            </li>
+          );
+        })}
       </ul>
     </div>
   ))}
 </div>
+<p class="list-hint" hidden>Desliza la lista para ver todo.</p>
 {cat.note && <p class="note">{cat.note}</p>}

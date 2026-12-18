@@ -5,10 +5,13 @@
   "nicheLabel": "una barbería",
   "schemaType": "BarberShop",
   "name": "Barbería La Navaja 80",
+  "what": "Barbería",
+  "lead": "Corte, barba y cejas con turno reservado. Sin hacer fila.",
+  "mark": "scissors",
   "headline": "Tu corte a la hora que escojas, sin hacer fila",
   "tagline": "Corte, barba y cejas en La América. Reserva tu turno con tu barbero favorito desde el celular.",
   "description": "Barbería en La América, Medellín. Cortes clásicos y modernos, barba con toalla caliente y cejas. Reserva por WhatsApp.",
-  "ctaText": "Reservar turno",
+  "ctaText": "Reservar por WhatsApp",
   "whatsapp": "573005550102",
   "address": "Cl. 44 #82-15",
   "barrio": "La América",
@@ -190,15 +193,10 @@
     "bg": "#f7f5f2",
     "soft": "#ebe7e1",
     "ink": "#17171c",
-    "bgDark": "#0f0f12",
-    "softDark": "#1d1d23",
-    "inkDark": "#f3f1ee",
-    "headFont": "Oswald",
-    "bodyFont": "Archivo"
+    "headFont": "Oswald"
   },
-  "about": "Andrés montó la barbería en 2016 en un local de dos sillas frente al parque. Hoy somos tres barberos, pero se sigue trabajando igual: sin afán, con toalla caliente y con la cita a la hora que te dijimos.",
+  "about": "La barbería abrió en 2016 en un local de dos sillas frente al parque. Hoy somos tres barberos y se sigue trabajando igual: sin afán, con toalla caliente y con la cita a la hora que te dijimos.",
   "aboutTitle": "La barbería",
-  "embedMap": true,
   "photos": {
     "hero": "../../assets/photos/barberia/hero.jpg",
     "people": "../../assets/photos/barberia/people.jpg",
@@ -215,5 +213,6 @@
     "pos": {
       "people": "50% 75%"
     }
-  }
+  },
+  "galleryTitle": "Fotos"
 }

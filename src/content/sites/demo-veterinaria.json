@@ -5,6 +5,9 @@
   "nicheLabel": "una clínica veterinaria",
   "schemaType": "VeterinaryCare",
   "name": "Veterinaria Bigotes",
+  "what": "Clínica veterinaria",
+  "lead": "Consulta, vacunas, baño y control de diabetes para perros y gatos.",
+  "mark": "paw",
   "headline": "Cuidamos a tu perro y a tu gato como si fueran nuestros",
   "tagline": "Consulta, vacunas, baño y control de mascotas con diabetes en Calasanz. Pide la cita por WhatsApp en un minuto.",
   "description": "Clínica veterinaria en Calasanz, Medellín. Consulta general, vacunación, peluquería y control de enfermedades crónicas. Citas por WhatsApp.",
@@ -193,13 +196,8 @@
     "bg": "#ffffff",
     "soft": "#eef6f7",
     "ink": "#11262b",
-    "bgDark": "#0b1a1e",
-    "softDark": "#132a30",
-    "inkDark": "#e8f3f5",
-    "headFont": "Literata",
-    "bodyFont": "Source Sans 3"
+    "headFont": "Literata"
   },
-  "embedMap": true,
   "photos": {
     "hero": "../../assets/photos/veterinaria/hero.jpg",
     "people": "../../assets/photos/veterinaria/people.jpg",
@@ -217,5 +215,6 @@
       "hero": "40% 35%",
       "g0": "40% 25%"
     }
-  }
+  },
+  "galleryTitle": "Fotos"
 }

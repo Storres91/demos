@@ -4,8 +4,8 @@ interface Props { site: Site }
 const { site } = Astro.props;
 ---
 {site.faq.length > 0 && (
-  <section id="preguntas" class="faq"><div class="wrap narrow">
+  <section id="preguntas" class="faq"><div class="wrap"><div class="faq-in">
     <h2>Preguntas</h2>
     {site.faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
-  </div></section>
+  </div></div></section>
 )}

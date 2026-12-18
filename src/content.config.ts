@@ -33,6 +33,12 @@ const sites = defineCollection({
       schemaType: z.string().default('LocalBusiness'),
       skin: z.enum(['board', 'chalk', 'clinic']).optional(),
       name: z.string(),
+      /** Qué es, en pocas palabras ("Clínica veterinaria"). El H1 es "<what> en <barrio>". */
+      what: z.string().optional(),
+      /** Una o dos líneas bajo el H1 en el primer pantallazo. */
+      lead: z.string().optional(),
+      /** Clave de src/lib/marks.json: marca del inicio, favicon y og.jpg. */
+      mark: z.string().optional(),
       headline: z.string().optional(),
       tagline: z.string(),
       description: z.string(),
@@ -48,7 +54,6 @@ const sites = defineCollection({
       googleReviewUrl: z.url().optional(),
       googlePlaceId: z.string().optional(),
       googleMapsUrl: z.url().optional(),
-      embedMap: z.boolean().default(true),
       geo: z.tuple([z.number(), z.number()]).optional(),
       priceRange: z.string().default('$$'),
       nit: z.string().optional(),
@@ -106,8 +111,8 @@ const sites = defineCollection({
       theme: z.object({
         p: z.string(), s: z.string().optional(), a: z.string(), aDark: z.string().optional(), onP: z.string().optional(), onA: z.string().optional(),
         bg: z.string().optional(), soft: z.string().optional(), ink: z.string().optional(),
-        bgDark: z.string().optional(), softDark: z.string().optional(), inkDark: z.string().optional(),
-        headFont: z.string().optional(), bodyFont: z.string().optional(), extraFont: z.string().optional(),
+        /** Una sola fuente web por página (client-pages.md 3.9), autoalojada: ver FONTS en SiteLayout. El texto usa la del sistema. */
+        headFont: z.string().optional(),
       }),
       credit: z.string().default('Torres Digital'),
     })
