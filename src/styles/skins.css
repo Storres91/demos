@@ -18,7 +18,7 @@
 @media(min-width:900px){[data-skin=chalk] .cat.board .wrap{padding:36px 40px}}
 [data-skin=chalk] .board h2{color:#f6e7a8}
 [data-skin=chalk] .board h3{color:#f6c6a8;font-size:22px}
-[data-skin=chalk] .board :is(.sub,.note,.it p){color:#f2efe6c0}
+[data-skin=chalk] .board :is(.sub,.note,.ds){color:#f2efe6c0}
 [data-skin=chalk] .board .it{border-color:#ffffff24}
 [data-skin=chalk] .board .it .dt{border-color:#ffffff45}
 [data-skin=chalk] .board .it .pr{font-family:var(--hf);font-weight:var(--hw);font-size:20px;color:#fff6cf}
@@ -27,7 +27,6 @@
 [data-skin=chalk] .board .cats button{color:#f2efe6b0}
 [data-skin=chalk] .board .cats button[aria-pressed=true]{color:#fff;border-color:#f6e7a8}
 [data-skin=chalk] .board .qty{border-color:#ffffff55}
-[data-skin=chalk] .board .lnk{color:#f6e7a8}
 [data-skin=chalk] .board :focus-visible{outline-color:#f6e7a8}
 
 /* clinic: veterinaria, odontología, uñas. Redondeado y claro */

@@ -127,7 +127,9 @@ function booking(D: ClientData, $: Q, $$: QQ, send: (t: string) => void, now: Re
       let o = [...svc.options].find((o) => o.text === a.dataset.pick);
       if (!o) { o = new Option(a.dataset.pick); svc.add(o); }
       svc.value = o.value;
-      $('#reservar')!.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      const card = $('#reservar .card') ?? $('#reservar')!;
+      const r = card.getBoundingClientRect();
+      if (r.top < 0 || r.bottom > innerHeight) card.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
       svc.focus({ preventScroll: true });
     }),
   );
