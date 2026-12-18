@@ -50,14 +50,43 @@ function init(D: ClientData) {
     send(a.dataset.text || `Hola ${D.name}`);
   });
 
+  const box = $('.groups');
+  const hint = $('.list-hint');
+  const fade = () => {
+    if (!box) return;
+    const more = box.scrollHeight - box.clientHeight > 4;
+    box.classList.toggle('end', !more || box.scrollTop + box.clientHeight >= box.scrollHeight - 4);
+    if (hint) hint.hidden = !more;
+  };
+
   // Filtro de categorías
   $$('.cats button').forEach((b) =>
     b.addEventListener('click', () => {
       $$('.cats button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
       const c = b.dataset.cat;
       $$('.group').forEach((g) => (g.hidden = !(c === '*' || g.dataset.cat === c)));
+      if (box) { box.scrollTop = 0; fade(); }
     }),
   );
+
+  // Lista con desplazamiento propio: en PC, máximo 1,5 veces el alto del formulario de al lado
+  const form = $('.svc-grid .card');
+  const head = $('.svc-grid .cat-head');
+  const nav = $('.svc-grid .cats');
+  const size = () => {
+    if (!box) return;
+    if (form && matchMedia('(min-width: 900px)').matches) {
+      const used = (head?.offsetHeight ?? 0) + (nav?.offsetHeight ?? 0) + 8;
+      box.style.setProperty('--list-max', `${Math.round(form.offsetHeight * 1.5 - used)}px`);
+    } else box.style.removeProperty('--list-max');
+    fade();
+  };
+  if (box) {
+    box.addEventListener('scroll', fade, { passive: true });
+    addEventListener('resize', size);
+    if (form && 'ResizeObserver' in window) new ResizeObserver(size).observe(form);
+    size();
+  }
 
   const watched: Element[] = [$('#hero-cta'), $('#send')].filter((x): x is HTMLElement => !!x);
   if (D.mode === 'cart') cart(D, $, $$, send);

@@ -16,7 +16,7 @@ const price = (it: { price?: number; priceText?: string }) =>
     {cat.categories.map((g) => <button type="button" aria-pressed="false" data-cat={g.name}>{g.name}</button>)}
   </nav>
 )}
-<div class="groups">
+<div class="groups" tabindex="0" role="region" aria-label={`Lista de ${cat.title.toLowerCase()}`}>
   {cat.categories.map((g, gi) => (
     <div class="group" data-cat={g.name}>
       {multi && <h3>{g.name}</h3>}
@@ -53,4 +53,5 @@ const price = (it: { price?: number; priceText?: string }) =>
     </div>
   ))}
 </div>
+<p class="list-hint" hidden>Desliza la lista para ver todo.</p>
 {cat.note && <p class="note">{cat.note}</p>}
