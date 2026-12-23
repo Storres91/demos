@@ -76,3 +76,7 @@ Si queda un "por confirmar", el build falla y dice qué falta. También avisa si
 ## Hallmark (new-page design skill)
 
 `.claude/skills/hallmark/` is [Hallmark](https://github.com/Nutlope/hallmark) v2 (MIT, Together AI), no hooks installed. Use it to design a **new** skin or page (`/hallmark <prompt>`); keep Impeccable for reviewing existing pages. Its linter runs offline: `node .claude/skills/hallmark/scripts/sloplint.mjs <files> --genre playful`. Its photo library is generic Wikimedia (CC BY-SA, credit required): client sites use the owner's photos.
+
+## Make Interfaces Feel Better (polish check)
+
+`.claude/skills/make-interfaces-feel-better/` is [the skill by Jakub Krehel](https://github.com/jakubkrehel/make-interfaces-feel-better) (MIT, commit e692f3a), text only, with no scripts or hooks. Use it to review an existing page for shifting buttons, awkward line breaks, uneven corners and press states: `/make-interfaces-feel-better quick review of <página>`. It only reports unless you ask for changes. The page guidelines win where they differ: no new motion on shop pages, and one theme.
