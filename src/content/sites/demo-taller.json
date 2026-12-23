@@ -148,31 +148,82 @@
     "ask": "Hola, quiero cotizar: {item}. Mi carro es (marca, modelo y año):"
   },
   "theme": {
-    "p": "#1c2a39",
-    "s": "#2f4a63",
-    "a": "#ffb703",
-    "onA": "#1c1404",
+    "p": "#ffcd05",
+    "s": "#1d2126",
+    "a": "#ffcd05",
+    "onA": "#15181c",
+    "onP": "#15181c",
     "bg": "#ffffff",
-    "soft": "#eef1f5",
-    "ink": "#121a23",
-    "headFont": "Barlow Condensed"
+    "soft": "#eceff1",
+    "ink": "#15181c",
+    "headFont": "Saira Extra Condensed"
   },
-  "about": "Taller de la familia desde 2005. Antes de tocar el carro te mandamos por WhatsApp el diagnóstico con fotos y el precio. Si no lo apruebas, no se hace nada y no pagas la revisión.",
+  "about": "Taller de la familia desde 2005. Antes de tocar el carro le mandamos por WhatsApp el diagnóstico con fotos y el precio. Si no lo aprueba, no se hace nada y no paga la revisión.",
   "aboutTitle": "El taller",
   "photos": {
     "hero": "../../assets/photos/taller/hero.jpg",
     "people": "../../assets/photos/taller/people.jpg",
     "gallery": [
       "../../assets/photos/taller/detail1.jpg",
+      "../../assets/photos/taller/detail3.jpg",
+      "../../assets/photos/taller/detail4.jpg",
       "../../assets/photos/taller/detail2.jpg"
     ],
     "alt": {
       "hero": "Banco de trabajo y pared de herramientas del taller",
       "people": "Mecánico revisando el cableado del tablero de un carro",
       "g0": "Mecánico ajustando el motor con una llave de copa",
-      "g1": "Alicates y llaves colgados en la pared"
+      "g1": "Revisión del disco y la mordaza del freno",
+      "g2": "Mano midiendo el nivel de aceite del motor",
+      "g3": "Alicates y llaves colgados en la pared"
     },
-    "pos": {}
+    "pos": {
+      "hero": "50% 45%",
+      "people": "60% 40%",
+      "g2": "35% 50%"
+    }
   },
-  "galleryTitle": "Fotos"
+  "galleryTitle": "Fotos",
+  "wordmark": {
+    "big": "Taller Mecánico",
+    "foot": "Los Colores, Medellín"
+  },
+  "lights": [
+    {
+      "icon": "motor",
+      "name": "Motor",
+      "level": "ambar",
+      "advice": "Puede ser desde la tapa de la gasolina mal cerrada hasta un sensor. Si el carro anda normal, tráigalo esta semana. Si el testigo parpadea, no siga andando."
+    },
+    {
+      "icon": "aceite",
+      "name": "Aceite",
+      "level": "rojo",
+      "advice": "El motor puede estar sin presión de aceite. Pare, apáguelo y no lo vuelva a prender. Escríbanos desde donde esté."
+    },
+    {
+      "icon": "bateria",
+      "name": "Batería",
+      "level": "rojo",
+      "advice": "El alternador puede no estar cargando. Apague el aire y el radio, y venga directo: el carro se puede quedar sin corriente."
+    },
+    {
+      "icon": "temperatura",
+      "name": "Temperatura",
+      "level": "rojo",
+      "advice": "El motor está muy caliente. Pare y apáguelo. No destape el radiador hasta que se enfríe."
+    },
+    {
+      "icon": "frenos",
+      "name": "Frenos",
+      "level": "rojo",
+      "advice": "Mire primero que el freno de mano esté abajo. Si la luz sigue, puede faltar líquido de frenos: no lo mueva y escríbanos."
+    },
+    {
+      "icon": "abs",
+      "name": "ABS",
+      "level": "ambar",
+      "advice": "El freno normal funciona, pero el antibloqueo no. Maneje con distancia y tráigalo para pasarle el escáner."
+    }
+  ]
 }

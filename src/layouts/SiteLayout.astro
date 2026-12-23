@@ -1,37 +1,18 @@
 ---
-// Layout de los demos (client-pages.md): un solo tema claro, una fuente web autoalojada,
-// favicon y og.jpg propios en public/<ruta>/ (los genera scripts/brand-assets.mjs).
-import { homeOf, type Site, type Skin } from '../lib/site';
+// Cabeza de los demos (client-pages.md): un solo tema claro, una fuente web autoalojada, favicon y og.jpg
+// propios en public/<ruta>/ (los genera scripts/brand-assets.mjs). El diseño llega en `css`, solo el de esta página.
+import { homeOf, type Design, type Site } from '../lib/site';
 import { jsonLd } from '../lib/jsonld';
+import { FONTS } from '../lib/fonts';
 import '../styles/base.css';
-import '../styles/skins.css';
-import bitter from '@fontsource/bitter/files/bitter-latin-700-normal.woff2?url';
-import oswald from '@fontsource/oswald/files/oswald-latin-600-normal.woff2?url';
-import anton from '@fontsource/anton/files/anton-latin-400-normal.woff2?url';
-import newsreader from '@fontsource/newsreader/files/newsreader-latin-600-normal.woff2?url';
-import alegreya from '@fontsource/alegreya/files/alegreya-latin-700-normal.woff2?url';
-import barlowC from '@fontsource/barlow-condensed/files/barlow-condensed-latin-600-normal.woff2?url';
-import playfair from '@fontsource/playfair-display/files/playfair-display-latin-700-normal.woff2?url';
-import literata from '@fontsource/literata/files/literata-latin-600-normal.woff2?url';
 
-/** Fuente del título -> archivo y peso. Agregar aquí si un demo usa otra. */
-const FONTS: Record<string, { url: string; weight: number; fallback: string }> = {
-  Bitter: { url: bitter, weight: 700, fallback: 'Georgia, serif' },
-  Oswald: { url: oswald, weight: 600, fallback: '"Arial Narrow", sans-serif' },
-  Anton: { url: anton, weight: 400, fallback: 'Impact, "Arial Narrow", sans-serif' },
-  Newsreader: { url: newsreader, weight: 600, fallback: 'Georgia, serif' },
-  Alegreya: { url: alegreya, weight: 700, fallback: 'Georgia, serif' },
-  'Barlow Condensed': { url: barlowC, weight: 600, fallback: '"Arial Narrow", sans-serif' },
-  'Playfair Display': { url: playfair, weight: 700, fallback: 'Georgia, serif' },
-  Literata: { url: literata, weight: 600, fallback: 'Georgia, serif' },
-};
 const RANGE = 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD';
 
-interface Props { site: Site; skin: Skin; demo: boolean; url: string; route: string }
-const { site, skin, demo, url, route } = Astro.props;
+interface Props { site: Site; design: Design; css: string; demo: boolean; url: string; route: string }
+const { site, design, css, demo, url, route } = Astro.props;
 const t = site.theme;
 const font = t.headFont ? FONTS[t.headFont] : undefined;
-if (t.headFont && !font) throw new Error(`${site.name}: la fuente "${t.headFont}" no está en FONTS (SiteLayout.astro).`);
+if (t.headFont && !font) throw new Error(`${site.name}: la fuente "${t.headFont}" no está en FONTS (src/lib/fonts.ts).`);
 const fontFace = font
   ? `@font-face{font-family:"${t.headFont}";font-style:normal;font-weight:${font.weight};font-display:swap;src:url(${font.url}) format("woff2");unicode-range:${RANGE}}`
   : '';
@@ -75,10 +56,10 @@ const clientData = JSON.stringify({
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   {font && <link rel="preload" href={font.url} as="font" type="font/woff2" crossorigin />}
-  <style is:inline set:html={fontFace + vars}></style>
+  <style is:inline set:html={fontFace + vars + css}></style>
   <script type="application/ld+json" set:html={jsonLd(site, url, ogUrl)} />
 </head>
-<body data-skin={skin} data-niche={site.niche}>
+<body class={`d-${design}`}>
   <slot />
   <script type="application/json" id="site-data" set:html={clientData} />
   <script>import '../scripts/site.ts';</script>

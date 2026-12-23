@@ -6,7 +6,7 @@ interface Props { site: Site }
 const { site } = Astro.props;
 ---
 <footer class="foot"><div class="wrap">
-  <p class="fn">{site.name}</p>
+  <slot><p class="fn">{site.name}</p></slot>
   <p>{site.address}{site.barrio && `, ${site.barrio}`}, {site.city}</p>
   <p><a class="wa" href="#" data-text={helloText(site)}>WhatsApp {fmtPhone(site.whatsapp)}</a></p>
   {site.instagram && <p><a href={`https://instagram.com/${site.instagram}`} target="_blank" rel="noopener">Instagram @{site.instagram}</a></p>}

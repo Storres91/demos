@@ -1,6 +1,7 @@
 // Interactividad de los demos: abierto/cerrado, WhatsApp, filtro de categorías, pedido, cita y barra inferior.
 import { bogotaNow, bookingDays, openStatus, type Hours } from '../lib/hours';
 import { cop, waLink } from '../lib/format';
+import { bestPlan, nextBatch } from '../lib/trade';
 
 interface ClientData {
   name: string; wa: string; demo: boolean; hours: Hours; mode: 'cart' | 'book' | 'ask';
@@ -91,6 +92,8 @@ function init(D: ClientData) {
   const watched: Element[] = [$('#hero-cta'), $('#send')].filter((x): x is HTMLElement => !!x);
   if (D.mode === 'cart') cart(D, $, $$, send);
   if (D.booking) booking(D, $, $$, send, now, reduce);
+  oven(D, $, now);
+  plans($, $$);
 
   // Barra inferior: oculta mientras el botón del inicio o el de enviar están en pantalla
   const bar = $('#bar')!;
@@ -111,6 +114,7 @@ function cart(D: ClientData, $: Q, $$: QQ, send: (t: string) => void) {
   const items = new Map(D.items.map((i) => [i.id, i]));
   const qty = new Map<string, number>();
   const fee = D.deliveryFee;
+  const lines = $('#ticket-lines');
   const total = () => [...qty].reduce((t, [id, q]) => t + q * (items.get(id)?.price ?? 0), 0);
   const render = () => {
     const n = [...qty.values()].reduce((a, b) => a + b, 0);
@@ -119,6 +123,17 @@ function cart(D: ClientData, $: Q, $$: QQ, send: (t: string) => void) {
     document.body.classList.toggle('has-cart', n > 0);
     $('#cart-n')!.textContent = `${n} ${n === 1 ? 'producto' : 'productos'}`;
     $('#cart-t')!.textContent = cop(total()) + (fee ? ` + domicilio ${cop(fee)}` : '');
+    $$<HTMLButtonElement>('.cart-send').forEach((b) => (b.disabled = n === 0));
+    if (!lines) return;
+    const row = (a: string, b: string) => {
+      const li = document.createElement('li');
+      li.append(...[a, b].map((t) => Object.assign(document.createElement('span'), { textContent: t })));
+      return li;
+    };
+    lines.replaceChildren(...[...qty].map(([id, q]) => row(`${q} x ${items.get(id)!.name}`, cop(q * (items.get(id)!.price ?? 0)))));
+    if (n && fee) lines.append(row('Domicilio', cop(fee)));
+    $('#ticket-empty')!.hidden = n > 0;
+    $('#ticket-total')!.textContent = cop(n ? total() + fee : 0);
   };
   $$('.qty').forEach((el) => {
     const id = el.dataset.id!;
@@ -129,18 +144,19 @@ function cart(D: ClientData, $: Q, $$: QQ, send: (t: string) => void) {
       render();
     });
   });
-  $('#cart-send')!.addEventListener('click', () => {
-    const lines = [...qty].map(([id, q]) => {
+  const submit = () => {
+    const order = [...qty].map(([id, q]) => {
       const i = items.get(id)!;
       return `• ${q} x ${i.name}${i.price ? ` (${cop(q * i.price)})` : ''}`;
     });
     const t = total();
     send(
-      `${D.msg.order ?? 'Hola, quiero hacer este pedido:'}\n${lines.join('\n')}\nSubtotal: ${cop(t)}` +
+      `${D.msg.order ?? 'Hola, quiero hacer este pedido:'}\n${order.join('\n')}\nSubtotal: ${cop(t)}` +
         (fee ? `\nDomicilio: ${cop(fee)}\nTotal: ${cop(t + fee)}` : '') +
         '\n\nNombre:\nDirección:\nMedio de pago:',
     );
-  });
+  };
+  $$('.cart-send').forEach((b) => b.addEventListener('click', submit));
 }
 
 function booking(D: ClientData, $: Q, $$: QQ, send: (t: string) => void, now: ReturnType<typeof bogotaNow>, reduce: boolean) {
@@ -156,7 +172,7 @@ function booking(D: ClientData, $: Q, $$: QQ, send: (t: string) => void, now: Re
       let o = [...svc.options].find((o) => o.text === a.dataset.pick);
       if (!o) { o = new Option(a.dataset.pick); svc.add(o); }
       svc.value = o.value;
-      const card = $('#reservar .card') ?? $('#reservar')!;
+      const card = $('#reservar')!;
       const r = card.getBoundingClientRect();
       if (r.top < 0 || r.bottom > innerHeight) card.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
       svc.focus({ preventScroll: true });
@@ -165,12 +181,47 @@ function booking(D: ClientData, $: Q, $$: QQ, send: (t: string) => void, now: Re
   $('#bookf')!.addEventListener('submit', (e) => {
     e.preventDefault();
     const d = days[+sel.value];
-    const staff = $<HTMLSelectElement>('#b-staff');
+    const staff = $<HTMLSelectElement | HTMLInputElement>('#b-staff, input[name=staff]:checked');
+    // El campo propio del oficio: la mascota, el tono de esmalte...
+    const extra = $$<HTMLInputElement>('[data-extra]').filter((x) => x.value).map((x) => `\n${x.dataset.extra}: ${x.value}`).join('');
     const jornada = $<HTMLInputElement>('input[name=jornada]:checked')?.value ?? 'mañana';
     send(
       `${D.msg.book ?? `Hola ${D.name}, quiero pedir una cita:`}\nServicio: ${svc.value}` +
         (staff && staff.value !== 'Cualquiera' ? `\nCon: ${staff.value}` : '') +
-        `\nDía: ${d ? d.label : 'el que tengan'}, en la ${jornada}`,
+        `\nDía: ${d ? d.label : 'el que tengan'}, en la ${jornada}${extra}`,
     );
   });
+}
+
+/** Panadería: la próxima horneada y el punto de "ahora" en la línea del día. */
+function oven(D: ClientData, $: Q, now: ReturnType<typeof bogotaNow>) {
+  const day = $('#day');
+  if (!day) return;
+  const { batches, from, to } = day.dataset;
+  $('#batch')!.textContent = nextBatch(batches!.split(','), D.hours, now);
+  const pos = (now.min - +from!) / (+to! - +from!);
+  const mark = $('#now')!;
+  mark.style.left = `${pos * 100}%`;
+  mark.hidden = pos < 0 || pos > 1;
+}
+
+/** Gimnasio: la barra se carga según los días al mes y sale el plan que menos cuesta. */
+function plans($: Q, $$: QQ) {
+  const calc = $('.calc');
+  if (!calc) return;
+  const list = JSON.parse(calc.dataset.plans!);
+  const input = $<HTMLInputElement>('#days', calc)!;
+  const render = () => {
+    const n = +input.value;
+    const p = bestPlan(n, list);
+    const days = n === 1 ? '1 día' : `${n} días`;
+    input.setAttribute('aria-valuetext', days);
+    $('#c-days')!.textContent = days;
+    $('#c-plan')!.textContent = p.name;
+    $('#c-price')!.textContent = n === 1 ? cop(p.price) : `${cop(p.price)}, cada día te queda en ${cop(p.perVisit)}`;
+    $('#c-ask')!.dataset.text = `Hola, voy a ir ${n === 1 ? days : `unos ${days}`} al mes. Quiero el plan ${p.name}.`;
+    $$('.pl', calc).forEach((r) => r.classList.toggle('off', +r.dataset.i! >= Math.ceil(n / 5)));
+  };
+  input.addEventListener('input', render);
+  render();
 }

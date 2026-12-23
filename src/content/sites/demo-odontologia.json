@@ -5,7 +5,7 @@
   "nicheLabel": "un consultorio odontológico",
   "schemaType": "Dentist",
   "name": "Consultorio Dental Sonría",
-  "what": "Consultorio odontológico",
+  "what": "Odontología",
   "lead": "Valoración, limpieza, resinas, blanqueamiento y ortodoncia.",
   "mark": "tooth",
   "headline": "Odontología sin miedo y con precios claros",
@@ -53,12 +53,14 @@
           {
             "name": "Limpieza (profilaxis)",
             "desc": "Detartraje y pulido.",
-            "price": 120000
+            "price": 120000,
+            "smile": "limpieza"
           },
           {
             "name": "Resina",
             "desc": "Por superficie.",
-            "priceText": "Desde $110.000"
+            "priceText": "Desde $110.000",
+            "smile": "resina"
           }
         ]
       },
@@ -68,7 +70,8 @@
           {
             "name": "Blanqueamiento en consultorio",
             "desc": "Una sesión, con valoración previa.",
-            "price": 450000
+            "price": 450000,
+            "smile": "blanco"
           },
           {
             "name": "Diseño de sonrisa",
@@ -82,7 +85,8 @@
           {
             "name": "Brackets convencionales",
             "desc": "Instalación. Controles mensuales aparte.",
-            "priceText": "Desde $1.200.000"
+            "priceText": "Desde $1.200.000",
+            "smile": "brackets"
           },
           {
             "name": "Control mensual",
@@ -193,15 +197,15 @@
     "book": "Hola, quiero agendar una cita en Consultorio Sonría:"
   },
   "theme": {
-    "p": "#0a5c8a",
-    "s": "#1784c1",
-    "a": "#c2412d",
-    "aDark": "#ff6f59",
-    "onA": "#ffffff",
+    "p": "#0b2a4f",
+    "s": "#0b2a4f",
+    "a": "#ff6b3d",
+    "onA": "#1c0a02",
+    "onP": "#ffffff",
     "bg": "#ffffff",
-    "soft": "#edf5fa",
-    "ink": "#0c2233",
-    "headFont": "Newsreader"
+    "soft": "#dff1fb",
+    "ink": "#0b2a4f",
+    "headFont": "Gabarito"
   },
   "about": "Consultorio de dos sillas en Laureles, con el mismo odontólogo desde 2011. Te explicamos el tratamiento antes de empezar, con el precio por escrito, y si no lo necesitas te lo decimos.",
   "aboutTitle": "El consultorio",
@@ -209,16 +213,28 @@
     "hero": "../../assets/photos/odontologia/hero.jpg",
     "people": "../../assets/photos/odontologia/people.jpg",
     "gallery": [
+      "../../assets/photos/odontologia/hero.jpg",
+      "../../assets/photos/odontologia/detail3.jpg",
       "../../assets/photos/odontologia/detail1.jpg",
       "../../assets/photos/odontologia/detail2.jpg"
     ],
     "alt": {
       "hero": "Consultorio con la unidad odontológica",
       "people": "Odontólogo explicando un tratamiento a una paciente",
-      "g0": "Odontólogo mostrando un modelo dental",
-      "g1": "Instrumental de revisión sobre la bandeja"
+      "g0": "Consultorio con la unidad odontológica",
+      "g1": "Persona sonriendo con un alineador transparente en la mano",
+      "g2": "Odontólogo mostrando un modelo dental",
+      "g3": "Instrumental de revisión sobre la bandeja"
     },
-    "pos": {}
+    "pos": {
+      "people": "70% 40%",
+      "g0": "48% 50%",
+      "g1": "60% 40%"
+    }
   },
-  "galleryTitle": "Fotos"
+  "galleryTitle": "Fotos",
+  "wordmark": {
+    "top": "Consultorio Dental",
+    "big": "Sonría"
+  }
 }

@@ -1,6 +1,8 @@
 # Photo credits
 
-All photos come from Unsplash and are used under the [Unsplash License](https://unsplash.com/license) (free for commercial use, attribution not required). Resized to at most 1600 px wide. The people and places shown have no relation to the fictional businesses in these demos.
+Photos come from Unsplash and Pexels, used under the [Unsplash License](https://unsplash.com/license) and the [Pexels License](https://www.pexels.com/license/) (both free for commercial use, attribution not required). Resized to at most 1600 px wide. The people and places shown have no relation to the fictional businesses in these demos.
+
+## Unsplash
 
 | File | Photographer | Source |
 |---|---|---|
@@ -36,3 +38,26 @@ All photos come from Unsplash and are used under the [Unsplash License](https://
 | gimnasio/people.jpg | [Jonathan Borba](https://unsplash.com/@jonathanborba) | https://unsplash.com/photos/woman-kneeling-beside-man-R0y_bEUjiOM |
 | gimnasio/detail1.jpg | [Ambitious Studio* \| Rick Barrett](https://unsplash.com/@weareambitious) | https://unsplash.com/photos/person-in-black-leather-shoes-standing-on-gray-asphalt-road-g_bglWB48JA |
 | gimnasio/detail2.jpg | [Kelly Sikkema](https://unsplash.com/@kellysikkema) | https://unsplash.com/photos/black-dumbbell-w45roKo6QYw |
+
+## Pexels
+
+| File | Source | Changes |
+|---|---|---|
+| veterinaria/gato.webp | https://www.pexels.com/photo/14355838/ | cut out |
+| veterinaria/perro.webp | https://www.pexels.com/photo/3487734/ | cut out |
+| veterinaria/detail3.jpg | https://www.pexels.com/photo/8055871/ |  |
+| barberia/navaja.webp | https://www.pexels.com/photo/995300/ | cut out |
+| barberia/detail3.jpg | https://www.pexels.com/photo/20405685/ |  |
+| barberia/detail4.jpg | https://www.pexels.com/photo/1319459/ |  |
+| almuerzos/plato.webp | https://www.pexels.com/photo/28992209/ | cut out |
+| almuerzos/detail3.jpg | https://www.pexels.com/photo/27556972/ |  |
+| taller/detail3.jpg | https://www.pexels.com/photo/6870299/ |  |
+| taller/detail4.jpg | https://www.pexels.com/photo/4895412/ |  |
+| unas/detail3.jpg | https://www.pexels.com/photo/791157/ |  |
+| unas/detail4.jpg | https://www.pexels.com/photo/6446797/ |  |
+| odontologia/detail3.jpg | https://www.pexels.com/photo/11887613/ |  |
+| panaderia/bandeja.webp | https://www.pexels.com/photo/34275502/ | breads cut out and laid out again |
+| panaderia/detail3.jpg | https://www.pexels.com/photo/30410456/ |  |
+| panaderia/detail4.jpg | https://www.pexels.com/photo/6287298/ |  |
+| gimnasio/detail3.jpg | https://www.pexels.com/photo/31616796/ |  |
+| gimnasio/detail4.jpg | https://www.pexels.com/photo/32610334/ |  |

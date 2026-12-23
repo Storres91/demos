@@ -1,0 +1,111 @@
+---
+// Odontología: la página sonríe. El borde de abajo del inicio es una boca con dientes.
+// Pieza propia: se toca un tratamiento y se ve en los dientes, con su precio.
+import type { Site } from '../lib/site';
+import { wordmarkOf } from '../lib/site';
+import { cop } from '../lib/format';
+import Photo from '../components/Photo.astro';
+import HeroCta from '../components/HeroCta.astro';
+import Catalog from '../components/Catalog.astro';
+import BookingForm from '../components/BookingForm.astro';
+import Gallery from '../components/Gallery.astro';
+import Reviews from '../components/Reviews.astro';
+import HoursLocation from '../components/HoursLocation.astro';
+import Faq from '../components/Faq.astro';
+import Footer from '../components/Footer.astro';
+interface Props { site: Site; demo: boolean }
+const { site, demo } = Astro.props;
+const wm = wordmarkOf(site);
+const ph = site.photos;
+const LABEL = { limpieza: 'Limpieza', resina: 'Resina', blanco: 'Blanqueamiento', brackets: 'Brackets' } as const;
+const treats = site.catalog.categories.flatMap((g) => g.items).filter((i) => i.smile);
+
+// La encía es una parábola de 1200 de ancho con las comisuras arriba; cada diente cuelga de ella y gira con su pendiente.
+const gum = (x: number) => 158 - 132 * ((x - 600) / 600) ** 2;
+const slope = (x: number) => (Math.atan((-264 * (x - 600)) / 600 ** 2) * 180) / Math.PI;
+const HALF = [[116, 152], [94, 134], [98, 146], [90, 122], [88, 112], [92, 104]];
+const f = (n: number) => +n.toFixed(1);
+const tooth = (w: number, h: number, canine: boolean) => {
+  const l = -w / 2;
+  const p = (a: number, b: number) => `${f(l + w * a)} ${f(h * b)}`;
+  const top = `${p(1.04, 0.35)} ${p(0.91, 0)}Q${p(0.5, -0.2)} ${p(0.09, 0)}Z`;
+  const side = `M${p(0.09, 0)}C${p(-0.04, 0.35)} `;
+  return canine
+    ? `${side}${p(-0.01, 0.6)} ${p(0.05, 0.76)}C${p(0.12, 0.92)} ${p(0.36, 1.05)} ${p(0.5, 1.05)}C${p(0.64, 1.05)} ${p(0.88, 0.92)} ${p(0.95, 0.76)}C${p(1.01, 0.6)} ${top}`
+    : `${side}${p(0, 0.66)} ${p(0.03, 0.83)}C${p(0.07, 0.97)} ${p(0.14, 1)} ${p(0.27, 1)}L${p(0.73, 1)}C${p(0.86, 1)} ${p(0.93, 0.97)} ${p(0.97, 0.83)}C${p(1, 0.66)} ${top}`;
+};
+let edge = 2.5;
+const teeth = HALF.flatMap(([w, h], i) => {
+  const at = edge + w / 2;
+  edge += w + 5;
+  return [-1, 1].map((side) => {
+    const x = 600 + side * at;
+    return { d: tooth(w, h, i === 2), side: side < 0 ? 'l' : 'r', i, w, h, x: f(x), y: f(gum(x)), r: f(slope(x) * 0.6) };
+  });
+});
+const curve = (dy: number) => `M-60 ${f(gum(-60) + dy)}Q600 ${f(316 - gum(-60) + dy)} 1260 ${f(gum(-60) + dy)}`;
+const STAR = 'M0-26C3-7 7-3 26 0C7 3 3 7 0 26C-3 7-7 3-26 0C-7-3-3-7 0-26Z';
+---
+<header class="hero" id="inicio">
+  <div class="hero-text">
+    <p class="wm" aria-hidden="true">{wm.top && <span>{wm.top}</span>}<b>{wm.big}</b></p>
+    <h1><span class="sr-only">{site.name}: </span>{site.what} en {site.barrio}</h1>
+    {site.lead && <p class="lead">{site.lead}</p>}
+    <HeroCta site={site} />
+  </div>
+  <div class="mouth">
+    <svg class="smile" viewBox="0 0 1200 352" aria-hidden="true">
+      <path class="in" d={`${curve(-10)}V353H-60Z`} />
+      <path class="gum" d={curve(-8)} />
+      {teeth.map((t) => (
+        <g class={`t ${t.side}`} transform={`translate(${t.x} ${t.y}) rotate(${t.r})`}>
+          <path d={t.d} />
+          <path class="sh" d={`M${f(t.w * 0.33)} ${f(t.h * 0.12)}Q${f(t.w * 0.42)} ${f(t.h * 0.5)} ${f(t.w * 0.36)} ${f(t.h * 0.84)}`} />
+          {t.i === 0 && t.side === 'r' && <path class="fx fx-resina patch" d={`M${f(t.w * 0.03)} ${f(t.h)}Q${f(t.w * 0.02)} ${f(t.h * 0.58)} ${f(t.w * 0.475)} ${f(t.h * 0.56)}L${f(t.w * 0.47)} ${f(t.h * 0.83)}C${f(t.w * 0.43)} ${f(t.h * 0.97)} ${f(t.w * 0.36)} ${f(t.h)} ${f(t.w * 0.23)} ${f(t.h)}Z`} />}
+        </g>
+      ))}
+      <g class="fx fx-limpieza">{[[452, 282, 1], [668, 226, 1.25], [560, 176, 0.7], [806, 250, 0.8], [352, 190, 0.8], [946, 200, 0.7], [250, 182, 0.6]].map(([x, y, s]) => <path class="star" transform={`translate(${x} ${y}) scale(${s})`} d={STAR} />)}</g>
+      <g class="fx fx-blanco">
+        <path class="split" d="M600 120V346" />
+        <text x="566" y="344" text-anchor="end">Antes</text><text x="634" y="344">Después</text>
+      </g>
+      <g class="fx fx-brackets">
+        <path class="wire" d={curve(68)} />
+        {teeth.map((t) => <g transform={`translate(${t.x} ${f(gum(t.x) + 76)}) rotate(${t.r})`}><rect class="br" x="-17" y="-17" width="34" height="34" rx="6" /><path class="lig" d="M-9-10V10M9-10V10" /></g>)}
+        <path class="wire thin" d={curve(68)} />
+      </g>
+    </svg>
+    {treats.length > 1 && (
+      <div class="treat">
+        <fieldset class="tabs">
+          <legend>Toca un tratamiento y míralo en los dientes</legend>
+          {treats.map((t, i) => <label><input type="radio" name="smile" value={t.smile} checked={i === 0} /><span>{LABEL[t.smile!]}</span></label>)}
+        </fieldset>
+        <div class="says" aria-live="polite">
+          {treats.map((t) => (
+            <p class={`say say-${t.smile}`}><span>{t.desc} <b>{t.price ? cop(t.price) : t.priceText}</b></span> <a href="#reservar" data-pick={t.name}>Agendar</a></p>
+          ))}
+        </div>
+      </div>
+    )}
+  </div>
+</header>
+<main>
+  <div class="wrap svc-grid">
+    <Catalog site={site} />
+    {site.booking?.enabled && <BookingForm site={site} />}
+  </div>
+  <section class="about" aria-labelledby="h-about"><div class="wrap">
+    {ph?.people && <Photo src={ph.people} alt={ph.alt.people} sizes="(min-width: 900px) 580px, calc(100vw - 40px)" widths={[400, 640, 900, 1200]} pos={ph.pos.people} class="about-img" />}
+    <div class="about-text">
+      <h2 id="h-about">{site.aboutTitle ?? 'Quiénes somos'}</h2>
+      <p>{site.about}</p>
+      <ul class="diff">{site.highlights.map((h) => <li><b>{h.t}</b><span>{h.d}</span></li>)}</ul>
+    </div>
+  </div></section>
+  <Gallery site={site} />
+  <Reviews site={site} demo={demo} />
+  <HoursLocation site={site} />
+  <Faq site={site} />
+</main>
+<Footer site={site}><p class="fn">{wm.big}</p></Footer>

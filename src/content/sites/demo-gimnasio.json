@@ -151,33 +151,60 @@
     "book": "Hola Fuerza 80, quiero agendar:"
   },
   "theme": {
-    "p": "#111111",
-    "s": "#262626",
-    "a": "#c6ff00",
-    "onA": "#111111",
+    "p": "#1a1b1e",
+    "s": "#1a1b1e",
+    "a": "#e0222b",
+    "onA": "#ffffff",
+    "onP": "#ffffff",
     "bg": "#ffffff",
-    "soft": "#f0f0f0",
-    "ink": "#111111",
-    "headFont": "Anton"
+    "soft": "#ececee",
+    "ink": "#1a1b1e",
+    "headFont": "Dela Gothic One"
   },
-  "about": "Somos un gimnasio de barrio, no una cadena. Abrimos en 2018 en el segundo piso de la panadería, y los entrenadores son los mismos desde entonces. Aquí te saludan por el nombre y te corrigen la postura.",
+  "about": "Somos un gimnasio de barrio, no una cadena. Abrimos en 2018 en el segundo piso, encima de la droguería, y los entrenadores son los mismos desde entonces. Aquí te saludan por el nombre y te corrigen la postura.",
   "aboutTitle": "El gimnasio",
   "photos": {
     "hero": "../../assets/photos/gimnasio/hero.jpg",
     "people": "../../assets/photos/gimnasio/people.jpg",
     "gallery": [
+      "../../assets/photos/gimnasio/detail3.jpg",
       "../../assets/photos/gimnasio/detail1.jpg",
-      "../../assets/photos/gimnasio/detail2.jpg"
+      "../../assets/photos/gimnasio/hero.jpg",
+      "../../assets/photos/gimnasio/detail4.jpg"
     ],
     "alt": {
       "hero": "Sala de máquinas del gimnasio",
       "people": "Entrenadora corrigiendo la postura de un alumno haciendo flexiones",
-      "g0": "Pesas rusas en el piso de entrenamiento",
-      "g1": "Mano sosteniendo una mancuerna"
+      "g0": "Barra cargada con un disco rojo de 20 kilos",
+      "g1": "Pesas rusas en el piso de entrenamiento",
+      "g2": "Sala de máquinas del gimnasio",
+      "g3": "Discos de colores apilados"
     },
     "pos": {
-      "g0": "65% 50%"
+      "g1": "60% 50%",
+      "people": "45% 50%"
     }
   },
-  "galleryTitle": "Fotos"
+  "galleryTitle": "Fotos",
+  "wordmark": {
+    "top": "Gimnasio",
+    "big": "Fuerza",
+    "foot": "80"
+  },
+  "plans": {
+    "day": {
+      "name": "Día",
+      "price": 10000
+    },
+    "pack": {
+      "name": "Tiquetera 12 entradas",
+      "price": 70000,
+      "entries": 12
+    },
+    "month": {
+      "name": "Mensualidad",
+      "price": 90000
+    },
+    "tip": "Con el trimestre te queda en $80.000 al mes."
+  }
 }

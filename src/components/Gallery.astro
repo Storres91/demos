@@ -14,5 +14,5 @@ const photos = (site.photos?.gallery ?? []).map((src, i) => ({
   </div>
 )}
 <style is:global>
-  .gallery { --ps-tint: var(--soft); --ps-accent: var(--p); --ps-ink: var(--ink); --ps-muted: var(--mute); --ps-radius: var(--r); }
+  .gallery { --ps-tint: var(--soft); --ps-accent: var(--ps-line, var(--p)); --ps-ink: var(--ink); --ps-muted: var(--mute); --ps-radius: var(--r); }
 </style>

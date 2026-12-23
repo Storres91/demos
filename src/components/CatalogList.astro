@@ -33,7 +33,7 @@ const price = (it: { price?: number; priceText?: string }) =>
             </>
           );
           return (
-            <li class:list={['it', { cart: cat.mode === 'cart' }]}>
+            <li class:list={['it', { cart: cat.mode === 'cart' }]} data-for={it.for?.join(' ')}>
               {cat.mode === 'cart' ? (
                 <>
                   <div class="row">{line}</div>

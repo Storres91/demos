@@ -1,0 +1,75 @@
+body{--r:0px;--btn-r:4px;--field-r:4px;--gold:#e0ae52;--blue:#24407c;--bar:var(--s)}
+h1,h2,.btn,.fn{letter-spacing:.015em}
+.btn{font-size:18px;padding-inline:18px}
+/* Poste de barbero */
+.pole{position:relative;height:18px;background:repeating-linear-gradient(115deg,var(--a) 0 20px,var(--on-p) 20px 40px,var(--blue) 40px 60px,var(--on-p) 60px 80px);border-block:3px solid var(--gold)}
+/* Inicio: el vidrio y el local */
+.hero{background:var(--p);color:var(--on-p);display:grid}
+.hero-text{padding:14px 20px 24px;text-align:center;display:grid;justify-items:center}
+.glass{width:95%;max-width:700px;overflow:visible}
+.glass text{font-family:var(--hf);letter-spacing:.02em}
+.sh{fill:var(--a);stroke:var(--a);stroke-width:3;transform:translate(4px,6px)}
+.ln{fill:none;stroke:var(--s);stroke-width:9;stroke-linejoin:round}
+.au{fill:var(--gold);stroke:#f8dfa4;stroke-width:1}
+.rule{stroke:var(--gold);stroke-width:3;fill:none}
+.blade{fill:var(--on-p)}.handle{fill:var(--gold)}.pin{fill:var(--s)}
+.hero h1{font-size:31px;margin:12px 0 8px}
+.lead{font-size:17px;margin-bottom:16px}
+.hero figure img{width:100%;aspect-ratio:16/11;object-fit:cover}
+@media(min-width:900px){
+  .hero{grid-template-columns:minmax(0,46fr) 46px minmax(0,54fr);min-height:min(780px,calc(100svh - 34px))}
+  .hero-text{align-content:center;padding:40px 2.4vw}
+  .hero h1{font-size:clamp(40px,3.9vw,58px);margin-top:26px}
+  .lead{font-size:20px;margin-bottom:26px}
+  .hero .pole{height:auto;border-block:0;border-inline:4px solid var(--gold);background:repeating-linear-gradient(155deg,var(--a) 0 34px,var(--on-p) 34px 68px,var(--blue) 68px 102px,var(--on-p) 102px 136px)}
+  .hero figure,.hero picture,.hero figure img{height:100%}
+  .hero figure img{aspect-ratio:auto;position:absolute;inset:0}
+  .hero figure{position:relative}
+}
+/* Precios: letrero de letras sueltas sobre ranuras */
+.cat{background:var(--s) repeating-linear-gradient(#0000 0 11px,#ffffff0b 11px 13px);color:var(--on-p);padding:26px 20px 20px;border:10px solid #6d3c1c;outline:3px solid var(--gold);outline-offset:-13px;margin-inline:-8px}
+.cat h2{color:var(--gold);text-align:center;margin-bottom:8px}
+.cat .cats{justify-content:center}
+.cat .cats button{color:#f4e9d2c9}
+.cat .cats button[aria-pressed=true]{color:var(--on-p);border-color:var(--a)}
+.cat h3{font-size:19px;color:var(--gold);letter-spacing:.03em}
+.cat .it{border:0}
+.cat .nm,.cat .pr{font-family:var(--hf);font-weight:400;font-size:22px;line-height:1.15;letter-spacing:.03em}
+.cat .pr{color:var(--gold)}
+.cat .dt{border-bottom:3px dotted #f4e9d255;transform:translateY(-5px)}
+.cat .nm em{opacity:1;color:var(--gold)}
+.cat :is(.note,.list-hint){color:#f4e9d2c9}
+.cat :focus-visible{outline-color:var(--gold)}
+@media(min-width:900px){.cat{padding:44px 48px 34px;margin:0}.cat .nm,.cat .pr{font-size:27px}}
+/* Turno */
+.card{background:#fffaf0;position:relative;padding-top:42px;border:2px solid var(--ink)}
+.card::before{content:"";position:absolute;left:0;right:0;top:0;height:16px;background:repeating-linear-gradient(115deg,var(--a) 0 16px,#fff 16px 32px,var(--blue) 32px 48px,#fff 48px 64px)}
+.staff{grid-auto-flow:row;grid-template-columns:1fr 1fr}
+/* La barbería: foto en marco de espejo y la navaja encima */
+.about .wrap{display:grid;gap:34px}
+.about p{margin:0 0 20px}
+.diff li{display:grid;gap:2px;border-color:var(--ink)}
+.diff b{font-family:var(--hf);font-weight:400;font-size:22px}
+.mirror{position:relative;padding:0 0 64px}
+.mirror-img{width:100%;aspect-ratio:4/5;object-fit:cover;border:12px solid #6d3c1c;border-radius:50% 50% 0 0/36% 36% 0 0;outline:3px solid var(--gold);outline-offset:-15px}
+.mirror .kit{position:absolute;left:-4%;bottom:0;width:50%}
+@media(min-width:900px){.about .wrap{grid-template-columns:1fr 480px;gap:140px;align-items:center}.mirror .kit{left:-120px;width:320px;bottom:10px}.about p{font-size:19px}.mirror{padding-bottom:30px}}
+.dark{background:var(--p);color:var(--on-p);--ps-line:var(--gold)}
+.dark .wrap{padding-block:52px}
+.dark .gallery{--ps-muted:#f4e9d2c9;--ps-ink:var(--on-p)}
+@media(min-width:900px){.dark .wrap{padding-block:88px}}
+.reviews .wrap{text-align:center}
+.reviews .sub{margin-inline:auto}
+.reviews .ract{justify-content:center}
+.reviews .rnote{margin-inline:auto}
+.loc{padding-top:0!important}
+.loc-in{background:var(--p);color:var(--on-p);--rule:#f4e9d240;padding:36px 26px;width:calc(100% - 24px);outline:3px double var(--gold);outline-offset:-14px}
+.loc h2{color:var(--gold)}
+.loc .note{color:#f4e9d2c9}
+.loc .btn-line:hover{background:var(--gold);color:var(--s);border-color:var(--gold)}
+@media(min-width:900px){.loc-in{padding:64px 72px}.btn{font-size:21px}}
+.faq{padding-top:0!important}
+.faq-in{max-width:860px}
+.hours tr.today td{color:var(--gold)}
+.foot{text-align:center}
+.foot .fn{font-size:44px;color:var(--gold)}

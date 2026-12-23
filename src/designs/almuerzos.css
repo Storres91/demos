@@ -1,0 +1,73 @@
+body{--r:12px;--btn-r:14px;--check:44px}
+h1,h2,h3,.btn,.fn,.wm{letter-spacing:.012em;word-spacing:.09em}
+h2{font-size:clamp(40px,5.4vw,66px);color:var(--p);line-height:.98}
+.btn{font-size:23px}
+/* Mantel de cuadros */
+.cloth{background-color:#fff;background-image:linear-gradient(90deg,#d22b2399 50%,#0000 50%),linear-gradient(#d22b2399 50%,#0000 50%);background-size:calc(var(--check)*2) calc(var(--check)*2)}
+.hero{overflow:hidden}
+.hero-in{padding:14px 14px 0;display:grid}
+/* Aviso pintado */
+.sign{background:var(--p);color:var(--on-p);padding:18px 18px 20px;border-radius:16px;box-shadow:inset 0 0 0 4px var(--p),inset 0 0 0 7px var(--a);position:relative;z-index:1}
+.wm{font-family:var(--hf);font-size:min(13.6vw,58px);line-height:.94;margin:0 0 4px;color:var(--a);text-shadow:3px 3px 0 var(--s)}
+.hero h1{font-size:29px;margin-bottom:8px}
+.lead{font-size:17px;margin-bottom:14px}
+.hero-meta{margin-top:12px}
+.hero picture{width:112%;margin:-22px 0 -20% 4%}
+.plate{width:100%;filter:drop-shadow(0 22px 18px #3a0a0688)}
+@media(min-width:900px){
+  body{--check:60px}
+  .hero-in{max-width:1320px;margin:0 auto;padding:0 40px;grid-template-columns:minmax(0,600px) 1fr;align-items:center;min-height:min(780px,calc(100svh - 34px))}
+  .sign{padding:48px 48px 44px;border-radius:24px;box-shadow:inset 0 0 0 8px var(--p),inset 0 0 0 13px var(--a),0 18px 30px #3a0a0655}
+  .wm{font-size:98px;text-shadow:5px 5px 0 var(--s)}
+  .hero h1{font-size:44px;margin:10px 0 12px}
+  .lead{font-size:20px;margin-bottom:24px}
+  .hero picture{width:min(58vw,840px);margin:0 0 0 -70px;justify-self:start}
+}
+/* Menú */
+.cat .cats{border-bottom:3px solid var(--p)}
+.cat .cats{gap:4px 16px}
+.groups h3{font-size:27px;color:var(--p)}
+.it{border-bottom:2px dotted color-mix(in srgb,var(--ink) 32%,transparent)}
+.it .nm{font-size:19px;font-weight:700}
+.it .nm em{background:var(--a);padding:2px 8px;border-radius:4px;opacity:1}
+.it .pr{font-weight:800;font-size:19px;color:var(--p)}
+.svc-grid .it .ds{opacity:.8}
+@media(min-width:900px){.svc-grid .it .ds{display:block}}
+.qty{background:var(--soft)}
+.qty .plus{background:var(--p);color:#fff}
+/* Comanda */
+.ticket{background:var(--soft);padding:40px 28px 28px;font-size:17px;filter:drop-shadow(0 12px 16px #3a0a0640);
+  --h:radial-gradient(circle at 50% 0,#0000 7px,#000 7.5px);-webkit-mask:var(--h) 50% 0/24px 100% repeat-x;mask:var(--h) 50% 0/24px 100% repeat-x}
+.ticket-name{margin:0;font-weight:600}
+.ticket h2{margin-bottom:10px}
+.ticket ul{min-height:168px;background:repeating-linear-gradient(#0000 0 41px,#cf2a2055 41px 42px)}
+.ticket li{height:42px;align-items:end;padding-bottom:5px}
+.ticket-empty{margin:0;height:0;line-height:42px;font-size:16px;color:#6b4a22}
+.ticket .tot{font-family:var(--hf);font-size:34px;font-weight:400;color:var(--p);margin:18px 0 14px}
+.ticket .btn-wa{max-width:none}
+.ticket .btn:disabled{opacity:.45;cursor:default}
+/* La cocina: foto de noche a todo lo ancho */
+.about{background:#120805;color:#fff;padding:0!important}
+.about-img{width:100%;height:270px;object-fit:cover}
+.about h2{color:var(--a)}
+.about .wrap{padding-block:30px 52px}
+.about p{margin:0 0 20px}
+.diff li{border-color:#ffffff40}
+@media(min-width:900px){
+  .about{position:relative;min-height:640px;display:grid;align-items:center}
+  .about-img{position:absolute;inset:0;height:100%}
+  .about .wrap{width:100%;position:relative;padding-block:80px}
+  .about-text{width:440px;margin-left:auto;background:#120805;padding:36px;border-radius:16px}
+}
+.reviews{padding-top:0!important}
+.loc{background:var(--soft)}
+#horario{background:var(--p);color:var(--on-p);border-radius:16px;padding:24px 18px 20px;box-shadow:inset 0 0 0 4px var(--p),inset 0 0 0 7px var(--a);--rule:#ffffff55}
+#horario h2{color:var(--a)}
+.hours tr.today td{border-block:3px solid var(--a)}
+#horario .note{color:#fff}
+@media(max-width:899px){#horario table{font-size:16px}}
+@media(min-width:900px){#horario{padding:44px 48px 36px}}
+.faq-in{display:grid}
+@media(min-width:900px){.faq-in{grid-template-columns:1fr 1.7fr;gap:80px}}
+.hem{height:66px;--check:22px}
+.foot .fn{font-size:52px;color:var(--a)}

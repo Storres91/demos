@@ -1,0 +1,97 @@
+---
+// Gimnasio: piso de caucho con pintas y el 80 armado con discos.
+// Pieza propia: la barra que se carga según los días que uno viene y dice qué plan cuesta menos.
+import type { Site } from '../lib/site';
+import { wordmarkOf } from '../lib/site';
+import { cop } from '../lib/format';
+import { bestPlan } from '../lib/trade';
+import Photo from '../components/Photo.astro';
+import HeroCta from '../components/HeroCta.astro';
+import Catalog from '../components/Catalog.astro';
+import BookingForm from '../components/BookingForm.astro';
+import Gallery from '../components/Gallery.astro';
+import Reviews from '../components/Reviews.astro';
+import HoursLocation from '../components/HoursLocation.astro';
+import Faq from '../components/Faq.astro';
+import Footer from '../components/Footer.astro';
+import WaIcon from '../components/WaIcon.astro';
+interface Props { site: Site; demo: boolean }
+const { site, demo } = Astro.props;
+const wm = wordmarkOf(site);
+const ph = site.photos;
+const DAYS = 12;
+const pick = site.plans && bestPlan(DAYS, site.plans);
+// Discos de lado para la barra, de adentro hacia afuera: alto y color de cada peso.
+const PLATES = [['r', 150], ['b', 150], ['y', 134], ['g', 116], ['w', 92], ['g', 72]] as const;
+// Discos de frente: el 8 son dos y el 0 es uno visto de lado.
+const DISCS = [
+  { id: 'd1', cx: 196, cy: 176, rx: 164, ry: 164, c: 'y', kg: '15 KG' },
+  { id: 'd2', cx: 196, cy: 470, rx: 184, ry: 184, c: 'b', kg: '20 KG' },
+  { id: 'd3', cx: 604, cy: 333, rx: 196, ry: 321, c: 'r', kg: '25 KG' },
+];
+---
+<header class="hero" id="inicio"><div class="hero-in">
+  <p class="wm" aria-hidden="true">{wm.big}</p>
+  <svg class="eighty" viewBox="0 0 850 664" aria-hidden="true">
+    {DISCS.map((d) => {
+      const e = (k: number) => ({ cx: d.cx, cy: d.cy, rx: d.rx * k, ry: d.ry * k });
+      const arc = (k: number, up: boolean) => `M${d.cx - d.rx * k} ${d.cy}A${d.rx * k} ${d.ry * k} 0 0 ${up ? 1 : 0} ${d.cx + d.rx * k} ${d.cy}`;
+      return (
+        <g class={d.c}>
+          <ellipse class="rim" {...e(1)} cx={d.cx + (d.c === 'r' ? 40 : 14)} cy={d.cy + (d.c === 'r' ? 0 : 6)} />
+          <ellipse class="face" {...e(1)} />
+          <ellipse class="line" {...e(0.93)} />
+          <path id={`${d.id}a`} fill="none" d={arc(0.72, true)} /><path id={`${d.id}b`} fill="none" d={arc(0.86, false)} />
+          <text font-size={d.rx * 0.17} text-anchor="middle"><textPath href={`#${d.id}a`} startOffset="50%">FUERZA 80</textPath></text>
+          <text font-size={d.rx * 0.17} text-anchor="middle"><textPath href={`#${d.id}b`} startOffset="50%">{d.kg}</textPath></text>
+          <ellipse class="line" {...e(0.6)} />
+          <ellipse class="steel" {...e(0.43)} />
+          <ellipse class="hole" {...e(0.35)} />
+        </g>
+      );
+    })}
+  </svg>
+  <div class="hero-text">
+    <h1><span class="sr-only">{site.name}: </span>{site.what} en {site.barrio}</h1>
+    {site.lead && <p class="lead">{site.lead}</p>}
+    <HeroCta site={site} />
+  </div>
+</div></header>
+<main>
+  <div class="wrap svc-grid">
+    <Catalog site={site}>
+      {site.plans && pick && (
+        <section class="calc" aria-labelledby="h-calc" data-plans={JSON.stringify(site.plans)}>
+          <h3 id="h-calc">¿Cuántos días al mes vas a venir?</h3>
+          <svg class="barbell" viewBox="0 0 700 170" aria-hidden="true">
+            <path class="bar-in" d="M0 85H700" /><path class="bar-mid" d="M206 85H494" />
+            {[1, -1].map((s) => (
+              <g transform={s === 1 ? 'translate(494 85)' : 'translate(206 85) scale(-1 1)'}>
+                <rect class="collar" x="0" y="-21" width="13" height="42" rx="3" />
+                {PLATES.map(([c, h], i) => <rect class={`pl ${c}`} data-i={i} x={16 + i * 29} y={-h / 2} width="26" height={h} rx="6" />)}
+              </g>
+            ))}
+          </svg>
+          <label class="range"><span class="sr-only">Días al mes</span><input id="days" type="range" min="1" max="30" value={DAYS} /></label>
+          <p class="best" aria-live="polite"><span><b id="c-days">{DAYS} días</b> al mes: te sale mejor</span><strong id="c-plan">{pick.name}</strong><span id="c-price">{cop(pick.price)}, cada día te queda en {cop(pick.perVisit)}</span></p>
+          <a class="wa ask" id="c-ask" href="#" data-text={`Hola, voy a ir unos ${DAYS} días al mes. Quiero el plan ${pick.name}.`}><WaIcon />Quiero este plan</a>
+          {site.plans.tip && <p class="note">{site.plans.tip}</p>}
+        </section>
+      )}
+    </Catalog>
+    {site.booking?.enabled && <BookingForm site={site} />}
+  </div>
+  <section class="about" aria-labelledby="h-about">
+    {ph?.people && <Photo src={ph.people} alt={ph.alt.people} sizes="100vw" widths={[480, 800, 1200, 1600]} pos={ph.pos.people} class="about-img" />}
+    <div class="wrap">
+      <h2 id="h-about">{site.aboutTitle ?? 'Quiénes somos'}</h2>
+      <p>{site.about}</p>
+      <ul class="diff">{site.highlights.map((h) => <li><b>{h.t}</b><span>{h.d}</span></li>)}</ul>
+    </div>
+  </section>
+  <Gallery site={site} />
+  <Reviews site={site} demo={demo} />
+  <HoursLocation site={site} />
+  <Faq site={site} />
+</main>
+<Footer site={site}><p class="fn">{wm.big} {wm.foot}</p></Footer>

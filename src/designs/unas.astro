@@ -1,0 +1,121 @@
+---
+// Uñas: un juego de press-on gigante pintado con el color que escoja la clienta.
+// Pieza propia: la carta de colores. El tono pinta las uñas y la página, y sale en el mensaje de la cita.
+import type { Site } from '../lib/site';
+import { wordmarkOf } from '../lib/site';
+import Photo from '../components/Photo.astro';
+import HeroCta from '../components/HeroCta.astro';
+import Catalog from '../components/Catalog.astro';
+import BookingForm from '../components/BookingForm.astro';
+import Gallery from '../components/Gallery.astro';
+import Reviews from '../components/Reviews.astro';
+import HoursLocation from '../components/HoursLocation.astro';
+import Faq from '../components/Faq.astro';
+import Footer from '../components/Footer.astro';
+interface Props { site: Site; demo: boolean }
+const { site, demo } = Astro.props;
+const wm = wordmarkOf(site);
+const ph = site.photos;
+const tones = site.tones ?? [];
+// Una uña almendrada en una caja de 100x176. Las cinco del juego cambian de tamaño, giro y diseño.
+const NAIL = 'M8 122C8 62 27 4 50 4s42 58 42 118c0 33-17 50-42 50S8 155 8 122Z';
+const SET = [
+  { x: 6, y: 168, s: 1.42, r: -13, art: 'liso' },
+  { x: 148, y: 62, s: 1.36, r: -6, art: 'francesa' },
+  { x: 284, y: 22, s: 1.46, r: 0, art: 'flores' },
+  { x: 430, y: 66, s: 1.36, r: 6, art: 'ondas' },
+  { x: 566, y: 170, s: 1.12, r: 13, art: 'luna' },
+];
+const petals = [0, 72, 144, 216, 288];
+const FLOWERS = [[60, 46, 0.9], [67, 92, 1.15], [44, 134, 1]];
+---
+<header class="hero" id="inicio"><div class="hero-in">
+  <div class="hero-text">
+    <p class="wm" aria-hidden="true">{wm.top && <span>{wm.top}</span>}<b>{wm.big}</b></p>
+    <h1><span class="sr-only">{site.name}: </span>{site.what} en {site.barrio}</h1>
+    {site.lead && <p class="lead">{site.lead}</p>}
+    <HeroCta site={site} />
+  </div>
+  <div class="set">
+    <svg viewBox="0 0 700 440" aria-hidden="true">
+      <defs>
+        <path id="nail" d={NAIL} />
+        <clipPath id="nc"><use href="#nail" /></clipPath>
+        <g id="flor">
+          {petals.map((d) => <ellipse cx="0" cy="-7.600" rx="5.400" ry="7.400" transform={`rotate(${d})`} />)}
+          <circle r="4" class="dark" />
+        </g>
+      </defs>
+      {SET.map((n) => (
+        <g transform={`translate(${n.x} ${n.y}) rotate(${n.r} ${50 * n.s} ${88 * n.s}) scale(${n.s})`}>
+          <use href="#nail" class="drop" x="5" y="8" />
+          <use href="#nail" class={n.art === 'francesa' ? 'pale' : 'paint'} />
+          <g clip-path="url(#nc)">
+            {n.art === 'francesa' && <path class="paint" d="M0-4h100v66Q50 104 0 62z" />}
+            {n.art === 'flores' && <g class="white">{FLOWERS.map(([x, y, s]) => <use href="#flor" transform={`translate(${x} ${y}) scale(${s})`} />)}</g>}
+            {n.art === 'ondas' && <path class="wave" d="M-6 58c26-22 44 22 66 2s34-16 50-8M-6 96c26-22 44 22 66 2s34-16 50-8M-6 134c26-22 44 22 66 2s34-16 50-8" />}
+            {n.art === 'luna' && <circle class="pale" cx="50" cy="178" r="42" />}
+            <path class="side" d="M76 0c22 50 24 120-2 180h40V0z" />
+          </g>
+          <path class="gloss" d="M24 112c0-34 7-62 17-80" />
+          <path class="gloss" d="M24.500 128v3" />
+        </g>
+      ))}
+    </svg>
+    {tones.length > 0 && (
+      <fieldset class="tones">
+        <legend>Escoge tu color: <b id="tone-name">{tones[0].name}</b></legend>
+        <div>
+          {tones.map((t, i) => (
+            <label style={`--t:${t.hex}`} title={t.name}>
+              <input type="radio" name="tono" value={t.name} data-hex={t.hex} aria-label={t.name} checked={i === 0} />
+              <svg viewBox="0 0 100 176" aria-hidden="true"><use href="#nail" /></svg>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+    )}
+  </div>
+</div></header>
+<main>
+  <div class="wrap svc-grid">
+    <Catalog site={site} />
+    {site.booking?.enabled && (
+      <BookingForm site={site}>
+        <input type="hidden" data-extra="Color" id="b-tone" />
+        <p class="chosen" id="chosen" hidden><svg viewBox="0 0 100 176" aria-hidden="true"><use href="#nail" /></svg><span>Color: <b></b></span><a href="#inicio">Cambiar</a></p>
+      </BookingForm>
+    )}
+  </div>
+  <section class="about" aria-labelledby="h-about">
+    {ph?.cutout && <Photo src={ph.cutout} alt={ph.alt.cutout} sizes="100vw" widths={[480, 800, 1200, 1600]} class="shelf" />}
+    <div class="wrap">
+      <div class="about-text">
+        <h2 id="h-about">{site.aboutTitle ?? 'Quiénes somos'}</h2>
+        <p>{site.about}</p>
+      </div>
+      <ul class="diff">{site.highlights.map((h) => <li><b>{h.t}</b><span>{h.d}</span></li>)}</ul>
+    </div>
+  </section>
+  <Gallery site={site} />
+  <Reviews site={site} demo={demo} />
+  <HoursLocation site={site} />
+  <Faq site={site} />
+</main>
+<Footer site={site}><p class="fn">{wm.big}</p></Footer>
+
+<script>
+  const name = document.querySelector('#tone-name');
+  const field = document.querySelector<HTMLInputElement>('#b-tone');
+  const chosen = document.querySelector<HTMLElement>('#chosen');
+  document.querySelectorAll<HTMLInputElement>('input[name=tono]').forEach((r) =>
+    r.addEventListener('change', () => {
+      document.body.style.setProperty('--polish', r.dataset.hex!);
+      name!.textContent = r.value;
+      if (!field || !chosen) return;
+      field.value = r.value;
+      chosen.querySelector('b')!.textContent = r.value;
+      chosen.hidden = false;
+    }),
+  );
+</script>

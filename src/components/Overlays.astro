@@ -13,7 +13,7 @@ const { site } = Astro.props;
 {site.catalog.mode === 'cart' && (
   <div class="cartbar" id="cartbar" role="region" aria-label="Tu pedido">
     <div><b id="cart-n">0 productos</b><small id="cart-t">$0</small></div>
-    <button class="btn btn-wa" type="button" id="cart-send"><WaIcon />Enviar pedido</button>
+    <button class="btn btn-wa cart-send" type="button"><WaIcon />Enviar pedido</button>
   </div>
 )}
 <dialog id="dlg"><div class="dlg">

@@ -14,6 +14,10 @@ const item = z.object({
   price: z.number().int().nonnegative().optional(),
   priceText: z.string().optional(),
   tag: z.string().optional(),
+  /** Veterinaria: para quién es. Sin valor, sale siempre. */
+  for: z.array(z.enum(['gato', 'perro'])).optional(),
+  /** Odontología: qué cambia en la sonrisa del inicio al tocar este tratamiento. */
+  smile: z.enum(['limpieza', 'resina', 'blanco', 'brackets']).optional(),
 });
 
 /**
@@ -32,8 +36,11 @@ const sites = defineCollection({
       niche: z.string(),
       nicheLabel: z.string().optional(),
       schemaType: z.string().default('LocalBusiness'),
-      skin: z.enum(['board', 'chalk', 'clinic']).optional(),
+      /** Diseño de src/designs/. Si falta, sale del nicho (src/lib/site.ts). */
+      design: z.enum(['veterinaria', 'barberia', 'almuerzos', 'taller', 'unas', 'odontologia', 'panaderia', 'gimnasio']).optional(),
       name: z.string(),
+      /** El nombre partido para el letrero del inicio: "Veterinaria" chico, "Bigotes" grande. */
+      wordmark: z.object({ top: z.string().optional(), big: z.string(), foot: z.string().optional() }).optional(),
       /** Qué es, en pocas palabras ("Clínica veterinaria"). El H1 es "<what> en <barrio>". */
       what: z.string().optional(),
       /** Una o dos líneas bajo el H1 en el primer pantallazo. */
@@ -67,6 +74,9 @@ const sites = defineCollection({
         .object({
           hero: image().optional(),
           people: image().optional(),
+          /** Foto recortada con fondo transparente (WebP), para el inicio. */
+          cutout: image().optional(),
+          cutout2: image().optional(),
           gallery: z.array(image()).default([]),
           alt: z.record(z.string(), z.string()).default({}),
           pos: z.record(z.string(), z.string()).default({}),
@@ -101,6 +111,19 @@ const sites = defineCollection({
           hours: hours.optional(),
         })
         .optional(),
+      /** Panadería: a qué horas sale el pan. */
+      batches: z.array(time).optional(),
+      /** Uñas: tonos para probar. El primero es el que sale al abrir. */
+      tones: z.array(z.object({ name: z.string(), hex: z.string().regex(/^#[0-9a-f]{6}$/i) })).optional(),
+      /** Taller: testigos del tablero, con qué significan y qué hacer. */
+      lights: z.array(z.object({ icon: z.string(), name: z.string(), level: z.enum(['rojo', 'ambar']), advice: z.string() })).optional(),
+      /** Gimnasio: precios para la calculadora de planes. */
+      plans: z.object({
+        day: z.object({ name: z.string(), price: z.number().int() }),
+        pack: z.object({ name: z.string(), price: z.number().int(), entries: z.number().int() }),
+        month: z.object({ name: z.string(), price: z.number().int() }),
+        tip: z.string().optional(),
+      }).optional(),
       delivery: z.object({ enabled: z.boolean(), zones: z.string(), fee: z.number().optional() }).optional(),
       messages: z.object({
         hello: z.string().optional(), ask: z.string().optional(), order: z.string().optional(), book: z.string().optional(),
@@ -112,7 +135,7 @@ const sites = defineCollection({
       theme: z.object({
         p: z.string(), s: z.string().optional(), a: z.string(), aDark: z.string().optional(), onP: z.string().optional(), onA: z.string().optional(),
         bg: z.string().optional(), soft: z.string().optional(), ink: z.string().optional(),
-        /** Una sola fuente web por página (client-pages.md 3.9), autoalojada: ver FONTS en SiteLayout. El texto usa la del sistema. */
+        /** Una sola fuente web por página (client-pages.md 3.9), autoalojada: ver src/lib/fonts.ts. El texto usa la del sistema. */
         headFont: z.string().optional(),
       }),
       credit: z.string().default('Torres Digital'),

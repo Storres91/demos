@@ -1,0 +1,12 @@
+---
+// El botón de WhatsApp del inicio y la línea de abierto o cerrado (client-pages.md 3.3).
+import type { Site } from '../lib/site';
+import { helloText } from '../lib/site';
+import { bogotaNow, openStatus } from '../lib/hours';
+import WaIcon from './WaIcon.astro';
+interface Props { site: Site }
+const { site } = Astro.props;
+const st = openStatus(site.hours, bogotaNow());
+---
+<a class="btn btn-wa wa" id="hero-cta" href="#" data-text={helloText(site)}><WaIcon />{site.ctaText}</a>
+<p class="hero-meta"><span id="status" class={st.open ? 'open' : 'closed'}><i></i><span>{st.text}</span></span></p>

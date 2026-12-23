@@ -174,31 +174,41 @@
     "order": "Hola El Fogón de la 80, quiero hacer este pedido:"
   },
   "theme": {
-    "p": "#b8321f",
-    "s": "#d9542f",
-    "a": "#f6b21a",
-    "onA": "#2a1606",
-    "bg": "#fffaf3",
-    "soft": "#fbeedd",
-    "ink": "#2a1606",
-    "headFont": "Bitter"
+    "p": "#cf2a20",
+    "s": "#8f150f",
+    "a": "#ffc629",
+    "onA": "#2b0d06",
+    "onP": "#ffffff",
+    "bg": "#ffffff",
+    "soft": "#fff3c9",
+    "ink": "#2b0d06",
+    "headFont": "Ranchers"
   },
   "about": "Abrimos en 2014 con seis mesas y una olla de frijoles. Hoy son doce mesas y la misma olla. Cocinamos cada mañana desde las 6 con mercado de la placita de Florida, y lo que no se vende se dona al hogar de la 33.",
   "aboutTitle": "La cocina",
   "photos": {
     "hero": "../../assets/photos/almuerzos/hero.jpg",
     "people": "../../assets/photos/almuerzos/people.jpg",
+    "cutout": "../../assets/photos/almuerzos/plato.webp",
     "gallery": [
       "../../assets/photos/almuerzos/detail1.jpg",
+      "../../assets/photos/almuerzos/hero.jpg",
+      "../../assets/photos/almuerzos/detail3.jpg",
       "../../assets/photos/almuerzos/detail2.jpg"
     ],
     "alt": {
       "hero": "Cocina abierta del restaurante con la barra de servicio",
       "people": "Cocinera revolviendo una olla grande en la cocina",
+      "cutout": "Plato con carne, yuca frita, arroz con frijol, ensalada y harina de maíz",
       "g0": "Plato con carne molida, arroz, huevo frito y tajadas de maduro",
-      "g1": "Bandeja con arroz, chorizo y acompañantes"
+      "g1": "Cocina abierta del restaurante con la barra de servicio",
+      "g2": "Plato de arroz con frijol y tajadas de maduro",
+      "g3": "Bandeja con arroz, chorizo y acompañantes"
     },
-    "pos": {}
+    "pos": {
+      "people": "60% 40%",
+      "g0": "45% 50%"
+    }
   },
   "galleryTitle": "Fotos"
 }
