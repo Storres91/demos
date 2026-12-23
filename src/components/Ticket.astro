@@ -1,0 +1,15 @@
+---
+// El pedido escrito en papel al lado del menú (solo PC). En el celular lo reemplaza la barra de abajo.
+import type { Site } from '../lib/site';
+import WaIcon from './WaIcon.astro';
+interface Props { site: Site; title: string; empty: string }
+const { site, title, empty } = Astro.props;
+---
+<aside class="card ticket" aria-labelledby="h-ticket">
+  <p class="ticket-name">{site.name}</p>
+  <h2 id="h-ticket">{title}</h2>
+  <p class="ticket-empty" id="ticket-empty">{empty}</p>
+  <ul id="ticket-lines" aria-live="polite"></ul>
+  <p class="tot"><span>Total</span><span id="ticket-total">$0</span></p>
+  <button class="btn btn-wa cart-send" type="button" disabled><WaIcon />Enviar pedido</button>
+</aside>

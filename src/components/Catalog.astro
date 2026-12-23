@@ -1,16 +1,18 @@
 ---
-// Servicios o menú: la lista del negocio en su orden, una columna, precios a la derecha con puntos guía.
-// Restaurantes y panaderías: tablero de tiza con botones + y − (el pedido se arma abajo).
-import type { Site, Skin } from '../lib/site';
+// Servicios o menú: título, lista del negocio en su orden y precios a la derecha.
+// slot "head": lo que va entre el título y la lista (p. ej. el selector de gato o perro). slot: debajo de la lista.
+import type { Site } from '../lib/site';
 import CatalogList from './CatalogList.astro';
-interface Props { site: Site; skin: Skin }
-const { site, skin } = Astro.props;
+interface Props { site: Site }
+const { site } = Astro.props;
 const cat = site.catalog;
 ---
-<section class:list={['cat', { board: skin === 'chalk' }]} id="catalogo" aria-labelledby="h-cat"><div class="wrap">
+<section class="cat" id="catalogo" aria-labelledby="h-cat">
   <div class="cat-head">
     <h2 id="h-cat">{cat.title}</h2>
     {cat.intro && <p class="sub">{cat.intro}</p>}
+    <slot name="head" />
   </div>
   <CatalogList site={site} />
-</div></section>
+  <slot />
+</section>

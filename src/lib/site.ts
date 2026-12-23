@@ -1,13 +1,15 @@
 import type { CollectionEntry } from 'astro:content';
 
 export type Site = CollectionEntry<'sites'>['data'];
-export type Skin = 'board' | 'chalk' | 'clinic';
+export const DESIGNS = ['veterinaria', 'barberia', 'almuerzos', 'taller', 'unas', 'odontologia', 'panaderia', 'gimnasio'] as const;
+export type Design = (typeof DESIGNS)[number];
 
-const SKIN_BY_NICHE: Record<string, Skin> = {
-  barberia: 'board', taller: 'board', gimnasio: 'board',
-  restaurante: 'chalk', almuerzos: 'chalk', panaderia: 'chalk',
-};
-export const skinOf = (s: Site): Skin => s.skin ?? SKIN_BY_NICHE[s.niche] ?? 'clinic';
+/** Diseño de la página: el que diga el JSON o el de su nicho. */
+export const designOf = (s: Pick<Site, 'design' | 'niche'>): Design =>
+  s.design ?? DESIGNS.find((d) => d === s.niche) ?? (s.niche === 'restaurante' ? 'almuerzos' : 'veterinaria');
+
+/** Letrero del inicio: el nombre partido, o el nombre completo si el JSON no lo parte. */
+export const wordmarkOf = (s: Pick<Site, 'name' | 'wordmark'>): { top?: string; big: string; foot?: string } => s.wordmark ?? { big: s.name };
 
 export const routeOf = (e: CollectionEntry<'sites'>): string => e.data.path ?? e.id;
 

@@ -1,0 +1,80 @@
+---
+// Panadería: costal de harina azul con costuras y los pandebonos regados encima.
+// Piezas propias: la próxima horneada, y la bolsa donde se va anotando el pedido.
+import type { Site } from '../lib/site';
+import { wordmarkOf } from '../lib/site';
+import { bogotaNow, h12, toMin } from '../lib/hours';
+import { nextBatch } from '../lib/trade';
+import Photo from '../components/Photo.astro';
+import HeroCta from '../components/HeroCta.astro';
+import Catalog from '../components/Catalog.astro';
+import Ticket from '../components/Ticket.astro';
+import Gallery from '../components/Gallery.astro';
+import Reviews from '../components/Reviews.astro';
+import HoursLocation from '../components/HoursLocation.astro';
+import Faq from '../components/Faq.astro';
+import Footer from '../components/Footer.astro';
+interface Props { site: Site; demo: boolean }
+const { site, demo } = Astro.props;
+const wm = wordmarkOf(site);
+const ph = site.photos;
+const batches = site.batches ?? [];
+// La línea del día va de la primera apertura al último cierre de la semana.
+const ranges = Object.values(site.hours).flatMap((r) => r ?? []);
+const from = Math.min(...ranges.map(([o]) => toMin(o)));
+const to = Math.max(...ranges.map(([, c]) => toMin(c)));
+const at = (m: number) => `${(((m - from) / (to - from)) * 100).toFixed(1)}%`;
+// Espiga acostada: pares de granos sobre el tallo.
+const grains = Array.from({ length: 7 }, (_, i) => 26 + i * 15);
+const GRAIN = 'M0 0C3-9 12-13 20-12C19-4 11 2 0 0Z';
+---
+<header class="hero" id="inicio">
+  {ph?.cutout && <Photo src={ph.cutout} alt={ph.alt.cutout} sizes="(min-width: 900px) 56vw, 370px" widths={[480, 760, 1100, 1500]} class="tray" eager />}
+  <div class="hero-in"><div class="sack">
+    <h1><span class="t">{wm.top}</span> <span class="b">{wm.big}</span> <span class="f"><i>{wm.foot}</i></span></h1>
+    <svg class="wheat" viewBox="0 0 300 40" aria-hidden="true">
+      {[1, -1].map((side) => (
+        <g transform={side === 1 ? 'translate(150 20)' : 'translate(150 20) scale(-1 1)'}>
+          <path class="stem" d="M6 0H30" />
+          {grains.map((x) => <><path d={GRAIN} transform={`translate(${x} 1)`} /><path d={GRAIN} transform={`translate(${x} -1) scale(1 -1)`} /></>)}
+          <path d="M131 0C137-6 146-5 149 0C146 5 137 6 131 0Z" />
+        </g>
+      ))}
+    </svg>
+    {site.lead && <p class="lead">{site.lead}</p>}
+    <HeroCta site={site} />
+  </div></div>
+</header>
+{batches.length > 0 && (
+  <section class="oven" aria-label="Horneadas del día"><div class="wrap">
+    <p>Próxima horneada: <b id="batch">{nextBatch(batches, site.hours, bogotaNow())}</b></p>
+    <div class="day" id="day" data-batches={batches.join(',')} data-from={from} data-to={to} aria-hidden="true">
+      {batches.map((b) => (
+        <span class="loaf" style={`left:${at(toMin(b))}`}>
+          <svg viewBox="0 0 48 30"><path d="M4 26C0 12 12 3 24 3s24 9 20 23q-20 4-40 0Z" /><path class="cut" d="M15 10l-3 9M25 8l-3 10M35 10l-3 9" /></svg>
+          <small>{h12(toMin(b))}</small>
+        </span>
+      ))}
+      <i id="now" hidden></i>
+    </div>
+  </div></section>
+)}
+<main>
+  <div class="wrap svc-grid">
+    <Catalog site={site} />
+    {site.catalog.mode === 'cart' && <Ticket site={site} title="Tu bolsa" empty="Toca + y aquí se va llenando la bolsa." />}
+  </div>
+  <section class="about" aria-labelledby="h-about">
+    {ph?.people && <Photo src={ph.people} alt={ph.alt.people} sizes="(min-width: 900px) 55vw, 100vw" widths={[480, 800, 1200, 1600]} pos={ph.pos.people} class="about-img" />}
+    <div class="about-text">
+      <h2 id="h-about">{site.aboutTitle ?? 'Quiénes somos'}</h2>
+      <p>{site.about}</p>
+      <ul class="diff">{site.highlights.map((h) => <li><b>{h.t}</b><span>{h.d}</span></li>)}</ul>
+    </div>
+  </section>
+  <Gallery site={site} />
+  <Reviews site={site} demo={demo} />
+  <HoursLocation site={site} />
+  <Faq site={site} />
+</main>
+<Footer site={site}><p class="fn"><span>{wm.top}</span>{wm.big}<span>{wm.foot}</span></p></Footer>

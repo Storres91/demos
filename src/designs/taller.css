@@ -1,0 +1,85 @@
+body{--r:8px;--btn-r:8px;--field-r:8px;--tar:var(--s);--bar:var(--s);--amber:#ffb31a;--red:#ff5a4a}
+h1,h2,h3,.btn,.fn{text-transform:uppercase}
+h2{font-size:clamp(46px,6vw,84px);line-height:.9}
+.btn{font-size:23px;letter-spacing:.02em}
+.bar{color:#fff}
+/* La placa */
+.plate{font-family:var(--hf);font-weight:var(--hw);background:var(--p);color:var(--ink);border-radius:14px;box-shadow:inset 0 0 0 4px var(--p),inset 0 0 0 7px var(--ink),0 2px 0 1px #a98500,0 16px 26px #0009;text-align:center;text-transform:uppercase;display:grid;justify-items:center;line-height:.98;margin:0;position:relative;
+  --hole:radial-gradient(circle,#2a2e34 5px,#0000 5.5px);background-image:var(--hole),var(--hole),var(--hole),var(--hole);background-size:20px 20px;background-repeat:no-repeat;background-position:18% 10px,82% 10px,18% calc(100% - 10px),82% calc(100% - 10px)}
+.plate-t{font-size:min(25.6vw,112px);letter-spacing:.005em;max-width:4.6em}
+.plate-c{font-size:21px;line-height:1;letter-spacing:.05em}
+/* Inicio */
+.hero{background:var(--tar);color:#fff;position:relative;display:grid;justify-items:center}
+.hero picture{position:absolute;inset:0 0 auto;height:300px}
+.wall{width:100%;height:100%;object-fit:cover}
+.hero .plate{width:calc(100% - 32px);max-width:460px;margin-top:26px;padding:30px 12px 26px;gap:12px}
+.hero-text{width:100%;padding:22px 0 26px;position:relative}
+.lead{font-size:18px;margin-bottom:14px}
+@media(min-width:900px){
+  .hero{min-height:min(800px,calc(100svh - 34px));grid-template-rows:1fr auto}
+  .hero picture{height:calc(100% - 120px)}
+  .plate-t{font-size:clamp(130px,15vw,236px);max-width:none;white-space:nowrap}
+  .plate-c{font-size:42px}
+  .hero .plate{width:auto;max-width:none;align-self:center;margin:44px 0 36px;padding:52px 64px 44px;border-radius:30px;gap:22px;
+    box-shadow:inset 0 0 0 9px var(--p),inset 0 0 0 16px var(--ink),0 3px 0 2px #a98500,0 30px 50px #000b;--hole:radial-gradient(circle,#2a2e34 9px,#0000 9.5px);background-size:30px 30px;background-position:16% 24px,84% 24px,16% calc(100% - 24px),84% calc(100% - 24px)}
+  .hero-text{background:var(--tar);padding:26px 0}
+  .hero-text .wrap{display:grid;grid-template-columns:1fr auto;gap:60px;align-items:center}
+  .lead{margin:0;font-size:22px;max-width:30ch}
+  .hero-text .wrap>div{display:flex;align-items:center;gap:22px}
+  .hero .btn-wa{width:auto;min-height:62px;padding-inline:32px;white-space:nowrap}
+  .hero-meta{margin:0;max-width:18ch}
+}
+/* Lista: orden de trabajo */
+.cat .cats{border-bottom:4px solid var(--ink)}
+.cat .cats button[aria-pressed=true]{border-color:var(--p);border-bottom-width:6px}
+.groups h3{font-size:24px;background:var(--ink);color:#fff;padding:5px 12px 4px;margin:0;line-height:1.2}
+.groups .group:first-child h3{margin-top:0}
+.it{border-color:var(--ink)}
+.it .nm{font-family:var(--hf);font-weight:var(--hw);text-transform:uppercase;font-size:25px;line-height:1.05}
+.it .pr{font-family:var(--hf);font-weight:var(--hw);font-size:25px;line-height:1.05}
+@media(min-width:900px){.it .nm,.it .pr{font-size:31px}.svc-grid .it .ds{display:block}}
+.it a.row:hover{background:var(--p)}
+.it a.row{padding-inline:12px}
+.it a.row:hover .nm{text-decoration:none}
+/* El tablero */
+.dash{background:#0d0f12;color:#fff;border-radius:26px 26px 14px 14px}
+.dash h2{font-size:40px}
+.lights{grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.lights label{position:relative;display:grid;justify-items:center;gap:6px;padding:14px 4px 10px;border-radius:12px;cursor:pointer;color:#7d858f}
+.lights span{font-size:15px;color:#c9ced4}
+.lights input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.lights svg{width:56px;height:56px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.lights label:hover{background:#1b1f25}
+.lights .ambar:has(:checked){color:var(--amber)}
+.lights .rojo:has(:checked){color:var(--red)}
+.lights label:has(:checked){background:#1f242b}
+.lights label:has(:checked) span{color:#fff;font-weight:700}
+.lights label:has(:focus-visible){outline:3px solid var(--p)}
+.advice{margin:0 0 18px;min-height:7.6em}
+.dash .btn{max-width:none;font-size:20px}
+/* El taller: mitad foto, mitad amarillo */
+.about{background:var(--p);padding:0!important}
+.about-img{width:100%;height:300px;object-fit:cover}
+.about-text{padding:34px 20px 48px}
+.about-text>p{font-size:19px;margin:0 0 22px}
+.diff li{border-color:var(--ink);border-width:2px;display:grid}
+.diff b{font-family:var(--hf);font-weight:var(--hw);text-transform:uppercase;font-size:27px;line-height:1.05}
+@media(min-width:900px){
+  .about{display:grid;grid-template-columns:1fr 1fr}
+  .about-img{height:100%;min-height:680px}
+  .about-text{padding:88px 40px 88px 72px;max-width:640px;align-self:center}
+  .about-text>p{font-size:21px}
+}
+.reviews{padding-top:0!important}
+.loc{background:var(--soft)}
+#horario{background:var(--tar);color:#fff;border-radius:14px;padding:24px 12px 18px;--rule:#ffffff40}
+.hours td{padding-inline:10px!important}
+.hours tr.today td{background:var(--p);color:var(--ink)}
+#horario h2{padding-left:10px}
+@media(max-width:899px){#horario table{font-size:16px}}
+@media(min-width:900px){#horario{padding:40px 40px 32px}}
+.faq-in{display:grid}
+@media(min-width:900px){.faq-in{grid-template-columns:1fr 1.7fr;gap:80px}}
+.foot{background:var(--tar);color:#fff}
+.mini{width:max-content;padding:18px 26px 14px;gap:6px;margin-bottom:22px!important;box-shadow:inset 0 0 0 3px var(--p),inset 0 0 0 5px var(--ink);background-image:none}
+.mini .plate-t{font-size:44px;max-width:none}.mini .plate-c{font-size:15px}

@@ -163,15 +163,15 @@
     "book": "Hola Coral, quiero reservar:"
   },
   "theme": {
-    "p": "#c2185b",
-    "s": "#e04e85",
-    "a": "#ffd166",
-    "onA": "#3b1022",
-    "onP": "#ffffff",
-    "bg": "#fffafb",
-    "soft": "#fdeef3",
-    "ink": "#2b0f1a",
-    "headFont": "Playfair Display"
+    "p": "#ff5b4d",
+    "s": "#4a0f22",
+    "a": "#4a0f22",
+    "onA": "#ffffff",
+    "onP": "#4a0f22",
+    "bg": "#ffffff",
+    "soft": "#fff0ec",
+    "ink": "#3d0d1d",
+    "headFont": "Elsie"
   },
   "about": "Estudio pequeño, de cita previa, con dos manicuristas. Esterilizamos las herramientas en autoclave después de cada clienta y usamos limas nuevas siempre. Nada de afán: cada cita tiene su tiempo completo.",
   "aboutTitle": "El estudio",
@@ -180,15 +180,58 @@
     "people": "../../assets/photos/unas/people.jpg",
     "gallery": [
       "../../assets/photos/unas/detail1.jpg",
-      "../../assets/photos/unas/detail2.jpg"
+      "../../assets/photos/unas/detail3.jpg",
+      "../../assets/photos/unas/detail4.jpg",
+      "../../assets/photos/unas/hero.jpg"
     ],
     "alt": {
       "hero": "Mesas de manicure y pared de esmaltes del estudio",
       "people": "Manicurista arreglando las uñas de una clienta",
+      "cutout": "Estantería con frascos de esmalte de muchos colores",
       "g0": "Manicurista aplicando esmalte",
-      "g1": "Estantería con esmaltes de colores"
+      "g1": "Frasco de esmalte rosado y pincel",
+      "g2": "Mano con uñas fucsia entre frascos de esmalte",
+      "g3": "Mesas de manicure y pared de esmaltes del estudio"
     },
-    "pos": {}
+    "pos": {
+      "g0": "50% 50%",
+      "g3": "60% 50%"
+    },
+    "cutout": "../../assets/photos/unas/detail2.jpg"
   },
-  "galleryTitle": "Fotos"
+  "galleryTitle": "Fotos",
+  "wordmark": {
+    "top": "Estudio de Uñas",
+    "big": "Coral"
+  },
+  "tones": [
+    {
+      "name": "Coral",
+      "hex": "#ff5b4d"
+    },
+    {
+      "name": "Guayaba",
+      "hex": "#ff7f96"
+    },
+    {
+      "name": "Mora",
+      "hex": "#7a1f5c"
+    },
+    {
+      "name": "Maracuyá",
+      "hex": "#ffb81c"
+    },
+    {
+      "name": "Lulo",
+      "hex": "#7fae2e"
+    },
+    {
+      "name": "Cielo",
+      "hex": "#3f8fe0"
+    },
+    {
+      "name": "Vino",
+      "hex": "#8e1230"
+    }
+  ]
 }

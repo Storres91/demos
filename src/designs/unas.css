@@ -1,0 +1,94 @@
+body{--polish:var(--p);--tint:color-mix(in srgb,var(--polish) 26%,#fff);--r:4px;--field-r:4px;--bar:var(--ink)}
+h1,h2,h3,.btn,.fn,.wm,.nm,.diff b,summary{letter-spacing:-.005em;font-variant-ligatures:none}
+.btn{font-size:17px;padding-inline:18px}
+h2{font-size:clamp(38px,5.2vw,68px);line-height:1}
+.bar{color:#fff}
+/* Inicio: el juego de uñas */
+.hero{background:var(--tint);overflow:hidden}
+.hero-in{padding:20px 20px 26px;display:grid}
+.wm{margin:0;font-family:var(--hf);font-weight:var(--hw)}
+.wm span{display:block;font-size:21px;line-height:1.1}
+.wm b{display:block;font-weight:inherit;font-size:min(29vw,250px);line-height:.92;margin-left:-.04em;letter-spacing:-.03em}
+.hero h1{font-size:25px;margin:6px 0 6px}
+.lead{font-size:17px;margin-bottom:14px}
+.set{margin:18px -20px 0}
+.set>svg{width:116%;max-width:none;margin-left:-8%;height:auto;overflow:visible}
+.paint{fill:var(--polish)}
+.pale{fill:color-mix(in srgb,var(--polish) 12%,#fff)}
+.drop{fill:color-mix(in srgb,var(--polish) 62%,var(--ink));opacity:.28}
+.white{fill:#fff}.dark{fill:var(--ink)}
+.wave{fill:none;stroke:var(--ink);stroke-width:9}
+.side{fill:var(--ink);opacity:.13}
+.gloss{fill:none;stroke:#fff;stroke-width:8;stroke-linecap:round;opacity:.78}
+.tones{padding:14px 20px 0;gap:10px}
+.tones legend{font-size:17px;padding:0;margin-bottom:8px}
+.tones>div{display:grid;grid-template-columns:repeat(7,1fr);gap:0;margin-inline:-8px;max-width:440px}
+.tones label{position:relative;display:grid;place-items:center;height:68px;cursor:pointer}
+.tones input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.tones svg{height:52px;width:auto;fill:var(--t);stroke:#fff;stroke-width:7;overflow:visible}
+.tones label:hover svg{transform:translateY(-3px)}
+.tones label:has(:checked) svg{stroke:var(--ink);stroke-width:10;transform:translateY(-6px)}
+.tones label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:1px}
+@media(min-width:900px){
+  .hero-in{max-width:1400px;margin:0 auto;padding:30px 40px 48px;grid-template-columns:minmax(0,43fr) minmax(0,57fr);gap:20px;align-items:center;min-height:min(780px,calc(100svh - 34px))}
+  .wm span{font-size:34px}
+  .wm b{font-size:min(16.6vw,248px)}
+  .btn{font-size:19px}
+  .hero h1{font-size:40px;margin:16px 0 10px}
+  .lead{font-size:20px;margin-bottom:26px}
+  .set{margin:0}
+  .set>svg{width:110%;margin:0 0 0 0}
+  .tones{padding:26px 0 0;justify-items:center;text-align:center}
+  .tones legend{font-size:19px;margin-inline:auto}
+  .tones>div{width:440px;margin-inline:auto}
+}
+/* Lista */
+.cat .cats button[aria-pressed=true]{border-color:var(--polish)}
+.groups h3{font-size:17px;font-family:var(--body);font-weight:700;color:var(--mute)}
+.it{border-color:var(--ink)}
+.it a.row{padding-block:15px}
+.it .nm{font-family:var(--hf);font-weight:var(--hw);font-size:24px;line-height:1.1}
+.it .pr{font-size:19px}
+@media(min-width:900px){.it .nm{font-size:30px}.it .pr{font-size:21px}.svc-grid .it .ds{display:block}}
+/* Cita */
+.card{background:var(--tint);border-radius:120px 120px 4px 4px;padding-top:62px}
+.card h2{text-align:center;font-size:34px}
+.card select{border-color:transparent}
+.card .seg input:checked+span{background:var(--ink);color:#fff;border-color:var(--ink)}
+.card .seg span{background:#ffffff80}
+.chosen{display:flex;align-items:center;gap:12px;margin:12px 0 0;font-size:17px}
+.chosen[hidden]{display:none}
+.chosen svg{height:38px;width:auto;fill:var(--polish);stroke:#fff;stroke-width:7;overflow:visible}
+.chosen a{margin-left:auto;padding:12px 0}
+@media(min-width:900px){.card{border-radius:205px 205px 4px 4px;padding-top:112px}.card h2{font-size:40px}}
+/* El estudio: la estantería de esmaltes y el texto encima */
+.about{padding-top:0!important}
+.shelf{width:100%;height:300px;object-fit:cover}
+.about-text{background:#fff;padding:28px 0 0}
+.about-text p{font-size:18px;margin:0}
+.diff{margin-top:24px}
+.diff li{display:grid;gap:2px;border-color:var(--ink)}
+.diff b{font-family:var(--hf);font-size:22px}
+@media(min-width:900px){
+  .shelf{height:560px}
+  .about-text{position:relative;width:640px;margin-top:-210px;padding:52px 56px 12px 0;}
+  .about{overflow-x:clip}
+  .about-text::before{content:"";position:absolute;inset:0 100% 0 -100vw;background:#fff}
+  .about-text p{font-size:20px}
+  .diff{display:grid;grid-template-columns:repeat(3,1fr);gap:44px;margin-top:40px}
+  .diff b{font-size:26px}
+}
+.gallery{padding-top:0}
+.reviews{background:var(--ink);color:#fff}
+.reviews .btn-line:hover,.reviews .btn.ghost:hover{background:#fff;color:var(--ink);border-color:#fff}
+.reviews :focus-visible{outline-color:#fff}
+.hours tr.today td{background:var(--tint)}
+.hours td{padding-inline:12px!important}
+.faq{padding-top:0!important}
+details{border-color:var(--ink)}
+summary{font-family:var(--hf);font-weight:var(--hw);font-size:22px}
+summary::after{font-family:var(--body)}
+.faq-in>div{border-bottom:1px solid var(--ink)}
+@media(min-width:900px){summary{font-size:27px;min-height:76px}}
+.foot{background:var(--tint);color:var(--ink)}
+.foot .fn{font-size:min(29vw,340px);line-height:.9;letter-spacing:-.03em;margin:0 0 18px -.04em}

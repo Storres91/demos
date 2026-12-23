@@ -1,0 +1,65 @@
+---
+// Barbería: el vidrio de la puerta con letras doradas en arco, el poste de barbero y los precios en un letrero de letras sueltas.
+// Pieza propia: se escoge el barbero por su silla.
+import type { Site } from '../lib/site';
+import { wordmarkOf } from '../lib/site';
+import Photo from '../components/Photo.astro';
+import HeroCta from '../components/HeroCta.astro';
+import Catalog from '../components/Catalog.astro';
+import BookingForm from '../components/BookingForm.astro';
+import Gallery from '../components/Gallery.astro';
+import Reviews from '../components/Reviews.astro';
+import HoursLocation from '../components/HoursLocation.astro';
+import Faq from '../components/Faq.astro';
+import Footer from '../components/Footer.astro';
+interface Props { site: Site; demo: boolean }
+const { site, demo } = Astro.props;
+const wm = wordmarkOf(site);
+const ph = site.photos;
+// El arco mide 600 de ancho: la letra baja de tamaño si el nombre es largo.
+const size = Math.min(112, Math.round(1180 / wm.big.length));
+---
+<header class="hero" id="inicio">
+  <div class="hero-text">
+    <svg class="glass" viewBox="0 0 600 232" aria-hidden="true">
+      <defs><path id="arco" d="M22 196Q300 26 578 196" /></defs>
+      {['sh', 'ln', 'au'].map((c) => (
+        <text class={c} font-size={size} text-anchor="middle"><textPath href="#arco" startOffset="50%">{wm.big}</textPath></text>
+      ))}
+      <g class="razor">
+        <path class="rule" d="M60 196h146M394 196h146" />
+        <path class="handle" d="M236 180c16 26 44 44 80 50 9 1 14-11 6-15-29-9-52-24-69-46-6-8-22 2-17 11z" />
+        <path class="blade" d="M233 169c4-9 14-13 24-10l14 4 6-7h88c7 0 9 7 5 12l-10 15h-79c-10 0-14-9-24-9h-11c-8 0-15 1-13-5z" />
+        <circle class="pin" cx="247" cy="171" r="3.2" />
+      </g>
+    </svg>
+    <h1><span class="sr-only">{site.name}: </span>{site.what} en {site.barrio}</h1>
+    {site.lead && <p class="lead">{site.lead}</p>}
+    <HeroCta site={site} />
+  </div>
+  <div class="pole" aria-hidden="true"></div>
+  {ph?.hero && <figure><Photo src={ph.hero} alt={ph.alt.hero} sizes="(min-width: 900px) 56vw, 100vw" widths={[400, 640, 960, 1600]} pos={ph.pos.hero} eager /></figure>}
+</header>
+<main>
+  <div class="wrap svc-grid">
+    <Catalog site={site} />
+    {site.booking?.enabled && <BookingForm site={site} staffChips />}
+  </div>
+  <section class="about" aria-labelledby="h-about"><div class="wrap">
+    <div class="about-text">
+      <h2 id="h-about">{site.aboutTitle ?? 'Quiénes somos'}</h2>
+      <p>{site.about}</p>
+      <ul class="diff">{site.highlights.map((h) => <li><b>{h.t}</b><span>{h.d}</span></li>)}</ul>
+    </div>
+    <figure class="mirror">
+      {ph?.people && <Photo src={ph.people} alt={ph.alt.people} sizes="(min-width: 900px) 500px, calc(100vw - 40px)" widths={[400, 640, 1000]} pos={ph.pos.people} class="mirror-img" />}
+      {ph?.cutout && <Photo src={ph.cutout} alt={ph.alt.cutout} sizes="(min-width: 900px) 380px, 50vw" widths={[240, 400, 760]} class="kit" />}
+    </figure>
+  </div></section>
+  <div class="dark"><Gallery site={site} /></div>
+  <Reviews site={site} demo={demo} />
+  <HoursLocation site={site} />
+  <Faq site={site} />
+</main>
+<div class="pole flat" aria-hidden="true"></div>
+<Footer site={site} />

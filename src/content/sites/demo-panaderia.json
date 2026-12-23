@@ -161,7 +161,7 @@
     ],
     "dom": [
       [
-        "06:30",
+        "06:00",
         "14:00"
       ]
     ]
@@ -187,31 +187,50 @@
     "order": "Hola La Espiga, quiero este pedido:"
   },
   "theme": {
-    "p": "#7a3e12",
-    "s": "#a35a1f",
-    "a": "#f2c066",
-    "onA": "#2a1505",
-    "bg": "#fffaf2",
-    "soft": "#f8ecd9",
-    "ink": "#2a1505",
-    "headFont": "Alegreya"
+    "p": "#2145b8",
+    "s": "#142c7d",
+    "a": "#ffc04a",
+    "onA": "#14245f",
+    "onP": "#ffffff",
+    "bg": "#ffffff",
+    "soft": "#e8eefc",
+    "ink": "#14245f",
+    "headFont": "Caprasimo"
   },
   "about": "Panadería familiar desde 1998. El pandebono sale a las 6 de la mañana y a las 4 de la tarde, y el pan aliñado se hace con la receta de la abuela de la casa. Encargos de tortas con dos días de anticipación.",
   "aboutTitle": "La panadería",
   "photos": {
     "hero": "../../assets/photos/panaderia/hero.jpg",
     "people": "../../assets/photos/panaderia/people.jpg",
+    "cutout": "../../assets/photos/panaderia/bandeja.webp",
     "gallery": [
-      "../../assets/photos/panaderia/detail1.jpg",
+      "../../assets/photos/panaderia/detail3.jpg",
+      "../../assets/photos/panaderia/hero.jpg",
+      "../../assets/photos/panaderia/detail4.jpg",
       "../../assets/photos/panaderia/detail2.jpg"
     ],
     "alt": {
       "hero": "Vitrinas y mostrador de la panadería",
       "people": "Panadero sacando pan del horno",
-      "g0": "Canasta con panes recién horneados",
-      "g1": "Estantería con pan del día"
+      "cutout": "Pandebonos recién horneados, vistos desde arriba",
+      "g0": "Pandebonos dorándose en la rejilla del horno",
+      "g1": "Vitrinas y mostrador de la panadería",
+      "g2": "Manos amasando sobre la mesa con harina",
+      "g3": "Estantería con pan del día"
     },
-    "pos": {}
+    "pos": {
+      "people": "60% 50%",
+      "g1": "30% 50%"
+    }
   },
-  "galleryTitle": "Fotos"
+  "galleryTitle": "Fotos",
+  "wordmark": {
+    "top": "Panadería",
+    "big": "La Espiga",
+    "foot": "de Calasanz"
+  },
+  "batches": [
+    "06:00",
+    "16:00"
+  ]
 }

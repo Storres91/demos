@@ -1,0 +1,85 @@
+---
+// Veterinaria: lila de guacal y un gato de frente. El nombre va enorme y las orejas del gato lo tapan.
+// Pieza propia: "¿Quién viene?", gato o perro. Filtra los servicios y sale en el mensaje.
+import type { Site } from '../lib/site';
+import { wordmarkOf } from '../lib/site';
+import Photo from '../components/Photo.astro';
+import HeroCta from '../components/HeroCta.astro';
+import Catalog from '../components/Catalog.astro';
+import BookingForm from '../components/BookingForm.astro';
+import Gallery from '../components/Gallery.astro';
+import Reviews from '../components/Reviews.astro';
+import HoursLocation from '../components/HoursLocation.astro';
+import Faq from '../components/Faq.astro';
+import Footer from '../components/Footer.astro';
+interface Props { site: Site; demo: boolean }
+const { site, demo } = Astro.props;
+const wm = wordmarkOf(site);
+const ph = site.photos;
+const who = [{ id: 'gato', label: 'Gato', img: ph?.cutout }, { id: 'perro', label: 'Perro', img: ph?.cutout2 }] as const;
+// El mismo archivo sirve para el inicio y para el selector: una sola descarga.
+const CAT = { sizes: '(min-width: 900px) 560px, 92vw', widths: [380, 560, 760, 1060] };
+const byPet = site.catalog.categories.some((g) => g.items.some((i) => i.for));
+---
+<header class="hero" id="inicio">
+  <p class="wm" aria-hidden="true">{wm.top && <span>{wm.top}</span>}<b>{wm.big}</b></p>
+  <div class="hero-text">
+    <h1><span class="sr-only">{site.name}: </span>{site.what} en {site.barrio}</h1>
+    {site.lead && <p class="lead">{site.lead}</p>}
+    <HeroCta site={site} />
+  </div>
+  {ph?.cutout && <Photo src={ph.cutout} alt={ph.alt.cutout} {...CAT} class="hero-pet" eager />}
+</header>
+<main>
+  <div class="wrap svc-grid">
+    <Catalog site={site}>
+      {byPet && (
+        <fieldset class="who" slot="head">
+          <legend>¿Quién viene?</legend>
+          {who.map((w) => (
+            <label class={`who-${w.id}`}>
+              <input type="radio" name="mascota" value={w.id} />
+              <span>{w.label}</span>
+              {w.img && <Photo src={w.img} alt="" {...(w.id === 'gato' ? CAT : { sizes: '200px', widths: [220, 380] })} />}
+            </label>
+          ))}
+        </fieldset>
+      )}
+    </Catalog>
+    {site.booking?.enabled && <BookingForm site={site}><input type="hidden" data-extra="Mascota" id="b-pet" /></BookingForm>}
+  </div>
+  <section class="about" aria-labelledby="h-about"><div class="wrap">
+    {ph?.hero && <Photo src={ph.hero} alt={ph.alt.hero} sizes="(min-width: 900px) 1160px, calc(100vw - 40px)" widths={[400, 700, 1160, 1600]} pos={ph.pos.hero} class="about-img" />}
+    <div class="about-text">
+      <h2 id="h-about">{site.aboutTitle ?? 'Quiénes somos'}</h2>
+      <p class="big">{site.about}</p>
+    </div>
+    <ul class="diff">{site.highlights.map((h) => <li><b>{h.t}</b><span>{h.d}</span></li>)}</ul>
+  </div></section>
+  <Gallery site={site} />
+  <Reviews site={site} demo={demo} />
+  <HoursLocation site={site} />
+  <Faq site={site} />
+</main>
+<Footer site={site}><p class="fn">{wm.big}</p></Footer>
+
+<script>
+  const pet = document.querySelector<HTMLInputElement>('#b-pet');
+  const sel = document.querySelector<HTMLSelectElement>('#b-svc');
+  const all = sel ? [...sel.options].map((o) => o.text) : [];
+  const other = new Map<string, string>();
+  document.querySelectorAll<HTMLElement>('.it[data-for]').forEach((li) => other.set(li.querySelector('.nm')!.firstChild!.textContent!.trim(), li.dataset.for!));
+  const fits = (name: string, who: string) => !other.has(name) || other.get(name)!.split(' ').includes(who);
+  document.querySelectorAll<HTMLInputElement>('input[name=mascota]').forEach((r) =>
+    r.addEventListener('change', () => {
+      document.querySelectorAll<HTMLElement>('.it[data-for]').forEach((li) => (li.hidden = !li.dataset.for!.split(' ').includes(r.value)));
+      if (pet) pet.value = r.value;
+      if (sel) {
+        const keep = sel.value;
+        sel.replaceChildren(...all.filter((n) => fits(n, r.value)).map((n) => new Option(n)));
+        if (fits(keep, r.value)) sel.value = keep;
+      }
+      document.querySelector('.groups')?.dispatchEvent(new Event('scroll'));
+    }),
+  );
+</script>

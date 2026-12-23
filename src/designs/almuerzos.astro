@@ -1,0 +1,48 @@
+---
+// Almuerzos: mantel de cuadros, aviso pintado a mano y el plato servido.
+// Pieza propia: la comanda. Cada + se anota en el papel, con el total.
+import type { Site } from '../lib/site';
+import Photo from '../components/Photo.astro';
+import HeroCta from '../components/HeroCta.astro';
+import Catalog from '../components/Catalog.astro';
+import Ticket from '../components/Ticket.astro';
+import Gallery from '../components/Gallery.astro';
+import Reviews from '../components/Reviews.astro';
+import HoursLocation from '../components/HoursLocation.astro';
+import Faq from '../components/Faq.astro';
+import Footer from '../components/Footer.astro';
+import { wordmarkOf } from '../lib/site';
+interface Props { site: Site; demo: boolean }
+const { site, demo } = Astro.props;
+const wm = wordmarkOf(site);
+const ph = site.photos;
+---
+<header class="hero cloth" id="inicio"><div class="hero-in">
+  <div class="sign">
+    <p class="wm">{wm.big}</p>
+    <h1><span class="sr-only">{site.name}: </span>{site.what} en {site.barrio}</h1>
+    {site.lead && <p class="lead">{site.lead}</p>}
+    <HeroCta site={site} />
+  </div>
+  {ph?.cutout && <Photo src={ph.cutout} alt={ph.alt.cutout} sizes="(min-width: 900px) 720px, 108vw" widths={[400, 640, 1060]} class="plate" eager />}
+</div></header>
+<main>
+  <div class="wrap svc-grid">
+    <Catalog site={site} />
+    {site.catalog.mode === 'cart' && <Ticket site={site} title="Comanda" empty="Toca + en el menú y aquí se va anotando el pedido." />}
+  </div>
+  <section class="about" aria-labelledby="h-about">
+    {ph?.people && <Photo src={ph.people} alt={ph.alt.people} sizes="100vw" widths={[480, 800, 1200, 1600]} pos={ph.pos.people} class="about-img" />}
+    <div class="wrap"><div class="about-text">
+      <h2 id="h-about">{site.aboutTitle ?? 'Quiénes somos'}</h2>
+      <p>{site.about}</p>
+      <ul class="diff">{site.highlights.map((h) => <li><b>{h.t}.</b> {h.d}</li>)}</ul>
+    </div></div>
+  </section>
+  <Gallery site={site} />
+  <Reviews site={site} demo={demo} />
+  <HoursLocation site={site} />
+  <Faq site={site} />
+</main>
+<div class="cloth hem" aria-hidden="true"></div>
+<Footer site={site} />

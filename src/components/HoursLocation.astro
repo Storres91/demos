@@ -23,7 +23,7 @@ const q = fullAddress(site);
   <div id="horario">
     <h2>Horario</h2>
     <table class="hours"><tbody>
-      {hoursRows(site.hours).map((r) => <tr data-days={r.days.join(' ')}><td>{r.label}</td><td>{r.value}</td></tr>)}
+      {hoursRows(site.hours).map((r) => <tr data-days={r.days.join(' ')}><td>{r.label}</td><td>{r.value.split(' y ').map((v) => <span>{v}</span>)}</td></tr>)}
     </tbody></table>
     {site.hoursNote && <p class="note">{site.hoursNote}</p>}
   </div>

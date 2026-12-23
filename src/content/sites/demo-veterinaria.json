@@ -53,7 +53,9 @@
             "name": "Consulta felina",
             "desc": "En el consultorio solo para gatos.",
             "price": 75000,
-            "tag": "Gatos"
+            "for": [
+              "gato"
+            ]
           },
           {
             "name": "Control de glucosa",
@@ -68,12 +70,18 @@
           {
             "name": "Vacuna triple felina",
             "desc": "Incluye carné de vacunación.",
-            "price": 65000
+            "price": 65000,
+            "for": [
+              "gato"
+            ]
           },
           {
             "name": "Vacuna múltiple canina",
             "desc": "Incluye carné de vacunación.",
-            "price": 70000
+            "price": 70000,
+            "for": [
+              "perro"
+            ]
           },
           {
             "name": "Desparasitación",
@@ -88,7 +96,10 @@
           {
             "name": "Baño y secado",
             "desc": "Perros pequeños y medianos.",
-            "priceText": "Desde $45.000"
+            "priceText": "Desde $45.000",
+            "for": [
+              "perro"
+            ]
           },
           {
             "name": "Corte de uñas",
@@ -189,32 +200,47 @@
     "ask": "Hola, quiero información sobre: {item}"
   },
   "theme": {
-    "p": "#0f5e6e",
-    "s": "#1d8a99",
-    "a": "#ff7a45",
-    "onA": "#1b0f08",
+    "p": "#cbb8f5",
+    "s": "#2c1256",
+    "a": "#ffb31a",
+    "onA": "#25104a",
+    "onP": "#25104a",
     "bg": "#ffffff",
-    "soft": "#eef6f7",
-    "ink": "#11262b",
-    "headFont": "Literata"
+    "soft": "#f1ebfe",
+    "ink": "#25104a",
+    "headFont": "Bagel Fat One"
   },
   "photos": {
     "hero": "../../assets/photos/veterinaria/hero.jpg",
     "people": "../../assets/photos/veterinaria/people.jpg",
+    "cutout": "../../assets/photos/veterinaria/gato.webp",
+    "cutout2": "../../assets/photos/veterinaria/perro.webp",
     "gallery": [
       "../../assets/photos/veterinaria/detail1.jpg",
+      "../../assets/photos/veterinaria/detail3.jpg",
+      "../../assets/photos/veterinaria/people.jpg",
       "../../assets/photos/veterinaria/detail2.jpg"
     ],
     "alt": {
-      "hero": "Dos veterinarios atendiendo a un perro en la camilla",
+      "hero": "Dos veterinarios revisando a un gato en la camilla",
       "people": "Veterinario con un cachorro en el consultorio",
+      "cutout": "Gato atigrado de bigotes largos mirando de frente",
+      "cutout2": "Perro salchicha saltando contento",
       "g0": "Revisión de un gatito blanco con el fonendoscopio",
-      "g1": "Gato atigrado recibiendo caricias después de la consulta"
+      "g1": "Gato mirando hacia arriba",
+      "g2": "Veterinario con un cachorro en el consultorio",
+      "g3": "Gato atigrado recibiendo caricias después de la consulta"
     },
     "pos": {
-      "hero": "40% 35%",
-      "g0": "40% 25%"
+      "hero": "50% 40%",
+      "g0": "40% 25%",
+      "g1": "70% 50%",
+      "g2": "82% 50%"
     }
   },
-  "galleryTitle": "Fotos"
+  "galleryTitle": "Fotos",
+  "wordmark": {
+    "top": "Veterinaria",
+    "big": "Bigotes"
+  }
 }

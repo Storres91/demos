@@ -1,34 +1,45 @@
 ---
 // Pedir cita (client-pages.md 3.7): cuatro campos como máximo, selects y botones antes que texto,
 // sin cuadrícula de horas: día y jornada, y la hora se confirma en el chat.
+// staffChips: con quién, en botones (barbería). El slot es para el campo propio de cada oficio;
+// lo que tenga data-extra="Etiqueta" sale como una línea más del mensaje.
 import type { Site } from '../lib/site';
 import WaIcon from './WaIcon.astro';
-interface Props { site: Site }
-const b = Astro.props.site.booking!;
+interface Props { site: Site; staffChips?: boolean }
+const { site, staffChips = false } = Astro.props;
+const b = site.booking!;
 ---
-<section class="book" id="reservar" aria-labelledby="h-book"><div class="wrap">
-  <div class="card">
-    <h2 id="h-book">{b.title}</h2>
-    <form id="bookf" novalidate>
-      <label class="lbl" for="b-svc">Servicio</label>
-      <select id="b-svc">{b.services.map((s) => <option>{s}</option>)}</select>
-      {b.staff?.length && (
-        <>
-          <label class="lbl" for="b-staff">{b.staffLabel ?? 'Con quién'}</label>
-          <select id="b-staff"><option>Cualquiera</option>{b.staff.map((s) => <option>{s}</option>)}</select>
-        </>
-      )}
-      <label class="lbl" for="b-day">Día</label>
-      <select id="b-day"></select>
+<section class="card" id="reservar" aria-labelledby="h-book">
+  <h2 id="h-book">{b.title}</h2>
+  <form id="bookf" novalidate>
+    <label class="lbl" for="b-svc">Servicio</label>
+    <select id="b-svc">{b.services.map((s) => <option>{s}</option>)}</select>
+    {b.staff?.length && (staffChips ? (
       <fieldset>
-        <legend class="lbl">Jornada</legend>
-        <div class="seg">
-          <label><input type="radio" name="jornada" value="mañana" checked /><span>Mañana</span></label>
-          <label><input type="radio" name="jornada" value="tarde" /><span>Tarde</span></label>
+        <legend class="lbl">{b.staffLabel ?? 'Con quién'}</legend>
+        <div class="seg staff">
+          {['Cualquiera', ...b.staff].map((s, i) => (
+            <label><input type="radio" name="staff" value={s} checked={i === 0} /><span>{s}</span></label>
+          ))}
         </div>
       </fieldset>
-      <button class="btn btn-wa" id="send" type="submit"><WaIcon />Enviar por WhatsApp</button>
-      <p class="fine">{b.note ?? 'Te confirmamos la hora por WhatsApp.'}</p>
-    </form>
-  </div>
-</div></section>
+    ) : (
+      <>
+        <label class="lbl" for="b-staff">{b.staffLabel ?? 'Con quién'}</label>
+        <select id="b-staff"><option>Cualquiera</option>{b.staff.map((s) => <option>{s}</option>)}</select>
+      </>
+    ))}
+    <label class="lbl" for="b-day">Día</label>
+    <select id="b-day"></select>
+    <fieldset>
+      <legend class="lbl">Jornada</legend>
+      <div class="seg">
+        <label><input type="radio" name="jornada" value="mañana" checked /><span>Mañana</span></label>
+        <label><input type="radio" name="jornada" value="tarde" /><span>Tarde</span></label>
+      </div>
+    </fieldset>
+    <slot />
+    <button class="btn btn-wa" id="send" type="submit"><WaIcon />Enviar por WhatsApp</button>
+    <p class="fine">{b.note ?? 'Te confirmamos la hora por WhatsApp.'}</p>
+  </form>
+</section>
