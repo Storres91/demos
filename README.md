@@ -1,7 +1,7 @@
 # demo-sites
 
 Sitios de una página para negocios de barrio (oferta "Página + Google" de Torres Digital).
-Astro + TypeScript. Cada negocio es un archivo JSON; el diseño sale de componentes compartidos.
+Astro + TypeScript. Los demos son archivos JSON y su diseño sale de componentes compartidos. Los negocios reales tienen su propia página, con su marca.
 
 Demos públicas: https://ejemplos.torresdigital.co/
 
@@ -10,16 +10,17 @@ Demos públicas: https://ejemplos.torresdigital.co/
 ```bash
 npm install
 npm run dev        # http://localhost:4321/
-npm test           # pruebas de horarios y formatos
+npm test           # pruebas de horarios, formatos y de qué páginas se publican
 npm run check      # tipos y validación de los JSON
-npm run build      # genera dist/
+npm run build      # genera dist/ con el sitio de ejemplos completo
 ```
 
 ## Estructura
 
 ```
 src/
-  content/sites/<id>.json   un negocio por archivo (datos, precios, horario, fotos, colores)
+  clients/<ruta>/index.astro  página propia de un negocio real: borrador en los ejemplos, sola cuando paga
+  content/sites/<id>.json   un demo por archivo (datos, precios, horario, fotos, colores)
   content.config.ts         esquema: qué campos existen y cuáles son obligatorios
   assets/photos/<carpeta>/  fotos (Astro las convierte a AVIF/WebP en varios tamaños)
   components/               Header, Hero, CatalogList, BookingForm, About, Gallery, Reviews...
@@ -27,21 +28,36 @@ src/
   lib/                      lógica pura: horarios, formatos, schema.org (con pruebas en test/)
   scripts/site.ts           lo que corre en el navegador: abierto/cerrado, carrito, reservas, WhatsApp
   styles/                   base.css + skins.css (pieles board / chalk / clinic)
-  pages/[site]/index.astro  una página por negocio
-  pages/index.astro         índice de demos
+  routes/                   el índice de demos, la página de un demo y la de un negocio solo
+scripts/routes.mjs          qué páginas entran en dist/, y la revisión antes de publicar un cliente
+public/<ruta>/              favicon y og.jpg de cada negocio
 .github/workflows/deploy.yml  publica en GitHub Pages en cada push a main
 ```
 
 ## Nuevo cliente
 
+Con logo y colores propios (lo normal): copia la página más parecida de `src/clients/` a `src/clients/barberia-don-jaime/index.astro`,
+importa `PhotoStrip` en vez de copiarlo y pon su favicon y su `og.jpg` en `public/barberia-don-jaime/`. Queda como borrador en
+`/barberia-don-jaime/`, sin enlaces y con `noindex`.
+
+Sin identidad propia:
+
 1. Copia el demo más parecido: `src/content/sites/demo-barberia.json` -> `src/content/sites/barberia-don-jaime.json`.
-2. Cambia `path`, `demo: false`, nombre, WhatsApp (57 + 10 dígitos), dirección, horario, precios, colores.
+2. Cambia `path` (igual al nombre del archivo), `demo: false`, nombre, WhatsApp (57 + 10 dígitos), dirección, horario, precios, colores.
 3. Pon sus fotos (tomadas con el celular en su local) en `src/assets/photos/barberia-don-jaime/` y actualiza `photos`.
-4. Reseñas: solo copias exactas de su perfil de Google (`reviews`, `rating`, `reviewCount`). Nunca inventadas.
-5. `npm run check` te dice si falta algo o quedó un `PENDIENTE`.
-6. Publicar solo ese cliente en su subdominio:
-   `SITE_URL=https://barberia-don-jaime.torresdigital.co BASE_PATH=/ ONLY_SITE=barberia-don-jaime npm run build`
-   y subir `dist/` a Cloudflare Pages.
+4. `npm run check` te dice si falta algo o quedó un `PENDIENTE`.
+
+Reseñas, en los dos casos: solo copias exactas de su perfil de Google. Nunca inventadas.
+
+## Publicar un cliente
+
+```bash
+SITE_URL=https://barberiadonjaime.torresdigital.co ONLY_SITE=barberia-don-jaime npm run build
+```
+
+`dist/` queda con esa sola página, en la raíz, con su dirección final y sin `noindex` ni barra de borrador. Nada de los demás negocios se construye.
+Si queda un "por confirmar", el build falla y dice qué falta. También avisa si faltan el contador de visitas o la política de datos.
+`dist/` se sube a Cloudflare Pages. GitHub Pages es solo para los ejemplos.
 
 ## Reglas
 

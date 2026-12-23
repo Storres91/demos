@@ -8,6 +8,7 @@ import { Picture } from 'astro:assets';
 import ryeUrl from '@fontsource/rye/files/rye-latin-400-normal.woff?url';
 import logo from '../../assets/clients/barberia-black-white/logo-white.png';
 import local from '../../assets/clients/barberia-black-white/local-silla.jpg';
+import { homeOf, live } from '../../lib/site';
 
 type Fact<T> = { value: T; source: string; status: 'verified' | 'toConfirm' };
 type Day = { d: number; label: string; open: string | null; close: string | null };
@@ -80,9 +81,9 @@ const waProd = wa(`Hola ${facts.short.value}, quiero preguntar por los productos
 const bookable = services.filter((s) => s.book);
 const mapsUrl = facts.placeUrl.value;
 const reviewUrl = facts.placeUrl.value;
-const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const asset = (p: string) => `${base}barberia-black-white/${p}`;
-const pageUrl = new URL(`${base}barberia-black-white/`, Astro.site).href;
+const home = homeOf('barberia-black-white');
+const asset = (p: string) => `${home}${p}`;
+const pageUrl = new URL(home, Astro.site).href;
 const ogUrl = new URL(asset('og.jpg'), Astro.site).href;
 
 const title = `${facts.name.value} | Barbería en ${facts.barrio.value}, Medellín`;
@@ -135,7 +136,7 @@ const fontFace = `@font-face{font-family:"Rye";font-style:normal;font-display:sw
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>{title}</title>
   <meta name="description" content={description} />
-  <meta name="robots" content="noindex" />
+  {!live && <meta name="robots" content="noindex" />}
   <meta name="theme-color" content="#121110" />
   <meta name="color-scheme" content="dark" />
   <link rel="canonical" href={pageUrl} />
@@ -156,7 +157,7 @@ const fontFace = `@font-face{font-family:"Rye";font-style:normal;font-display:sw
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
 </head>
 <body>
-  <p class="draft">Borrador para Barbería Black &amp; White. Lo marcado "por confirmar" se completa con ustedes.</p>
+  {!live && <p class="draft">Borrador para Barbería Black &amp; White. Lo marcado "por confirmar" se completa con ustedes.</p>}
 
   <header class="hero">
     <div class="hero-in">

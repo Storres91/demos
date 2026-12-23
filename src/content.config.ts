@@ -22,7 +22,8 @@ const item = z.object({
  * Astro las optimiza (WebP + tamaños) al compilar.
  */
 const sites = defineCollection({
-  loader: glob({ pattern: '*.json', base: './src/content/sites' }),
+  // Con ONLY_SITE se lee solo el archivo de ese negocio, para que no viajen las fotos de los demás.
+  loader: glob({ pattern: `${process.env.ONLY_SITE || '*'}.json`, base: './src/content/sites' }),
   schema: ({ image }) =>
     z.object({
       path: z.string().regex(/^[a-z0-9-]+$/).optional(),
