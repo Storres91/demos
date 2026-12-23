@@ -1,7 +1,7 @@
 ---
 // Layout de los demos (client-pages.md): un solo tema claro, una fuente web autoalojada,
 // favicon y og.jpg propios en public/<ruta>/ (los genera scripts/brand-assets.mjs).
-import type { Site, Skin } from '../lib/site';
+import { homeOf, type Site, type Skin } from '../lib/site';
 import { jsonLd } from '../lib/jsonld';
 import '../styles/base.css';
 import '../styles/skins.css';
@@ -38,8 +38,7 @@ const fontFace = font
 const vars = `:root{color-scheme:light;--p:${t.p};--s:${t.s ?? t.p};--a:${t.a};--a-ink:${t.aDark ?? t.a};--on-p:${t.onP ?? '#fff'};--on-a:${t.onA ?? '#fff'};` +
   `--bg:${t.bg ?? '#fff'};--ink:${t.ink ?? '#141414'};--soft:${t.soft ?? '#f3f1ed'};` +
   `--hf:${t.headFont ? `"${t.headFont}",` : ''}${font?.fallback ?? 'Georgia, serif'};--hw:${font?.weight ?? 700}}`;
-const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const asset = (p: string) => `${base}${route}/${p}`;
+const asset = (p: string) => `${homeOf(route)}${p}`;
 const ogUrl = new URL(asset('og.jpg'), Astro.site ?? url).href;
 const what = site.what ?? site.nicheLabel ?? '';
 const title = `${site.name} | ${what}${site.barrio ? ` en ${site.barrio}` : ''}, ${site.city}`;

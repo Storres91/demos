@@ -15,6 +15,7 @@ import fAntes from '../../assets/clients/la-tienda-de-dino/foto-antes-despues.we
 import fShih from '../../assets/clients/la-tienda-de-dino/foto-shih-tzu.webp';
 import fDos from '../../assets/clients/la-tienda-de-dino/foto-dos-perros.webp';
 import fTienda from '../../assets/clients/la-tienda-de-dino/foto-tienda.webp';
+import { homeOf, live } from '../../lib/site';
 
 type Fact<T> = { value: T; source: string; status: 'verified' | 'toConfirm' };
 
@@ -90,9 +91,9 @@ const mapsUrl = 'https://www.google.com/maps/search/?api=1&query=La+Tienda+de+Di
 const placeUrl = facts.placeUrl.value;
 const rv = facts.reviews.value;
 const hours = facts.hours.value;
-const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const asset = (p: string) => `${base}la-tienda-de-dino/${p}`;
-const pageUrl = new URL(`${base}la-tienda-de-dino/`, Astro.site).href;
+const home = homeOf('la-tienda-de-dino');
+const asset = (p: string) => `${home}${p}`;
+const pageUrl = new URL(home, Astro.site).href;
 const ogUrl = new URL(asset('og.jpg'), Astro.site).href;
 
 const title = `${shopName} | Peluquería canina en ${facts.barrio.value}`;
@@ -141,7 +142,7 @@ const fontFace = `@font-face{font-family:"Lilita One";font-style:normal;font-dis
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>{title}</title>
   <meta name="description" content={description} />
-  <meta name="robots" content="noindex" />
+  {!live && <meta name="robots" content="noindex" />}
   <meta name="theme-color" content="#27335E" />
   <meta name="color-scheme" content="light" />
   <link rel="canonical" href={pageUrl} />
@@ -162,7 +163,7 @@ const fontFace = `@font-face{font-family:"Lilita One";font-style:normal;font-dis
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
 </head>
 <body>
-  <p class="draft">Borrador para La Tienda de Dino. Lo marcado "por confirmar" se completa con ustedes.</p>
+  {!live && <p class="draft">Borrador para La Tienda de Dino. Lo marcado "por confirmar" se completa con ustedes.</p>}
 
   <header class="hero">
     <div class="hero-in">

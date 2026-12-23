@@ -7,6 +7,7 @@ import fredokaUrl from '@fontsource-variable/fredoka/files/fredoka-latin-wght-no
 import logo264 from '../../assets/clients/animales-felices/logo-264.webp';
 import logo396 from '../../assets/clients/animales-felices/logo-396.webp';
 import logoPng from '../../assets/clients/animales-felices/logo-264.png';
+import { homeOf, live } from '../../lib/site';
 
 type Fact<T> = { value: T; source: string; status: 'verified' | 'toConfirm' };
 
@@ -59,9 +60,9 @@ const mapsUrl = 'https://www.google.com/maps/search/?api=1&query=Animales+Felice
 // Their Maps place, opened on the reviews tab. Swap for the "Pedir reseñas" short link (g.page/r/.../review) when they share it.
 const reviewUrl = facts.placeUrl.value;
 const rv = facts.reviews.value;
-const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const asset = (p: string) => `${base}animales-felices/${p}`;
-const pageUrl = new URL(`${base}animales-felices/`, Astro.site).href;
+const home = homeOf('animales-felices');
+const asset = (p: string) => `${home}${p}`;
+const pageUrl = new URL(home, Astro.site).href;
 const ogUrl = new URL(asset('og.jpg'), Astro.site).href;
 
 const title = `${facts.name.value} | ${facts.what.value} en ${facts.barrio.value}`;
@@ -103,7 +104,7 @@ const fontFace = `@font-face{font-family:"Fredoka";font-style:normal;font-displa
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>{title}</title>
   <meta name="description" content={description} />
-  <meta name="robots" content="noindex" />
+  {!live && <meta name="robots" content="noindex" />}
   <meta name="theme-color" content="#177F85" />
   <meta name="color-scheme" content="light" />
   <link rel="canonical" href={pageUrl} />
@@ -124,7 +125,7 @@ const fontFace = `@font-face{font-family:"Fredoka";font-style:normal;font-displa
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
 </head>
 <body>
-  <p class="draft">Borrador para Animales Felices. Lo marcado "por confirmar" se completa con ustedes.</p>
+  {!live && <p class="draft">Borrador para Animales Felices. Lo marcado "por confirmar" se completa con ustedes.</p>}
 
   <header class="hero">
     <div class="hero-in">

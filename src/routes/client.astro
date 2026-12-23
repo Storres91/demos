@@ -1,0 +1,10 @@
+---
+// Un negocio de src/content/sites, solo y en la raíz de su dirección (ONLY_SITE = nombre del archivo, sin .json).
+import { getEntry } from 'astro:content';
+import SitePage from '../components/SitePage.astro';
+
+const only = import.meta.env.ONLY_SITE;
+const entry = await getEntry('sites', only);
+if (!entry) throw new Error(`ONLY_SITE=${only}: no existe src/clients/${only}/ ni src/content/sites/${only}.json.`);
+---
+<SitePage entry={entry} />

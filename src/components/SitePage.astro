@@ -14,7 +14,7 @@ import HoursLocation from './HoursLocation.astro';
 import Faq from './Faq.astro';
 import Footer from './Footer.astro';
 import Overlays from './Overlays.astro';
-import { skinOf, routeOf } from '../lib/site';
+import { homeOf, skinOf, routeOf } from '../lib/site';
 
 interface Props { entry: CollectionEntry<'sites'> }
 const { entry } = Astro.props;
@@ -22,7 +22,7 @@ const site = entry.data;
 const skin = skinOf(site);
 const demo = site.demo;
 const route = routeOf(entry);
-const url = site.url ?? new URL(`${import.meta.env.BASE_URL.replace(/\/?$/, '/')}${route}/`, Astro.site ?? 'https://torresdigital.co').href;
+const url = site.url ?? new URL(homeOf(route), Astro.site ?? 'https://torresdigital.co').href;
 ---
 <SiteLayout site={site} skin={skin} demo={demo} url={url} route={route}>
   {demo && <DemoBar text={site.demoBar} />}

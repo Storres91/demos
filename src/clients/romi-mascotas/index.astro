@@ -11,6 +11,7 @@ import pomRosado from '../../assets/clients/romi-mascotas/pompon-rosado.jpg';
 import pomBN from '../../assets/clients/romi-mascotas/pompon-blanco-negro.jpg';
 import gato from '../../assets/clients/romi-mascotas/gato.jpg';
 import secado from '../../assets/clients/romi-mascotas/secado.jpg';
+import { homeOf, live } from '../../lib/site';
 
 type Fact<T> = { value: T; source: string; status: 'verified' | 'toConfirm' };
 
@@ -74,9 +75,9 @@ const mapsUrl = 'https://www.google.com/maps/search/?api=1&query=ROMI+PETS+Cl.+4
 const reviewUrl = facts.placeUrl.value;
 const rv = facts.reviews.value;
 const h = facts.hours.value;
-const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const asset = (p: string) => `${base}romi-mascotas/${p}`;
-const pageUrl = new URL(`${base}romi-mascotas/`, Astro.site).href;
+const home = homeOf('romi-mascotas');
+const asset = (p: string) => `${home}${p}`;
+const pageUrl = new URL(home, Astro.site).href;
 const ogUrl = new URL(asset('og.jpg'), Astro.site).href;
 
 const title = `${shop} | ${facts.what.value} en ${facts.barrio.value}`;
@@ -117,7 +118,7 @@ const fontFace = `@font-face{font-family:"Marcellus";font-style:normal;font-disp
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>{title}</title>
   <meta name="description" content={description} />
-  <meta name="robots" content="noindex" />
+  {!live && <meta name="robots" content="noindex" />}
   <meta name="theme-color" content="#33482F" />
   <meta name="color-scheme" content="light" />
   <link rel="canonical" href={pageUrl} />
@@ -139,7 +140,7 @@ const fontFace = `@font-face{font-family:"Marcellus";font-style:normal;font-disp
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
 </head>
 <body>
-  <p class="draft">Borrador para Romi Pets. Lo marcado "por confirmar" se completa con ustedes.</p>
+  {!live && <p class="draft">Borrador para Romi Pets. Lo marcado "por confirmar" se completa con ustedes.</p>}
 
   <header class="hero">
     <div class="frame">
